@@ -1026,9 +1026,11 @@ h3{font-size:13.5px;font-weight:800;letter-spacing:-.02em}
 /* 카드 뒤로 은은하게 번지는 1.5주년 일러스트 — 스크림 너머로 색만 남긴다 */
 .gate-glow{position:fixed;inset:0;pointer-events:none;
   background:url('images/og-banner.jpg') center 22%/cover no-repeat;
-  filter:blur(18px) saturate(1.22) brightness(.82);opacity:.92}
+  filter:blur(18px) saturate(1.18) brightness(.74);opacity:.9}
 .gate-glow::after{content:'';position:absolute;inset:0;
-  background:radial-gradient(130% 82% at 50% 6%,rgba(4,6,11,.10) 0%,rgba(4,6,11,.60) 62%,rgba(2,4,8,.90) 100%)}
+  background:
+    linear-gradient(180deg,rgba(4,6,11,.90) 0%,rgba(4,6,11,.52) 30%,rgba(4,6,11,.46) 62%,rgba(2,4,8,.94) 100%),
+    radial-gradient(122% 86% at 50% 40%,rgba(4,6,11,0) 0%,rgba(4,6,11,.42) 66%,rgba(2,4,8,.82) 100%)}
 #auth-gate::before{content:'';position:fixed;inset:0;pointer-events:none;opacity:.45;
   background-image:radial-gradient(rgba(255,255,255,.05) .5px,transparent .6px);background-size:3px 3px}
 #auth-gate::after{content:'';position:fixed;left:13px;right:13px;top:13px;bottom:13px;pointer-events:none;
@@ -1075,9 +1077,10 @@ h3{font-size:13.5px;font-weight:800;letter-spacing:-.02em}
 .gate-crest{position:relative;z-index:2;width:54px;height:54px;margin:-27px auto 11px;
   display:flex;align-items:center;justify-content:center;border-radius:50%;
   border:1px solid rgba(232,198,106,.5);
+  -webkit-backdrop-filter:blur(9px) saturate(1.1);backdrop-filter:blur(9px) saturate(1.1);
   background:
-    radial-gradient(circle at 50% 22%,rgba(232,198,106,.34),rgba(232,198,106,.04) 64%),
-    radial-gradient(circle at 50% 50%,rgba(9,13,22,.98),rgba(5,8,14,.99));
+    radial-gradient(circle at 50% 20%,rgba(232,198,106,.30),rgba(232,198,106,.03) 62%),
+    rgba(8,12,20,.62);
   box-shadow:0 0 0 5px rgba(5,8,14,.72),0 0 30px -8px rgba(232,198,106,.65),inset 0 0 16px rgba(232,198,106,.16)}
 .gate-crest svg{width:22px;height:22px;stroke:#f2dcab;fill:none;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
 .gate-logo{display:block;height:30px;width:auto;margin:0 auto 11px;
