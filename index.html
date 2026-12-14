@@ -1014,27 +1014,44 @@ h3{font-size:13.5px;font-weight:800;letter-spacing:-.02em}
   .gsim-disc{padding:8px 18px 13px}
 }
 
-/* ── 길드 암호 잠금 게이트 (Guild Passcode Gate) ─────── */
+/* ── 벽력 길드 암호 잠금 게이트 (Byeokryeok Guild Gate) ─────── */
 #auth-gate{position:fixed;inset:0;z-index:9999;display:flex;align-items:flex-start;justify-content:center;
   padding:26px 18px calc(26px + env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain;
   background:
-    radial-gradient(920px 560px at 50% -16%,rgba(214,168,74,.17),transparent 63%),
-    radial-gradient(720px 500px at 50% 116%,rgba(150,52,44,.13),transparent 61%),
-    radial-gradient(700px 430px at 4% 6%,rgba(58,86,150,.11),transparent 60%),
-    linear-gradient(180deg,#05070c 0%,#080c14 46%,#04060a 100%);
+    radial-gradient(1000px 620px at 50% -14%,rgba(214,168,74,.20),transparent 62%),
+    radial-gradient(760px 520px at 50% 118%,rgba(150,52,44,.16),transparent 62%),
+    linear-gradient(180deg,rgba(4,6,11,.87) 0%,rgba(5,8,14,.80) 40%,rgba(3,5,9,.95) 100%),
+    #04060b;
   opacity:1;visibility:visible;transition:opacity .42s ease,visibility .42s ease}
-#auth-gate::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.7;
-  background-image:radial-gradient(rgba(255,255,255,.04) .5px,transparent .6px);background-size:3px 3px}
-#auth-gate::after{content:'';position:absolute;left:13px;right:13px;top:13px;bottom:13px;pointer-events:none;
-  border:1px solid rgba(232,198,106,.13);border-radius:16px}
+/* 카드 뒤로 은은하게 번지는 1.5주년 일러스트 — 스크림 너머로 색만 남긴다 */
+.gate-glow{position:fixed;inset:0;pointer-events:none;
+  background:url('images/og-banner.jpg') center 22%/cover no-repeat;
+  filter:blur(18px) saturate(1.22) brightness(.82);opacity:.92}
+.gate-glow::after{content:'';position:absolute;inset:0;
+  background:radial-gradient(130% 82% at 50% 6%,rgba(4,6,11,.10) 0%,rgba(4,6,11,.60) 62%,rgba(2,4,8,.90) 100%)}
+#auth-gate::before{content:'';position:fixed;inset:0;pointer-events:none;opacity:.45;
+  background-image:radial-gradient(rgba(255,255,255,.05) .5px,transparent .6px);background-size:3px 3px}
+#auth-gate::after{content:'';position:fixed;left:13px;right:13px;top:13px;bottom:13px;pointer-events:none;
+  border:1px solid rgba(232,198,106,.16);border-radius:16px;
+  background:
+    linear-gradient(90deg,#e8c66a,#e8c66a) left top/26px 1px no-repeat,
+    linear-gradient(180deg,#e8c66a,#e8c66a) left top/1px 26px no-repeat,
+    linear-gradient(270deg,#e8c66a,#e8c66a) right top/26px 1px no-repeat,
+    linear-gradient(180deg,#e8c66a,#e8c66a) right top/1px 26px no-repeat,
+    linear-gradient(90deg,#e8c66a,#e8c66a) left bottom/26px 1px no-repeat,
+    linear-gradient(0deg,#e8c66a,#e8c66a) left bottom/1px 26px no-repeat,
+    linear-gradient(270deg,#e8c66a,#e8c66a) right bottom/26px 1px no-repeat,
+    linear-gradient(0deg,#e8c66a,#e8c66a) right bottom/1px 26px no-repeat;
+  opacity:.75}
 #auth-gate.off{opacity:0;visibility:hidden;pointer-events:none}
-.gate-wrap{position:relative;z-index:1;width:100%;max-width:396px;margin:auto;
+.gate-wrap{position:relative;z-index:1;width:100%;max-width:400px;margin:auto;
   animation:gatein .55s cubic-bezier(.22,.7,.25,1) both}
 @keyframes gatein{from{opacity:0;transform:translateY(14px) scale(.986)}to{opacity:1;transform:none}}
-.gate-card{position:relative;padding:34px 26px 26px;text-align:center;
-  background:linear-gradient(168deg,rgba(22,30,48,.95),rgba(7,10,17,.985));
-  border:1px solid rgba(232,198,106,.34);border-radius:22px;
-  box-shadow:0 46px 100px -54px #000,inset 0 1px 0 rgba(255,255,255,.07)}
+.gate-card{position:relative;padding:18px 24px 24px;text-align:center;
+  background:linear-gradient(168deg,rgba(19,27,45,.66),rgba(6,9,16,.86) 60%,rgba(4,6,11,.92));
+  -webkit-backdrop-filter:blur(14px) saturate(1.16);backdrop-filter:blur(14px) saturate(1.16);
+  border:1px solid rgba(232,198,106,.36);border-radius:22px;
+  box-shadow:0 46px 100px -50px #000,0 0 66px -34px rgba(232,198,106,.42),inset 0 1px 0 rgba(255,255,255,.1)}
 .gate-card::before{content:'';position:absolute;inset:8px;border:1px solid rgba(232,198,106,.14);
   border-radius:15px;pointer-events:none}
 .gate-card::after{content:'';position:absolute;inset:13px;pointer-events:none;opacity:.8;border-radius:12px;
@@ -1047,28 +1064,48 @@ h3{font-size:13.5px;font-weight:800;letter-spacing:-.02em}
     linear-gradient(0deg,#e8c66a,#e8c66a) left bottom/1px 20px no-repeat,
     linear-gradient(270deg,#e8c66a,#e8c66a) right bottom/20px 1px no-repeat,
     linear-gradient(0deg,#e8c66a,#e8c66a) right bottom/1px 20px no-repeat}
-.gate-crest{width:46px;height:46px;margin:0 auto 13px;display:flex;align-items:center;justify-content:center;
-  border-radius:50%;border:1px solid rgba(232,198,106,.38);
-  background:radial-gradient(circle at 50% 28%,rgba(232,198,106,.24),rgba(232,198,106,.02) 72%);
-  box-shadow:0 0 24px -8px rgba(232,198,106,.55),inset 0 0 14px rgba(232,198,106,.12)}
-.gate-crest svg{width:19px;height:19px;stroke:#f2dcab;fill:none;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
-.gate-logo{display:block;height:34px;width:auto;margin:0 auto 13px;
+/* 카드 상단 히어로 스트립: 1.5주년 일러스트를 액자처럼 얹는다 (CSS 배경이라 확대·축소에도 안전) */
+.gate-hero{position:relative;z-index:2;height:126px;border-radius:14px;overflow:hidden;
+  border:1px solid rgba(232,198,106,.30);
+  background:url('images/og-banner.jpg') center 26%/cover no-repeat;
+  box-shadow:0 20px 44px -28px #000,inset 0 0 0 1px rgba(255,255,255,.06)}
+.gate-hero::after{content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(4,6,11,.30) 0%,rgba(5,8,14,.02) 34%,rgba(6,9,16,.55) 80%,rgba(6,9,16,.92) 100%),
+             radial-gradient(90% 70% at 50% 108%,rgba(214,168,74,.22),transparent 62%)}
+.gate-crest{position:relative;z-index:2;width:54px;height:54px;margin:-27px auto 11px;
+  display:flex;align-items:center;justify-content:center;border-radius:50%;
+  border:1px solid rgba(232,198,106,.5);
+  background:
+    radial-gradient(circle at 50% 22%,rgba(232,198,106,.34),rgba(232,198,106,.04) 64%),
+    radial-gradient(circle at 50% 50%,rgba(9,13,22,.98),rgba(5,8,14,.99));
+  box-shadow:0 0 0 5px rgba(5,8,14,.72),0 0 30px -8px rgba(232,198,106,.65),inset 0 0 16px rgba(232,198,106,.16)}
+.gate-crest svg{width:22px;height:22px;stroke:#f2dcab;fill:none;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+.gate-logo{display:block;height:30px;width:auto;margin:0 auto 11px;
   filter:drop-shadow(0 4px 16px rgba(232,198,106,.26))}
 .gate-kicker{font-family:'Barlow Condensed','Pretendard',sans-serif;font-size:9.5px;font-weight:700;
   letter-spacing:.34em;text-transform:uppercase;color:#9a8552}
-.gate-rule{height:1px;max-width:186px;margin:13px auto 15px;
+.gate-rule{height:1px;max-width:186px;margin:13px auto 14px;
   background:linear-gradient(90deg,transparent,rgba(232,198,106,.55),transparent)}
-.gate-title{font-family:'Hahmlet','Pretendard',serif;font-size:21px;font-weight:700;line-height:1.35;
-  letter-spacing:.01em;color:#f6e8c6;text-shadow:0 2px 20px rgba(232,198,106,.22)}
-.gate-sub{margin-top:8px;font-size:11.5px;line-height:1.65;color:#9aa4b8}
-.gate-form{display:grid;gap:9px;margin-top:20px}
+.gate-title{font-family:'Hahmlet','Pretendard',serif;font-size:38px;font-weight:700;line-height:1.08;
+  letter-spacing:.2em;text-indent:.2em;color:#f8eccb;
+  text-shadow:0 2px 26px rgba(232,198,106,.3),0 1px 0 rgba(255,255,255,.14)}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  .gate-title{background:linear-gradient(180deg,#fffaea 4%,#f4e0b0 32%,#e2be70 62%,#b98f3c 100%);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
+    text-shadow:none;filter:drop-shadow(0 3px 16px rgba(232,198,106,.30))}
+}
+.gate-latin{margin-top:9px;font-family:'Barlow Condensed','Pretendard',sans-serif;font-size:10px;font-weight:700;
+  letter-spacing:.26em;text-transform:uppercase;color:#c3a970}
+.gate-sub{margin-top:7px;font-size:11.5px;line-height:1.6;color:#9aa4b8}
+.gate-form{display:grid;gap:9px;margin-top:19px}
 .gate-input{width:100%;height:52px;text-align:center;font-family:'JetBrains Mono','Barlow Condensed','Pretendard',monospace;
   font-size:21px;letter-spacing:.55em;text-indent:.55em;color:#f7eacb;
-  background:rgba(0,0,0,.46);border:1px solid rgba(232,198,106,.28);border-radius:12px;outline:0;
+  background:rgba(0,0,0,.52);border:1px solid rgba(232,198,106,.3);border-radius:12px;outline:0;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
   transition:border-color .18s,box-shadow .18s,background .18s}
 .gate-input::placeholder{font-family:'Pretendard',sans-serif;font-size:12px;font-weight:600;
   letter-spacing:.14em;text-indent:0;color:#6d7688}
-.gate-input:focus{border-color:rgba(232,198,106,.74);background:rgba(0,0,0,.56);
+.gate-input:focus{border-color:rgba(232,198,106,.74);background:rgba(0,0,0,.62);
   box-shadow:0 0 0 3px rgba(232,198,106,.12),0 12px 32px -20px rgba(232,198,106,.9)}
 .gate-btn{position:relative;width:100%;height:46px;font-family:inherit;font-size:13px;font-weight:800;
   letter-spacing:.16em;color:#141922;border:1px solid #e8c66a;border-radius:12px;cursor:pointer;
@@ -1085,21 +1122,26 @@ h3{font-size:13.5px;font-weight:800;letter-spacing:-.02em}
 .gate-card.shake{animation:gateshake .46s cubic-bezier(.36,.07,.19,.97) both}
 @keyframes gateshake{10%,90%{transform:translateX(-3px)}20%,80%{transform:translateX(4px)}
   30%,50%,70%{transform:translateX(-7px)}40%,60%{transform:translateX(7px)}}
-@media (min-width:720px){.gate-card{padding:38px 32px 28px}.gate-wrap{max-width:410px}}
+@media (min-width:720px){.gate-card{padding:22px 32px 28px}.gate-wrap{max-width:440px}
+  .gate-hero{height:158px}.gate-title{font-size:44px}.gate-sub{font-size:12px}.gate-foot{font-size:10.5px}}
+@media (max-height:680px){.gate-hero{height:96px}.gate-title{font-size:32px}}
 </style>
 </head>
 <body class="lock">
-<!-- ══════════ 길드 암호 잠금 게이트 ══════════ -->
-<div id="auth-gate" role="dialog" aria-modal="true" aria-label="길드 전용 전략 포털 잠금">
+<!-- ══════════ 벽력 길드 암호 잠금 게이트 ══════════ -->
+<div id="auth-gate" role="dialog" aria-modal="true" aria-label="벽력 길드 포털 잠금">
+  <div class="gate-glow" aria-hidden="true"></div>
   <div class="gate-wrap">
     <div class="gate-card" id="gate-card">
+      <div class="gate-hero" aria-hidden="true"></div>
       <div class="gate-crest" aria-hidden="true">
         <svg viewBox="0 0 24 24"><rect x="4.6" y="10.4" width="14.8" height="9.6" rx="2.2"/><path d="M8.2 10.4V7.6a3.8 3.8 0 0 1 7.6 0v2.8"/><path d="M12 14v2.6"/></svg>
       </div>
       <img class="gate-logo" src="images/logo.png" alt="Seven Knights Re:BIRTH" width="68" height="34">
       <div class="gate-kicker">Guild Access · Re:Birth</div>
       <div class="gate-rule" aria-hidden="true"></div>
-      <h2 class="gate-title">길드 전용 전략 포털</h2>
+      <h2 class="gate-title">벽력</h2>
+      <p class="gate-latin">Byeokryeok · Seven Knights Re:Birth</p>
       <p class="gate-sub">길드원 확인을 위해 암호를 입력해 주세요</p>
       <div class="gate-form">
         <input id="gate-code" class="gate-input" type="password" inputmode="numeric" autocomplete="off"
@@ -1127,8 +1169,8 @@ h3{font-size:13.5px;font-weight:800;letter-spacing:-.02em}
       <img class="brand-logo" src="images/logo.png" alt="Seven Knights Re:BIRTH" width="160" height="80">
       <span class="brand-sep" aria-hidden="true"></span>
       <div class="brand-txt">
-        <b>세나 리버스 포털</b>
-        <span>Re:Birth Companion</span>
+        <b>벽력 · 세나 리버스 포털</b>
+        <span>Byeokryeok · Re:Birth Companion</span>
       </div>
     </div>
     <div class="pill"><span class="dot"></span><span id="top-season">시즌 확인 중</span></div>
