@@ -2057,9 +2057,9 @@ function petSlotHTML(){
       '<span class="nm2">'+esc(pet)+'</span>'+
       '<span class="x2" data-rmpet="1" role="button" aria-label="'+esc(pet)+' 빼기">✕</span></button>';
   }
-  return '<button class="fslot" type="button" data-petslot="1" aria-label="상대 펫 고르기">'+
+  return '<button class="fslot pet" type="button" data-petslot="1" aria-label="상대 펫 고르기">'+
     '<span class="lbl2">상대 펫</span><span class="add">+</span>'+
-    '<span class="hint2">눌러서 선택</span></button>';
+    '<span class="hint2">눌러서 선택 — 펫까지 같이 보면 펫이 기록된 파훼덱을 먼저 찾습니다</span></button>';
 }
 function gwSlotBar(){
   const box=$('#gw-slots'); if(!box) return;
@@ -2127,12 +2127,13 @@ function openPetPick(){
 function openPicker(mode, i){
   pickMode=mode; pickTarget=i||0;
   const pet= mode==='pet';
-  $('#pick-label').textContent= pet? '상대 펫' : (pickTarget+1)+'번 칸';
+  $('#pick-label').textContent= pet? '' : (pickTarget+1)+'번 칸';
   const pt=$('#pick-title');
   if(pt) pt.textContent= pet? '상대 펫 선택' : '방어 영웅 선택';
   $('#pick').setAttribute('aria-label', pet? '상대 펫 선택' : '영웅 선택');
   $('#pick-q').value='';
   $('#pick-q').setAttribute('placeholder', pet? '펫 이름으로 찾기' : '영웅 이름 · 칭호로 찾기');
+  $('#pick-q').setAttribute('aria-label', pet? '펫 검색' : '영웅 검색');
   petRole='';
   if(pet){
     pickRole='';
