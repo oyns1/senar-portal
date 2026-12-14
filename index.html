@@ -657,6 +657,60 @@ h3{font-size:13.5px;font-weight:800;letter-spacing:-.02em}
 .skillcard .sk.basic{color:#d8cfb6;border-color:rgba(255,255,255,.12)}
 .skillcard b{font-size:12px;font-weight:800;color:#eee4cb;display:block;margin-bottom:2px}
 .skillcard p{font-size:11px;color:#a7b0c0;line-height:1.55}
+.skillcard .skwrap{min-width:0}
+.skillcard .skhd{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px}
+.skillcard .skhd b{margin:0}
+.skillcard .skhd .sk{flex:0 0 auto;padding:2px 5px}
+
+/* ── 인게임 스킬 아이콘 (images/skills.webp · 64px 칸) ─────────── */
+.skico{display:block;width:38px;height:38px;flex:0 0 38px;border-radius:10px;
+  background-image:url(images/skills.webp);background-repeat:no-repeat;
+  box-shadow:0 4px 12px -5px #000,inset 0 0 0 1px rgba(255,255,255,.09)}
+.skico.lg{width:40px;height:40px;flex-basis:40px}
+
+/* ── 조율 · 전용장비 블록 ───────────────────────────────────── */
+.tgblock{background:linear-gradient(180deg,rgba(232,198,106,.08),rgba(255,255,255,.015));
+  border:1px solid rgba(232,198,106,.24);border-radius:14px;padding:12px 13px;margin:6px 0 4px}
+.tgtop{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tgeg{display:flex;align-items:center;gap:7px;min-width:0}
+.tgeg .nm{font-size:12.5px;font-weight:800;color:#f6e9c4;letter-spacing:-.01em}
+.tgsub{font-size:9.5px;font-weight:800;letter-spacing:.05em;color:#8f7b4e;text-transform:uppercase}
+.tgrow{display:flex;align-items:flex-start;gap:7px;margin-top:9px;flex-wrap:wrap}
+.tgk{font-size:9.5px;font-weight:800;color:#8f7b4e;flex:0 0 30px;padding-top:4px}
+.tgopts{display:flex;flex-wrap:wrap;gap:5px;min-width:0}
+.tgo{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;color:#e9ddc0;
+  background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:3px 8px}
+.tgo.first{border-color:rgba(232,198,106,.5);color:#f9eec8}
+.tgo .gr{font-size:9.5px;font-weight:600;color:#98a2b4}
+.tgwhy{font-size:10.5px;color:#9aa4b6;margin-top:8px;line-height:1.55}
+.tgnone{font-size:11.5px;color:#a9a08e;font-weight:600}
+.tgtag{font-size:9px;font-weight:800;padding:2px 6px;border-radius:5px;border:1px solid rgba(255,255,255,.14);color:#b9c2d2}
+.tgtag.src{border-color:rgba(232,198,106,.3);color:#d9c48c}
+
+/* ── 펫 슬롯 · 펫 피커 · 진형 추천 ────────────────────────── */
+.petsz{width:46px;height:46px;flex:0 0 46px}
+.gwpets{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:10px 8px;margin-top:11px}
+.gwpp{display:grid;justify-items:center;gap:4px;padding:9px 4px 8px;border-radius:12px;cursor:pointer;
+  border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.02);color:inherit}
+.gwpp[aria-pressed="true"]{border-color:rgba(232,198,106,.5);background:rgba(232,198,106,.1)}
+.gwpp .petart{width:44px;height:44px}
+.gwpp .nm{font-size:10.5px;font-weight:800;color:#e8dfc8}
+.gwpp .ef{font-size:9px;color:#8b95a8;line-height:1.3;text-align:center}
+.gwpp .rl{font-size:8.5px;font-weight:800;color:#a99a6d;letter-spacing:.04em}
+.formrec{margin-top:10px;padding:10px 11px;border-radius:12px;
+  background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.07)}
+.formrec .fh{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:2px}
+.formrec .fname{font-size:11.5px;font-weight:900;color:#f0dca6}
+.formrec .fsrc{font-size:9px;font-weight:800;color:#8d96a8;border:1px solid rgba(255,255,255,.12);border-radius:5px;padding:1px 5px}
+.formrec .fwhy{font-size:10.5px;color:#9aa4b6;margin-top:8px;line-height:1.55}
+.formrec .formgrid{margin-top:8px}
+.petrec{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:9px;padding:9px 11px;
+  border-radius:12px;background:rgba(92,201,167,.06);border:1px solid rgba(92,201,167,.22)}
+.petrec .lb{font-size:9.5px;font-weight:800;letter-spacing:.06em;color:#7fbfa6}
+.petrec .nm{font-size:11.5px;font-weight:800;color:#d9f0e4}
+.petrec .why{font-size:10px;color:#93a8a0;flex:1 1 100%;line-height:1.5}
+.petrec [data-pet]{
+  cursor:pointer}
 .statline{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
 @media (min-width:560px){.statline{grid-template-columns:repeat(4,1fr)}}
 .statline>div{background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.06);border-radius:11px;padding:9px 10px}
@@ -700,6 +754,18 @@ h3{font-size:13.5px;font-weight:800;letter-spacing:-.02em}
 .fslot .x2{position:absolute;right:5px;top:5px;width:17px;height:17px;border-radius:50%;background:rgba(0,0,0,.55);
   border:1px solid rgba(255,255,255,.18);color:#d9c0bc;font-size:9px;display:flex;align-items:center;justify-content:center}
 .fslot .hint2{font-size:9px;color:#818b9e}
+/* 상대 펫 칸 — 방어 3칸 아래 한 줄 (누르면 펫 피커) */
+.fslot.pet{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:flex-start;
+  gap:10px;min-height:0;padding:9px 12px;border-style:solid;border-color:rgba(255,255,255,.14);
+  background:rgba(255,255,255,.03)}
+.fslot.pet:hover{border-color:rgba(232,198,106,.45);background:rgba(232,198,106,.06)}
+.fslot.pet .lbl2{flex:0 0 auto}
+.fslot.pet .nm2{flex:0 0 auto;font-size:12px}
+.fslot.pet .hint2{flex:1 1 auto;text-align:left}
+.fslot.pet .add{font-size:18px}
+.fslot.filled.pet{border-color:rgba(92,201,167,.45);
+  background:linear-gradient(170deg,rgba(24,44,38,.55),rgba(9,13,22,.6))}
+.fslot.filled.pet .lbl2{color:#8ed7b9}
 .quickbar{margin-top:11px}
 .quickbar .qlb{display:block;font-size:9.5px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:#9a8552;margin-bottom:6px}
 .ctarow{display:flex;gap:8px;margin-top:13px;flex-wrap:wrap}
@@ -1399,7 +1465,7 @@ h3{font-size:13.5px;font-weight:800;letter-spacing:-.02em}
 <div class="pick-bg" id="pick-bg"></div>
 <div class="pick" id="pick" role="dialog" aria-modal="true" aria-label="영웅 선택" aria-hidden="true">
   <div class="pick-hd">
-    <div class="pt">방어 영웅 선택<span id="pick-label">1번 칸</span></div>
+    <div class="pt"><span id="pick-title">방어 영웅 선택</span><span id="pick-label">1번 칸</span></div>
     <button id="pick-close" aria-label="닫기">✕</button>
   </div>
   <div class="pick-body">
@@ -1528,6 +1594,13 @@ function itemIcon(kind,name,cls){
 }
 const RINGS = Object.keys(IT.ring||{});
 const SETS = Object.keys(IT.set||{});
+/* 인게임 스킬 아이콘 — data.js의 D.skills(cols·rows)와 hero.skills[].ic([열,행]) */
+function skillIcon(ic,cls){
+  if(!ic) return '';
+  const S=D.skills||{}, cols=S.cols||24, rows=S.rows||23;
+  const x=(ic[0]*100/(cols-1)).toFixed(2), y=(ic[1]*100/(rows-1)).toFixed(2);
+  return '<span class="skico '+(cls||'')+'" style="background-size:'+(cols*100)+'% '+(rows*100)+'%;background-position:'+x+'% '+y+'%" aria-hidden="true"></span>';
+}
 const RING_ALIAS = {'권불':['권능','불사'],'부불':['부활','불사'],'권부':['권능','부활'],
   '부권':['부활','권능'],'불권':['불사','권능'],'불부':['불사','부활']};
 
@@ -1922,8 +1995,8 @@ function renderGuildwarNewMeta(){
   box.innerHTML=html;
 }
 
-/* ── 파훼덱 찾기: 방어 3칸 + 전체 영웅 피커 ── */
-const gwState={heroes:[],shown:false,reco:null};
+/* ── 파훼덱 찾기: 방어 3칸 + 상대 펫 칸 + 전체 영웅 피커 ── */
+const gwState={heroes:[],pet:'',shown:false,reco:null};
 const gwListState={q:'',heroes:[]};
 let gwLimit=24;
 const gwCounters = () => (D.guildwar||{}).counters||[];
@@ -1941,15 +2014,30 @@ function matchCount(c,picked){
   let hit=0; picked.forEach(h=>{ if(d.indexOf(h)>=0) hit++; });
   return hit;
 }
+/* 상대 펫 판정 — 카드에 적힌 방어덱 펫과 고른 펫을 맞춰 본다.
+   세나리뷰는 12/10 시뮬 표에만 방어덱 펫을 적어 두었고, 나머지 카드는 비어 있다. */
+function petOfCard(c){ return ((c.defense||{}).pet)||''; }
+function petMatch(c,pet){
+  if(!pet) return 'none';
+  const p=petOfCard(c);
+  if(!p) return 'unknown';
+  return p===pet? 'match' : 'diff';
+}
+function petReco(pet){
+  return ((D.guildwar||{}).petMatchups||[]).filter(r=>r.dp===pet||r.ap===pet);
+}
 /* 방어 3칸에 실제로 맞는 카드만. 공격 조합 카드(defense 없음)는 제외. */
 function isDefenseCard(c){ return !!((c.defense||{}).heroes||[]).length; }
-function findCounters(picked){
+function findCounters(picked,pet){
+  pet=pet||'';
   const want=picked.filter(Boolean).length;
-  const scored=gwCounters().filter(isDefenseCard).map(c=>({c:c,hit:matchCount(c,picked)})).filter(x=>x.hit>0);
+  const scored=gwCounters().filter(isDefenseCard).map(c=>({c:c,hit:matchCount(c,picked),pm:petMatch(c,pet)}))
+    .filter(x=>x.hit>0);
   /* 방어율(hold)이 기록된 카드를 먼저, 공격자가 더 잘 뚫는(hold 낮은) 순으로.
-     hold가 없는 카드는 기록된 카드 뒤로 보낸다. */
+     hold가 없는 카드는 기록된 카드 뒤로 보낸다. 상대 펫을 골랐으면 펫 일치 카드를 먼저. */
   const hasHold=x=>{ const h=(x.c.defense||{}).hold; return h!=null&&isFinite(h); };
-  const byWin=(a,b)=> (b.hit-a.hit) || ((hasHold(b)?1:0)-(hasHold(a)?1:0)) ||
+  const petRank=x=> x.pm==='match'?0 : (x.pm==='unknown'||x.pm==='none'?1:2);
+  const byWin=(a,b)=> (b.hit-a.hit) || (petRank(a)-petRank(b)) || ((hasHold(b)?1:0)-(hasHold(a)?1:0)) ||
     (hasHold(a)&&hasHold(b) ? ((a.c.defense.hold)-(b.c.defense.hold)) : 0) ||
     (((b.c.defense||{}).battles||0)-((a.c.defense||{}).battles||0));
   return {
@@ -1959,6 +2047,20 @@ function findCounters(picked){
 }
 
 /* 슬롯 */
+function petSlotHTML(){
+  const pet=gwState.pet;
+  const p=pet? (D.pets||[]).filter(x=>x.name===pet)[0] : null;
+  if(pet&&p){
+    return '<button class="fslot filled pet" type="button" data-petslot="1" aria-label="상대 펫 '+esc(pet)+' 바꾸기">'+
+      '<span class="lbl2">상대 펫</span>'+
+      '<span class="petart petsz" role="img" aria-label="'+esc(pet)+'" title="'+esc(pet)+'" style="--c:'+p.col+';--r:'+p.row+'"></span>'+
+      '<span class="nm2">'+esc(pet)+'</span>'+
+      '<span class="x2" data-rmpet="1" role="button" aria-label="'+esc(pet)+' 빼기">✕</span></button>';
+  }
+  return '<button class="fslot" type="button" data-petslot="1" aria-label="상대 펫 고르기">'+
+    '<span class="lbl2">상대 펫</span><span class="add">+</span>'+
+    '<span class="hint2">눌러서 선택</span></button>';
+}
 function gwSlotBar(){
   const box=$('#gw-slots'); if(!box) return;
   box.innerHTML=[0,1,2].map(i=>{
@@ -1972,20 +2074,23 @@ function gwSlotBar(){
       : '<button class="fslot" type="button" data-slot="'+i+'" aria-label="방어 '+(i+1)+' 고르기">'+
           '<span class="lbl2">방어 '+(i+1)+'</span><span class="add">+</span>'+
           '<span class="hint2">눌러서 선택</span></button>';
-  }).join('');
+  }).join('')+petSlotHTML();
 
   const picked=gwState.heroes;
   const btn=$('#gw-find');
-  if(btn) btn.disabled=!picked.length;
+  if(btn) btn.disabled=!picked.length && !gwState.pet;
   const hint=$('#gw-find-hint');
   if(hint){
     if(!picked.length){
-      hint.innerHTML='칸을 눌러 방어 영웅을 넣거나, 전체 영웅에서 아무나 검색해 넣을 수 있습니다.';
+      hint.innerHTML='칸을 눌러 방어 영웅을 넣거나, 전체 영웅에서 아무나 검색해 넣을 수 있습니다. 상대 펫까지 고르면 펫이 기록된 파훼덱을 먼저 보여 줍니다.';
     }else{
-      const f=findCounters(picked);
+      const f=findCounters(picked,gwState.pet);
+      const pm=f.full.filter(x=>x.pm==='match').length;
       hint.innerHTML='선택 <b style="color:#f0dca6">'+picked.length+'/3</b>'+
+        (gwState.pet?' · 상대 펫 <b style="color:#8ce0bd">'+esc(gwState.pet)+'</b>':'')+
         (picked.length===3
-          ? ' · 3/3 실전 기록 <b style="color:'+(f.full.length?'#8ce0bd':'#e0a89f')+'">'+f.full.length+'덱</b> · 2/3 기록 <b style="color:#e0cf9e">'+f.part.length+'덱</b>'
+          ? ' · 3/3 실전 기록 <b style="color:'+(f.full.length?'#8ce0bd':'#e0a89f')+'">'+f.full.length+'덱</b>'+
+            (gwState.pet?' (펫 일치 '+pm+'덱)':'')+' · 2/3 기록 <b style="color:#e0cf9e">'+f.part.length+'덱</b>'
           : ' · 3명을 채우면 3/3 일치를 먼저 찾습니다.');
       if(picked.length===3&&!f.full.length) hint.innerHTML+=' <span style="color:#b3a9c8">— 실전 전적이 있는 3인 공격팀으로 추천합니다</span>';
     }
@@ -2010,15 +2115,36 @@ function toggleQuick(h){
   if(gwState.shown) renderFindResult(false);
 }
 
-/* 영웅 피커 */
-let pickTarget=0, pickRole='';
+/* 영웅 · 펫 피커 (같은 모달을 모드로 나눠 쓴다) */
+let pickTarget=0, pickRole='', pickMode='hero', petRole='';
+const PET_ROLE_TABS=['전체','생존','화력','적중','디버프'];
 function openPick(i){
-  pickTarget=i;
-  $('#pick-label').textContent=(i+1)+'번 칸';
-  $('#pick-q').value=''; pickRole='';
-  $('#pick-roles').innerHTML=['전체','공격형','마법형','만능형','방어형','지원형'].map(r=>
-    '<button class="fchip" data-pr="'+(r==='전체'?'':r)+'" aria-pressed="'+(r==='전체')+'">'+r+'</button>').join('');
-  renderPickGrid();
+  openPicker('hero', i);
+}
+function openPetPick(){
+  openPicker('pet');
+}
+function openPicker(mode, i){
+  pickMode=mode; pickTarget=i||0;
+  const pet= mode==='pet';
+  $('#pick-label').textContent= pet? '상대 펫' : (pickTarget+1)+'번 칸';
+  const pt=$('#pick-title');
+  if(pt) pt.textContent= pet? '상대 펫 선택' : '방어 영웅 선택';
+  $('#pick').setAttribute('aria-label', pet? '상대 펫 선택' : '영웅 선택');
+  $('#pick-q').value='';
+  $('#pick-q').setAttribute('placeholder', pet? '펫 이름으로 찾기' : '영웅 이름 · 칭호로 찾기');
+  petRole='';
+  if(pet){
+    pickRole='';
+    $('#pick-roles').innerHTML=PET_ROLE_TABS.map(r=>
+      '<button class="fchip" data-pr="'+(r==='전체'?'':r)+'" aria-pressed="'+(r==='전체')+'">'+r+'</button>').join('')+
+      '<button class="fchip" data-petclear="1" aria-pressed="false">전체·무관 (펫 없음)</button>';
+    renderPetGrid();
+  }else{
+    $('#pick-roles').innerHTML=['전체','공격형','마법형','만능형','방어형','지원형'].map(r=>
+      '<button class="fchip" data-pr="'+(r==='전체'?'':r)+'" aria-pressed="'+(r==='전체')+'">'+r+'</button>').join('');
+    renderPickGrid();
+  }
   $('#pick').classList.add('on'); $('#pick-bg').classList.add('on');
   $('#pick').setAttribute('aria-hidden','false'); document.body.classList.add('lock');
   $('#pick').scrollTop=0;
@@ -2026,6 +2152,23 @@ function openPick(i){
 function closePick(){
   $('#pick').classList.remove('on'); $('#pick-bg').classList.remove('on');
   $('#pick').setAttribute('aria-hidden','true'); document.body.classList.remove('lock');
+}
+function renderPetGrid(){
+  const q=$('#pick-q').value.trim().toLowerCase();
+  let list=(D.pets||[]).slice();
+  if(petRole) list=list.filter(p=>p.role===petRole);
+  if(q) list=list.filter(p=>(p.name+' '+(p.effect||'')+' '+(p.role||'')).toLowerCase().indexOf(q)>=0);
+  list.sort((a,b)=>{ const r=x=>x.gw==='top'?0:(x.gw==='ok'?1:(x.gw==='low'?2:3));
+    return r(a)-r(b) || String(a.name).localeCompare(String(b.name)); });
+  const grid=$('#pick-grid');
+  if(!grid) return;
+  if(!list.length){ grid.innerHTML='<div class="pick-empty" style="grid-column:1/-1">맞는 펫이 없습니다.</div>'; return; }
+  grid.innerHTML='<div class="gwpets" style="grid-column:1/-1;margin-top:0">'+list.map(p=>
+    '<button class="gwpp" type="button" data-pickp="'+esc(p.name)+'" aria-pressed="'+(gwState.pet===p.name)+'">'+
+      '<span class="petart" role="img" aria-label="'+esc(p.name)+'" style="--c:'+p.col+';--r:'+p.row+'"></span>'+
+      '<span class="nm">'+esc(p.name)+'</span>'+
+      (p.role?'<span class="rl">'+esc(p.role)+(p.gw==='top'?' · 길드전 최상위':(p.gw==='low'?' · 길드전 약세':''))+'</span>':'')+
+      '<span class="ef">'+esc(p.effect||'')+'</span></button>').join('')+'</div>';
 }
 function renderPickGrid(){
   const q=$('#pick-q').value.trim().toLowerCase();
@@ -2044,14 +2187,28 @@ function renderPickGrid(){
 function wirePicker(){
   $('#pick-bg').addEventListener('click',closePick);
   $('#pick-close').addEventListener('click',closePick);
-  $('#pick-q').addEventListener('input',renderPickGrid);
+  $('#pick-q').addEventListener('input',()=>{ if(pickMode==='pet') renderPetGrid(); else renderPickGrid(); });
   $('#pick-roles').addEventListener('click',e=>{
+    if(e.target.closest('[data-petclear]')){
+      gwState.pet=''; closePick(); gwSlotBar();
+      if(gwState.shown) renderFindResult(false);
+      toast('상대 펫을 비웠어요 — 모든 펫의 기록을 함께 봅니다');
+      return;
+    }
     const b=e.target.closest('[data-pr]'); if(!b) return;
-    pickRole=b.dataset.pr;
+    if(pickMode==='pet'){ petRole=b.dataset.pr; }
+    else { pickRole=b.dataset.pr; }
     $$('#pick-roles .fchip').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
-    renderPickGrid();
+    if(pickMode==='pet') renderPetGrid(); else renderPickGrid();
   });
   $('#pick-grid').addEventListener('click',e=>{
+    const pb=e.target.closest('[data-pickp]');
+    if(pb){
+      gwState.pet=pb.dataset.pickp;
+      closePick(); gwSlotBar();
+      if(gwState.shown) renderFindResult(false);
+      return;
+    }
     const b=e.target.closest('[data-pickh]'); if(!b) return;
     const n=b.dataset.pickh;
     gwState.heroes[pickTarget]=n;
@@ -2126,22 +2283,163 @@ function gwBuildRows(heroes){
 }
 function gwPct(x){ return (Math.round(x*10)/10).toFixed(1)+'%'; }
 
-function gwRecommend(picked){
+/* ── 진형 · 자리 배치 ───────────────────────────────────────────
+   리플레이(plans)에 진형·칸이 있으면 그것을 그대로 쓰고, 없으면 같은 역할 구성의
+   실전 기록에서 가장 많이 쓴 진형을 고른 뒤 역할로 전열/후열을 나눈다. */
+const FORM_SHAPE={
+  '보호 진형':{front:[2,4], back:[3]},
+  '공격 진형':{front:[3], back:[2,4]},
+  '밸런스 진형':{front:[3], back:[2,4]},
+  '기본 진형':{front:[2,4], back:[1]}
+};
+function tankScore(n){
+  const h=H[n]||{}, r=h.role||'', b=(h.hb||{}).base||{};
+  const role={'방어형':3,'지원형':2.6,'만능형':2.2,'마법형':0.8,'공격형':0.5}[r]||1;
+  return role + ((b.hp||0)/12000) + ((b.def||0)/4000);
+}
+function inferPlacement(heroes, arch){
+  const hs=(heroes||[]).filter(Boolean).slice(0,3);
+  if(!hs.length) return null;
+  /* 같은 역할 구성(archetype)의 실전 기록에서 가장 많이 쓴 진형 */
+  const cnt={};
+  (D.guildwar||{}).counters&&((D.guildwar||{}).counters||[]).forEach(c=>{
+    const a=c.attack||{}, f=a.formationType;
+    if(!f||!FORM_SHAPE[f]||!(a.heroes||[]).length) return;
+    if(gwArchOf(a.heroes).k!==(arch||gwArchOf(hs).k)) return;
+    cnt[f]=(cnt[f]||0)+1;
+  });
+  Object.keys((D.guildwar||{}).plans||{}).forEach(k=>{
+    const p=(D.guildwar||{}).plans[k];
+    if(!p||!p.f||!FORM_SHAPE[p.f]||!(p.h||[]).length) return;
+    if(gwArchOf(p.h).k!==(arch||gwArchOf(hs).k)) return;
+    cnt[p.f]=(cnt[p.f]||0)+1;
+  });
+  let f=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0];
+  const n=cnt[f]||0;
+  if(!f){
+    const tanks=hs.filter(x=>tankScore(x)>=2.2).length;
+    f= tanks>=2? '보호 진형' : (tanks===1? '밸런스 진형':'공격 진형');
+  }
+  const shape=FORM_SHAPE[f]||FORM_SHAPE['밸런스 진형'];
+  const byTank=hs.slice().sort((a,b)=>tankScore(b)-tankScore(a));
+  const frontN=shape.front.length, backN=shape.back.length;
+  const front=[], back=[];
+  if(frontN>=2){ front.push(...byTank.slice(0,Math.min(frontN,byTank.length))); back.push(...byTank.slice(frontN)); }
+  else { back.push(...byTank.slice(0,Math.min(backN,byTank.length))); front.push(...byTank.slice(backN)); }
+  /* 후열은 주딜러가 서도록 뒤에서부터 채운다 */
+  const fr=front.map((h,i)=>({pos:shape.front[i]||0,h:h}));
+  const bk=back.map((h,i)=>({pos:shape.back[i]||0,h:h}));
+  const lead=byTank[0], carry=byTank[byTank.length-1];
+  let why;
+  if(n) why='같은 역할 구성('+(arch? gwArchOf(hs).label : '같은 유형')+') 실전 기록 '+n+'건이 가장 많이 쓴 진형입니다. ';
+  else why='같은 유형 기록이 적어 역할로 골랐습니다. ';
+  if(frontN>=2) why+='전열 '+front.length+'명('+front.join(' · ')+')이 먼저 맞고, 후열 '+back.join(' · ')+'이 바로 스킬을 쓰는 배치입니다.';
+  else why+='전열은 '+(front[0]||lead)+', 후열에 '+back.join(' · ')+'을 두어 딜러가 먼저 스킬을 쓸 자리를 만듭니다.';
+  return {f:f, front:fr, back:bk, src:'추론', why:why, n:n};
+}
+function gwFormation(deck, rec){
+  const plan=rec&&rec.plan;
+  if(plan&&plan.f&&((plan.fr||[]).length||(plan.bk||[]).length)){
+    const heroLbl=(x)=>(x||[]).map(i=>i.h).filter(Boolean).join(' · ');
+    let why='같은 3인 조합의 승리 리플레이'+(plan.d?' ('+plan.d.join(' · ')+' 상대)':'')+'에 적힌 진형·배치입니다.';
+    if((plan.fr||[]).length&&(plan.bk||[]).length) why+=' 전열 '+heroLbl(plan.fr)+' · 후열 '+heroLbl(plan.bk)+'.';
+    return {f:plan.f, front:plan.fr||[], back:plan.bk||[], src:'리플레이', why:why};
+  }
+  /* 카드 자체에 적힌 진형·칸 */
+  const c=(gwCounters()||[]).filter(x=>gwKey((x.attack||{}).heroes||[])===gwKey(deck))[0];
+  const a=(c&&c.attack)||{};
+  if(a.formationType&&((a.front||[]).length||(a.back||[]).length)){
+    return {f:a.formationType, front:a.front||[], back:a.back||[], src:'카드 기록',
+      why:'실전 카드에 적힌 진형·배치입니다.'};
+  }
+  const inf=inferPlacement(deck, rec&&rec.arch? (rec.arch.k||''):'');
+  if(inf&&a.formationType){ inf.f=a.formationType; inf.src='카드 진형 + 추론 배치';
+    inf.why='카드에 진형('+a.formationType+')만 적혀 있어, 역할로 자리를 나눴습니다. '+inf.why; }
+  return inf;
+}
+function formRecHTML(fr){
+  if(!fr) return '';
+  const rows=(fr.front&&fr.front.length? formRowLbl('전열',fr.front):'')+
+             (fr.back&&fr.back.length? formRowLbl('후열',fr.back):'');
+  const shapeEmpty=(!(fr.front||[]).length&&!(fr.back||[]).length)
+    ? formRowLbl('배치',(fr.heroes||[]).map(h=>({pos:0,h:h}))) : '';
+  return '<div class="formrec"><div class="fh"><span class="fname">'+esc(fr.f||'진형 기록 없음')+'</span>'+
+    '<span class="fsrc">'+esc(fr.src||'')+'</span>'+
+    '<span class="tiny muted">영웅을 눌러 상세 보기</span></div>'+
+    '<div class="formgrid">'+(rows||shapeEmpty)+'</div>'+
+    (fr.why?'<div class="fwhy">'+esc(fr.why)+'</div>':'')+'</div>';
+}
+
+/* ── 상대 펫 → 우리 공격 펫 추천 ───────────────────────────────
+   1) 상대 방어덱·펫이 적힌 실전 기록의 공격 펫 2) 리플레이 펫 3) 카드 펫
+   4) 펫 역할로 추론 (세나리뷰 12/10: 루 81.9% · 파이크 81.8% · 연지 76.0%) */
+const PET_ROLE_KO={'생존':'생존·방어','화력':'화력','적중':'효과 적중(CC)','디버프':'디버프','PVE':'PVE 전용'};
+function petInfo(n){ return (D.pets||[]).filter(p=>p.name===n)[0]||null; }
+function petPickRec(dkey, pet, deck, rec){
+  const PM=(D.guildwar||{}).petMatchups||[];
+  const ev=pet&&dkey? PM.filter(r=>gwKey(r.d)===dkey&&r.dp===pet):[];
+  if(ev.length){
+    const best=ev.slice().sort((x,y)=> (y.awin||0)-(x.awin||0) || (y.n||0)-(x.n||0))[0];
+    const same=deck? ev.filter(r=>gwKey(r.a)===gwKey(deck))[0] : null;
+    const pick=(same&&same.ap)||best.ap;
+    return {pet:pick, basis:'record',
+      why:'같은 방어덱에 상대 펫 '+pet+'을 둔 실전 기록 '+(same?same.n+'판':'')+'에서 공격 펫 '+(pick||'')+'로 뚫었습니다'+
+        (best? ' (최고 '+gwPct(best.awin)+', '+best.n+'판)':'')+'.' };
+  }
+  const plan=rec&&rec.plan;
+  if(plan&&plan.pet&&/^[\uAC00-\uD7A3]+$/.test(plan.pet)) return {pet:plan.pet, basis:'plan', why:'같은 3인 조합의 승리 리플레이에 적힌 공격 펫입니다.'};
+  const pi=pet? petInfo(pet) : null;
+  const role=pi&&pi.role;
+  let pick='루', why='';
+  if(role==='적중'){ pick='파이크'; why='상대 펫이 효과 적중('+pet+')을 올려 CC를 넣어 옵니다. 효과 저항 25%·방어력 16%인 파이크로 막는 것이 기본입니다.'; }
+  else if(role==='화력'){ pick='루'; why='상대 펫이 화력('+pet+')을 올리므로 방어력 28%인 루로 버티면서 한 명씩 끊는 편이 안전합니다.'; }
+  else if(role==='디버프'){ pick='파이크'; why='상대 펫이 디버프('+pet+')를 겁니다. 효과 저항이 붙은 파이크가 맞습니다.'; }
+  else if(role==='생존'){ pick='루'; why='상대가 생존 펫('+pet+')으로 버티면 길드전 승률 1위(81.9%)인 루로 우리 쪽도 버티며 딜 교환을 늘립니다.'; }
+  else if(role==='PVE'){ pick='루'; why='상대 펫 '+pet+' — PVE용이라 길드전 효과가 거의 없습니다. 기본형 루로 가면 됩니다.'; }
+  else { pick='루'; why='길드전 공격 펫은 루(81.9%)·파이크(81.8%)가 가장 안전합니다. 첫 자리는 루로 두고 상대 CC가 강하면 파이크로 바꾸세요.'; }
+  return {pet:pick, basis:'infer', why:why};
+}
+function petRecHTML(out){
+  if(!out||!out.best) return '';
+  const pr=out.petRec; if(!pr||!pr.pet) return '';
+  const pi=petInfo(pr.pet);
+  return '<div class="petrec">'+(pi?'<span class="petart sm" role="img" aria-label="'+esc(pr.pet)+'" style="--c:'+pi.col+';--r:'+pi.row+'"></span>':'')+
+    '<span class="lb">공격 펫</span>'+
+    (out.pet?'<span class="tiny muted">상대 펫 '+esc(out.pet)+' →</span>':'')+
+    '<button class="tgo first" type="button" data-pet="'+esc(pr.pet)+'" style="cursor:pointer">'+esc(pr.pet)+'</button>'+
+    '<span class="tgtag'+(pr.basis==='infer'?'':' src')+'">'+esc({record:'실전 기록',plan:'리플레이',infer:'추론'}[pr.basis]||'')+'</span>'+
+    '<span class="why">'+esc(pr.why)+'</span></div>';
+}
+
+function gwRecommend(picked, pet){
   picked=picked.filter(Boolean).slice(0,3);
+  pet=pet||'';
   const idx=gwIndex(), pk=gwKey(picked), ar=gwArchOf(picked);
   const bag=idx.byDef[pk], mirror=h=>gwKey(h)===pk;
-  const out={picked:picked.slice(),arch:ar,kind:'',list:[],mirrorSkipped:false};
-  const push=(deck,ev,kind)=>{
+  const out={picked:picked.slice(),arch:ar,kind:'',list:[],mirrorSkipped:false,pet:pet,petHits:0,petRec:null,form:null};
+  const push=(deck,ev,kind,extra)=>{
     const t=idx.teams[gwKey(deck)]; if(!t) return;
     const e=gwEst(ev, kind==='exact'? null : t.arch[ar.k]); if(!e) return;
     let est=e.est; 
     if(kind==='arch') est=50+(est-50)*0.55;    /* 유형 전적만 있는 경우는 더 보수적으로 */
     est=Math.max(5,Math.min(90,est));
-    out.list.push({deck:t.h.slice(),est:est,weight:e.weight,kind:kind,ev:ev||[],
-      arch:t.arch[ar.k]||null,overall:{g:t.g,w:t.w}});
+    out.list.push(Object.assign({deck:t.h.slice(),est:est,weight:e.weight,kind:kind,ev:ev||[],
+      arch:t.arch[ar.k]||null,overall:{g:t.g,w:t.w}}, extra||{}));
   };
+  /* 0) 상대 펫까지 적힌 실전 기록이 있으면 그것이 가장 직접적인 근거다 */
+  const PM=(D.guildwar||{}).petMatchups||[];
+  const petRows=pet? PM.filter(r=>gwKey(r.d)===pk&&r.dp===pet):[];
+  if(petRows.length){
+    petRows.filter(r=>r.n>=20&&!mirror(r.a)).forEach(r=>{
+      const est=50+(r.awin-50)*r.n/(r.n+40);   /* 상대 조합·펫까지 같은 실전 기록이라 그대로 쓴다 */
+      out.list.push({deck:r.a.slice(),est:Math.max(5,Math.min(90,est)),weight:r.n,kind:'exactPet',
+        ev:[{ov:4,d:r.d,g:r.n,w:Math.round(r.n*r.awin/100),wgt:1,dp:r.dp}],arch:null,
+        overall:{g:r.n,w:Math.round(r.n*r.awin/100)},petRow:r});
+    });
+    if(out.list.length) out.kind='exactPet';
+  }
   /* 1) 상대 방어덱 그대로와 붙은 전적이 있으면 그것만으로 고른다 */
-  if(bag){
+  if(!out.list.length&&bag){
     const exact=bag.rows.filter(r=>r.g>=10);
     if(exact.length){
       out.mirrorSkipped=exact.some(r=>mirror(r.h));
@@ -2186,6 +2484,13 @@ function gwRecommend(picked){
   const inner=out.best? out.list.filter(x=>out.best.deck.every(n=>x.deck.indexOf(n)<0)&&x.est>=52)[0] : null;
   out.second=inner||(out.list[1]&&out.list[1].est>=52? out.list[1]:null);
   out.plan=out.best?gwPlanFor(out.best.deck):null;
+  /* 상대 펫으로 뚫은 공격 조합이 몇 건인지 (배지용) */
+  out.petHits=pet? out.list.filter(x=>x.kind==='exactPet').length : 0;
+  if(out.best){
+    out.form=gwFormation(out.best.deck, out);
+    out.petRec=petPickRec(pk, pet, out.best.deck, out);
+    /* 상대 펫을 골랐는데 그 펫으로 검증된 공격 펫이 없으면 리플레이·추론 근거를 그대로 쓴다 */
+  }
   return out;
 }
 
@@ -2204,10 +2509,13 @@ function gwRecoHTML(rec){
   const b=rec.best;
   if(!b) return '<div class="reco"><div class="rh2">🧠 조합 상성 기반 추천 파훼덱</div>'+
     '<div class="why">이 조합으로 검증된 공격팀을 찾지 못했습니다. 영웅을 한 명 바꿔 다시 찾아보세요.</div></div>';
-  const kindTag={exact:'상대 그대로 3/3 전적',near:'2/3 겹치는 전적',arch:'같은 유형 전적',overall:'전체 실전 상위'}[b.kind]||'실전';
+  const kindTag={exact:'상대 그대로 3/3 전적',exactPet:'상대 3명+펫 전적',near:'2/3 겹치는 전적',arch:'같은 유형 전적',overall:'전체 실전 상위'}[b.kind]||'실전';
   const ev=(b.ev||[]).slice().sort((x,y)=> (y.ov-x.ov)||(y.g-x.g))[0]||null;
   let why='';
-  if(b.kind==='exact'&&ev){
+  if(b.kind==='exactPet'&&ev){
+    why='선택한 방어덱 <b>'+esc(rec.picked.join(' · '))+'</b>에 상대 펫 <b>'+esc(ev.dp||rec.pet)+'</b>까지 같게 둔 <b>'+ev.g+'판</b> 기록에서 <b>'+esc(b.deck.join(' · '))+
+      '</b>가 <b>'+gwPct(100*ev.w/ev.g)+'</b>로 뚫었습니다. 영웅 3명과 상대 펫이 모두 같은 실측이라 추정 승률 <b>'+gwPct(b.est)+'</b>입니다.';
+  }else if(b.kind==='exact'&&ev){
     why='선택한 방어덱 <b>'+esc(rec.picked.join(' · '))+'</b> 그대로와 붙은 <b>'+ev.g+'판</b> 기록에서 <b>'+esc(b.deck.join(' · '))+
       '</b>가 <b>'+gwPct(100*ev.w/ev.g)+'</b>로 가장 잘 뚫었습니다. 상대 3명을 그대로 상대한 실측이라 추정 승률 <b>'+gwPct(b.est)+'</b>입니다.';
   }else if(b.kind==='near'&&ev){
@@ -2229,8 +2537,11 @@ function gwRecoHTML(rec){
     const on=inRecoRound(r,rec);
     return '<button class="rdb" data-reco-round="'+r+'" aria-pressed="'+on+'">'+r+'R 담기</button>';
   }).join('');
+  /* 진형·스킬·펫·장비는 같은 3인 조합 기준 */
   const skills=(plan&&plan.sk&&plan.sk.length)? '<span class="lbl" style="margin-top:4px">스킬 예약 '+(plan.d?'('+esc(plan.d.join(' · '))+' 리플레이)':'')+'</span>'+skillFlow(plan.sk) :
-    '<div class="tiny muted" style="margin-top:7px">이 조합의 진형·스킬 예약 리플레이는 아직 없습니다. 아래 반지·세트를 우선 맞추세요.</div>';
+    '<div class="tiny muted" style="margin-top:7px">이 조합의 스킬 예약 리플레이는 아직 없습니다. 아래 진형·반지·세트를 우선 맞추세요.</div>';
+  const formHTML=formRecHTML(rec.form);
+  const petHTML=petRecHTML(rec);
   const builds=gwBuildRows(b.deck);
   const sec=rec.second;
   const secShare=sec? sec.deck.filter(n=>b.deck.indexOf(n)>=0):[];
@@ -2245,13 +2556,15 @@ function gwRecoHTML(rec){
     '<div class="rh2">🧠 조합 상성 기반 추천 파훼덱 <span class="rsrc">'+esc(kindTag)+'</span></div>'+
     '<div class="why">'+why+'</div>'+
     '<div class="deckline">'+b.deck.map(n=>heroChip(n)).join('')+'<span class="tiny muted">← 이 3명으로 공격</span></div>'+
+    formHTML+petHTML+
     '<div class="rline"><span class="rk">추정 승률</span><b>'+gwPct(b.est)+'</b>'+
       (ev?'<span class="rm">근거 '+ev.g+'판</span>':'')+
       '<span class="rm">전체 '+b.overall.g+'판 '+gwPct(100*b.overall.w/b.overall.g)+'</span></div>'+
     gwThreatsHTML(rec.picked)+
     skills+
     (builds.length?buildTable(builds,'공격덱 필수 장비 · 반지'):'')+
-    '<div class="tags">'+[kindTag,'추정 '+gwPct(b.est),gwRoleLine(rec.picked),'실전 '+b.overall.g+'판'].filter(Boolean).map(t=>'<span>'+esc(t)+'</span>').join('')+'</div>'+
+    '<div class="tags">'+[kindTag,'추정 '+gwPct(b.est),gwRoleLine(rec.picked),'실전 '+b.overall.g+'판']
+      .concat(rec.pet? ['상대 펫 '+rec.pet] : []).filter(Boolean).map(t=>'<span>'+esc(t)+'</span>').join('')+'</div>'+
     '<span class="lbl">내 공격대에 담기</span><div class="rdbtns">'+rd+
       '<button class="gsim-open" type="button" data-reco-sim="1" title="이 추천 조합과 선택한 방어덱으로 3:3 모의전을 재생">▶ 모의전 테스트</button></div>'+
     secHTML+
@@ -2276,29 +2589,70 @@ function toggleRecoRound(r,rec){
   saveRound(r); renderRounds();
 }
 
+/* 상대 펫만 골랐을 때 — 그 펫으로 기록된 방어덱과 뚫은 공격팀을 모아 보여 준다. */
+function petOnlyHTML(pet){
+  const PM=(D.guildwar||{}).petMatchups||[];
+  const p=petInfo(pet);
+  const rows=PM.filter(r=>r.dp===pet);
+  const byDef={};
+  rows.forEach(r=>{ const k=gwKey(r.d);
+    if(!byDef[k]||r.awin>byDef[k].awin||(r.awin===byDef[k].awin&&r.n>byDef[k].n)) byDef[k]=r; });
+  const list=Object.keys(byDef).map(k=>byDef[k]).sort((a,b)=> (b.awin-a.awin)||(b.n-a.n));
+  let head='<div class="resbar">'+(p?'<span class="petart sm" role="img" aria-label="'+esc(pet)+'" style="--c:'+p.col+';--r:'+p.row+'"></span>':'')+
+    '<span class="rb hit">상대 펫 <b>'+esc(pet)+'</b></span><span class="rb">기록 <b>'+rows.length+'</b>건</span>'+
+    '<span class="rb">방어덱 <b>'+list.length+'</b></span></div>';
+  if(!list.length){
+    return head+'<div class="emptyres">'+esc(pet)+'으로 기록된 길드전 방어덱이 아직 없습니다. 세나리뷰 12/10 시뮬 표에 펫이 적힌 방어덱만 모읍니다.<br>방어 영웅을 3명 넣으면 역할·전적으로 추천합니다.</div>';
+  }
+  return head+'<div class="between" style="margin-bottom:8px"><b class="small" style="color:#f0dca6">'+esc(pet)+' 펫 방어덱 · 뚫은 공격팀</b>'+
+    '<span class="tiny muted">공격 성공률 높은 순</span></div>'+
+    list.slice(0,8).map(r=>{
+      const card=(gwCounters()||[]).filter(c=>gwKey((c.defense||{}).heroes||[])===gwKey(r.d))[0];
+      return '<div class="ev setcard"><div class="ev-hd"><span class="tag">방어덱</span>'+
+        '<b style="font-size:12px">'+esc(r.d.join(' · '))+'</b><span class="tg" style="margin-left:auto;font-size:10px;color:#8ce0bd">공격 '+gwPct(r.awin)+'</span></div>'+
+        '<div class="tiny muted" style="margin-top:4px">'+esc(r.df||'')+' · 상대 펫 <b>'+esc(r.dp)+'</b> · '+r.n+'판 만남</div>'+
+        '<div class="deckline" style="margin:7px 0 4px">'+r.a.map(n=>heroChip(n)).join('')+'</div>'+
+        '<div class="tiny muted">공격 펫 '+esc(r.ap)+' · '+(card? '카드: '+(card.attack.heroes||[]).join(' · ') : '카드 없음')+'</div></div>';
+    }).join('')+
+    '<div class="tiny muted" style="margin-top:10px">방어 영웅 3명을 넣으면 이 펫을 반영해 3/3 실전 파훼덱을 먼저 찾고, 없으면 상성·전적으로 추천합니다.</div>';
+}
+
 function renderFindResult(scroll){
   const box=$('#gw-result'); if(!box) return;
   const picked=gwState.heroes.slice(0,3);
   gwState.shown=true;
-  if(!picked.length){ box.innerHTML=''; return; }
-  const f=findCounters(picked);
+  if(!picked.length){
+    box.innerHTML=gwState.pet? petOnlyHTML(gwState.pet) : '';
+    if(gwState.pet&&scroll!==false){
+      const top=box.getBoundingClientRect().top+window.pageYOffset-72;
+      try{ window.scrollTo({top:top,behavior:'smooth'}); }catch(e){ window.scrollTo(0,top); }
+    }
+    return;
+  }
+  const pet=gwState.pet||'';
+  const f=findCounters(picked,pet);
   const three=f.full.length, two=f.part.filter(x=>x.hit===2).length, one=f.part.filter(x=>x.hit===1).length;
+  const petHit=f.full.filter(x=>x.pm==='match').length;
+  const pobj=pet?(D.pets||[]).filter(x=>x.name===pet)[0]:null;
 
   let html='<div class="resbar">'+picked.map(n=>'<span class="rb">방어 '+esc(n)+'</span>').join('')+
-    '<span class="rb'+(three?' hit':'')+'">3/3 <b>'+three+'</b></span>'+
+    (pet?'<span class="rb pet" data-pet="'+esc(pet)+'" role="button" tabindex="0" style="cursor:pointer" title="'+esc(pet)+' 상세 보기">'+(pobj?'<span class="petart sm" role="img" aria-label="'+esc(pet)+'" style="--c:'+pobj.col+';--r:'+pobj.row+'"></span>':'')+
+      '상대 펫 '+esc(pet)+'</span>':'')+
+    '<span class="rb'+(three?' hit':'')+'">3/3 <b>'+three+'</b>'+(pet?' · 펫 일치 <b>'+petHit+'</b>':'')+'</span>'+
     '<span class="rb">2/3 <b>'+two+'</b></span>'+
     '<span class="rb">1/3 <b>'+one+'</b></span></div>';
 
   let reco=null;
   if(three){
     html+='<div class="between" style="margin-bottom:8px"><b class="small" style="color:#f0dca6">실전 파훼덱 · 3/3 일치</b>'+
-      '<span class="tiny muted">공격 성공률 높은 순</span></div>';
+      '<span class="tiny muted">'+(pet?'상대 펫 일치 먼저 · ':'')+'공격 성공률 높은 순</span></div>';
     html+=f.full.slice(0,4).map((x,i)=>gwCard(x.c,i)).join('');
   }else if(picked.length<3){
     html+='<div class="reco"><div class="rh2">🧠 조합 상성 기반 추천 파훼덱</div>'+
-      '<div class="why">방어 영웅 <b>3명을 모두 채우면</b> 실전 전적에서 그 방어덱을 뚫은 3인 공격팀을 찾아 드립니다. 지금은 아래 실전 기록만 보여드립니다.</div></div>';
+      '<div class="why">방어 영웅 <b>3명을 모두 채우면</b> 실전 전적에서 그 방어덱을 뚫은 3인 공격팀을 찾아 드립니다.'+
+      (pet?' 상대 펫 <b>'+esc(pet)+'</b>까지 함께 봅니다.':'')+' 지금은 아래 실전 기록만 보여드립니다.</div></div>';
   }else{
-    reco=gwRecommend(picked);
+    reco=gwRecommend(picked,pet);
     gwState.reco=reco;
     html+=gwRecoHTML(reco);
   }
@@ -2370,6 +2724,9 @@ function wireGuildwar(){
     slots.addEventListener('click',e=>{
       const rm=e.target.closest('[data-rm]');
       if(rm){ e.stopPropagation(); gwState.heroes.splice(+rm.dataset.rm,1); gwSlotBar(); if(gwState.shown) renderFindResult(false); return; }
+      const rmp=e.target.closest('[data-rmpet]');
+      if(rmp){ e.stopPropagation(); gwState.pet=''; gwSlotBar(); if(gwState.shown) renderFindResult(false); return; }
+      if(e.target.closest('[data-petslot]')){ openPetPick(); return; }
       const sl=e.target.closest('[data-slot]');
       if(sl) openPick(+sl.dataset.slot);
     });
@@ -2379,13 +2736,13 @@ function wireGuildwar(){
   });
   const find=$('#gw-find');
   if(find) find.addEventListener('click',()=>{
-    if(!gwState.heroes.length){ toast('방어 영웅을 먼저 넣어 주세요'); return; }
+    if(!gwState.heroes.length && !gwState.pet){ toast('방어 영웅이나 상대 펫을 먼저 넣어 주세요'); return; }
     renderFindResult(true);
   });
   const resetTop=$('#gw-slot-reset-top');
   if(resetTop) resetTop.addEventListener('click',()=>{
-    gwState.heroes=[]; gwState.shown=false; $('#gw-result').innerHTML='';
-    gwSlotBar(); toast('방어덱을 비웠어요');
+    gwState.heroes=[]; gwState.pet=''; gwState.shown=false; $('#gw-result').innerHTML='';
+    gwSlotBar(); toast('방어덱과 상대 펫을 비웠어요');
   });
   const q=$('#gw-q');
   if(q&&!q.dataset.wired){ q.dataset.wired='1';
@@ -2446,20 +2803,31 @@ function petArts(text){
   const P=D.pets||[];
   const found=P.filter(p=>text.indexOf(p.name)>=0).slice(0,2);
   if(!found.length) return '<span class="ptx" style="font-size:10.5px">'+esc(text)+'</span>';
-  return found.map(p=>'<span class="petart sm" role="img" aria-label="'+esc(p.name)+'" title="'+esc(p.name)+'" style="--c:'+p.col+';--r:'+p.row+'"></span>').join('')+
+  return found.map(p=>'<span class="petart sm" role="button" tabindex="0" data-pet="'+esc(p.name)+'" aria-label="'+esc(p.name)+' 상세" title="'+esc(p.name)+'" style="--c:'+p.col+';--r:'+p.row+';cursor:pointer"></span>').join('')+
     '<span class="ptx" style="font-size:10.5px">'+esc(found.map(p=>p.name).join(' · '))+'</span>';
 }
 function vsPanelMine(a){
   const sk=a.skills||[];
   const ups=sk.filter(s=>slotKind(s.slot)[0]==='up').length;
   const downs=sk.filter(s=>slotKind(s.slot)[0]!=='up').length;
-  const back=(a.back||[]).slice(), front=a.front||[];
+  const back=(a.back||[]).slice(), front=(a.front||[]).slice();
   const heroes=(a.heroes||[]).slice(0,3);
-  const hasForm=!!(back.length||front.length);
-  /* 리플레이에 진형 기록이 없는 카드는 빈 칸 대신 영웅 3명을 한 줄로 보여준다 */
+  let hasForm=!!(back.length||front.length);
+  /* 기록에 일부만 올라 있으면 나머지 영웅을 빈 줄에 채운다(1명만 그려지는 카드 방지) */
+  if(hasForm){
+    const placed=back.concat(front).map(x=>x.h);
+    const rest=heroes.filter(h=>placed.indexOf(h)<0);
+    if(rest.length){ (back.length? back : front).push(...rest.map(h=>({pos:0,h:h}))); }
+    hasForm=!!(back.length||front.length);
+  }
+  /* 리플레이에 진형 기록이 없는 카드는 진형·자리 배치를 추론해 보여 준다(빈 칸 방지) */
+  let inf=null;
+  if(!hasForm&&heroes.length) inf=inferPlacement(heroes, gwArchOf(heroes).k);
   const board=hasForm? (formRowLbl('후열',back)+formRowLbl('전열',front))
-    : formRowLbl('배치',heroes.map(h=>({pos:0,h:h})));
-  const formLbl=a.formationType||(hasForm?'':'진형 기록 없음');
+    : (inf&&((inf.front||[]).length||(inf.back||[]).length)
+        ? (formRowLbl('전열',inf.front)+formRowLbl('후열',inf.back))
+        : formRowLbl('배치',heroes.map(h=>({pos:0,h:h}))));
+  const formLbl=a.formationType||(hasForm?'':(inf? inf.f+' · 추론' : '진형 기록 없음'));
   return '<div class="vsp mine">'+
     '<div class="vh"><span class="vt">내 파훼 공격팀</span>'+(formLbl?'<span class="vb">'+esc(formLbl)+'</span>':'')+'</div>'+
     '<div class="vsbody"><div class="formgrid">'+board+'</div>'+
@@ -2476,6 +2844,7 @@ function vsPanelFoe(d){
   return '<div class="vsp foe">'+
     '<div class="vh"><span class="vt">상대 방어팀</span>'+((d.type)?'<span class="vb">'+esc(d.type)+'</span>':'')+'</div>'+
     '<div class="vsbody"><div class="formgrid">'+formRowLbl('배치',items)+'</div></div>'+
+    (d.pet?'<div class="petrow"><span class="lb">펫</span>'+petArts(d.pet)+(d.petSrc?'<span class="ptx" style="font-size:9.5px">'+esc(d.petSrc)+'</span>':'')+'</div>':'')+
     '</div>';
 }
 
@@ -2565,13 +2934,18 @@ function gwCard(c,i){
   const hold=d.hold!=null? d.hold+'%' : null;
   const alt=(c.alts||[]).filter(x=>(x.games||x.src||x.real)).slice(0,5);
   const hit=gwState.heroes.length? matchCount(c,gwState.heroes):0;
-  const hitBadge=gwState.heroes.length&&isDefenseCard(c)? '<span class="hitbadge'+(hit?'':' h0')+'">'+hit+'/'+gwState.heroes.length+' 일치</span>':'';
+  const petSel=gwState.pet||'';
+  const pm=petSel&&isDefenseCard(c)? petMatch(c,petSel) : 'none';
+  let hitBadge=gwState.heroes.length&&isDefenseCard(c)? '<span class="hitbadge'+(hit?'':' h0')+'">'+hit+'/'+gwState.heroes.length+' 일치</span>':'';
+  if(pm==='match') hitBadge+='<span class="hitbadge" style="border-color:rgba(92,201,167,.55);color:#a9ecd2">+ 펫 일치</span>';
+  else if(pm==='diff') hitBadge+='<span class="hitbadge h0">펫 다름 ('+esc(petOfCard(c))+')</span>';
   const rd=[1,2,3].map(r=>'<button class="rdb" data-round="'+r+'" data-cid="'+esc(c.id)+'" aria-pressed="'+inRound(r,c.id)+'">'+r+'R 담기</button>').join('');
   const simBtn='<button class="gsim-open" type="button" data-sim="'+esc(c.id)+'" title="이 카드의 파훼덱·방어덱으로 3:3 모의전을 재생">▶ 모의전 테스트</button>';
   const meta=[];
   if(d.battles) meta.push(d.battles+'판');
   if(hold) meta.push('방어율 '+hold);
   if(d.type) meta.push(d.type);
+  if(d.pet) meta.push('펫 '+d.pet);
   const tips=(c.tips&&c.tips.length)?'<span class="lbl">파훼 핵심</span><ul class="note-list">'+c.tips.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>':'';
 
   /* 방어덱이 없는 카드 = 공격 조합 카드(기드온 공격 등). 방어 매칭에는 쓰지 않고
@@ -3047,15 +3421,68 @@ function gearCard(g){
     (g.src?'<div class="tiny muted" style="margin-top:5px">'+esc(g.src)+'</div>':'')+
   '</div>';
 }
+function tuneOpt(name){
+  const T=D.tuning||{}, list=T.options||[];
+  const base=String(name||'').replace(/\s*\(%\)\s*/g,'').trim();
+  return list.filter(o=>String(o.name||'').replace(/\s*\(%\)\s*/g,'').trim()===base)[0]||null;
+}
+function legendGrade(o){
+  if(!o||!o.grades) return '';
+  const m=/전설\s*([\d.]+%)/.exec(o.grades);
+  return m? '전설 '+m[1] : String(o.grades);
+}
+function tuneChip(name,first){
+  const o=tuneOpt(name);
+  const label=String(name||'').replace(/\s*\(%\)\s*$/,'');
+  const gr=legendGrade(o);
+  return '<span class="tgo'+(first?' first':'')+'"'+(o&&o.effect?' title="'+esc(label+' — '+o.effect)+'"':'')+'>'+
+    (first?'':'→ ')+esc(label||'—')+(gr?'<span class="gr">'+esc(gr)+'</span>':'')+'</span>';
+}
+/* 영웅 상세 맨 위의 '조율 · 전용장비' — 177종 모두 빈 줄 없이 같은 모양으로 나온다. */
+function tuneGearBlock(h){
+  const eg=h.eg||{}, t=h.tune||{};
+  const T=D.tuning||{};
+  const basisTag={hero:'영웅별 자료',guide:'가이드 문장',role:'역할 기본값'}[t.basis]||'';
+  let egHTML;
+  if(eg.state==='released'&&eg.name){
+    egHTML='<div class="tgtop"><span class="tgsub">전용장비</span>'+
+      '<div class="tgeg"><span class="nm">'+esc(eg.name)+'</span>'+
+      '<span class="tgtag src">전용</span>'+(eg.itemId?'<span class="tgtag">'+esc(eg.itemId)+'</span>':'')+'</div></div>';
+  }else{
+    egHTML='<div class="tgtop"><span class="tgsub">전용장비</span><span class="tgnone">'+
+      (eg.state==='none'?'전용장비 미출시':'전용장비 자료 없음')+'</span></div>';
+  }
+  let tuneHTML;
+  if(t.first){
+    const opts=[tuneChip(t.first,true)];
+    if(t.second) opts.push(tuneChip(t.second,false));
+    const why=[t.why,t.context].filter(Boolean).join(' · ');
+    tuneHTML='<div class="tgrow"><span class="tgk">조율</span><div class="tgopts">'+opts.join('')+
+      (basisTag?'<span class="tgtag'+(t.basis==='hero'?' src':'')+'">'+esc(basisTag)+'</span>':'')+'</div></div>'+
+      (why?'<div class="tgwhy">'+esc(why)+'</div>':'')+
+      (t.confidence==='high'||t.confidence==='medium'||t.confidence==='low'
+        ? '<div class="tgwhy" style="margin-top:3px">자료 확인도 '+esc({high:'높음',medium:'보통',low:'참고'}[t.confidence]||t.confidence)+
+          (t.source?' · 출처 '+(/^https?:/.test(t.source)?'<a href="'+esc(t.source)+'" target="_blank" rel="noopener" style="color:#b9a97f">원문</a>':esc(t.source)):'')+'</div>':'');
+  }else{
+    tuneHTML='<div class="tgrow"><span class="tgk">조율</span><span class="tgnone">조율 추천 자료 없음</span></div>'+
+      '<div class="tgwhy">이 영웅은 역할·공개 조율 자료가 확인되지 않았습니다. 전용장비 조율칸 4개는 세팅에 맞춰 직접 고르세요.</div>';
+  }
+  const note=(T.note&&(t.basis==='hero'||t.basis==='role'))
+    ? '<div class="tgwhy" style="margin-top:6px">'+(T.slotCount||4)+'칸 조율 추천은 장착 수치가 아니라 공략 기본값입니다'+
+      (T.reviewedOn?' (자료 확인 '+esc(T.reviewedOn)+')':'')+'. 같은 순위로 제시된 옵션의 1·2순위는 편집 기준입니다.</div>'
+    : '';
+  return '<span class="lbl">조율 · 전용장비</span><div class="tgblock">'+egHTML+tuneHTML+note+'</div>';
+}
 function gearSection(h){
   const builds=(h.gear||[]).slice();
-  if(!builds.length) return '';
   const info=h.hb||{};
+  let out=tuneGearBlock(h);
+  if(!builds.length){ return out; }
   const mine=builds.filter(b=>b.cat==='user'||b.cat==='meta'||b.cat==='guide'||b.cat==='default');
   const live=builds.filter(b=>b.cat==='arena'||b.cat==='gw');
   const order={'user':0,'meta':1,'guide':2,'default':3};
   mine.sort((a,b)=>(order[a.cat]||9)-(order[b.cat]||9));
-  let out='<span class="lbl">추천 장비 · 반지 세팅</span>';
+  out+='<span class="lbl" style="margin-top:16px">추천 장비 · 반지 세팅</span>';
   if(info.base) out+='<div class="tiny muted" style="margin:2px 0 6px">기본 스탯 — 역할별 기준값 (세나리뷰 클라 데이터)</div>'+statChips(info.base);
   out+=mine.map(gearCard).join('');
   if(live.length) out+='<span class="lbl" style="margin-top:16px">콘텐츠별 실전 세팅</span>'+live.map(gearCard).join('');
@@ -3091,6 +3518,42 @@ function gearSection(h){
     '출처 — '+srcBits.join(' · ')+'. 세트·반지 아이콘은 인게임 아이콘입니다.</div>';
   return out;
 }
+function openPet(name){
+  const p=petInfo(name);
+  if(!p) return;
+  const PM=(D.guildwar||{}).petMatchups||[];
+  const asDef=PM.filter(r=>r.dp===name), asAtk=PM.filter(r=>r.ap===name);
+  const sum=rows=>{ const g=rows.reduce((a,r)=>a+(r.n||0),0), w=rows.reduce((a,r)=>a+(r.n||0)*(r.awin||0)/100,0);
+    return {n:rows.length,g:g,w:g? 100*w/g : 0}; };
+  const dSum=sum(asDef), aSum=sum(asAtk);
+  const cards=gwCounters().filter(c=>petOfCard(c)===name).slice(0,6);
+  const roleTxt=p.role? (PET_ROLE_KO[p.role]||p.role) : '';
+  const gtxt={top:'길드전 최상위 (세나리뷰 12/10 기준 81.9~81.8%)',ok:'길드전 사용 가능',low:'길드전에서는 약세 (연지 76.0%)',
+    '':'길드전 기록 없음 — PVE용 펫입니다'}[p.gw||'']||'';
+  const body='<div class="hdetail-hd"><span class="aura" style="background:#5a4a2a"></span>'+
+    '<div class="hdetail-id">'+
+      '<span class="petart" role="img" aria-label="'+esc(name)+'" style="--c:'+p.col+';--r:'+p.row+';width:84px;height:84px;flex:0 0 84px"></span>'+
+      '<div style="min-width:0"><div class="kicker">펫</div><div class="hdetail-nm">'+esc(name)+'</div>'+
+        '<div class="wraprow" style="margin-top:8px">'+(p.grade?'<span class="tag gold">'+esc(p.grade)+'</span>':'')+
+        (roleTxt?'<span class="tag">'+esc(roleTxt)+'</span>':'')+'</div></div></div></div>'+
+    '<div class="tgblock" style="margin-top:4px"><div class="tgtop"><span class="tgsub">효과</span>'+
+      '<div class="tgeg"><span class="nm" style="font-size:12px">'+esc(p.effect||'')+'</span></div></div>'+
+      (gtxt?'<div class="tgwhy">'+esc(gtxt)+'</div>':'')+'</div>'+
+    '<span class="lbl">길드전 기록</span>'+
+    '<div class="statline" style="margin-top:6px">'+
+      '<div><div class="k">방어덱 펫으로</div><div class="v">'+(dSum.g? dSum.n+'조합 '+dSum.g+'판':'기록 없음')+'</div></div>'+
+      '<div><div class="k">그때 방어 성공</div><div class="v">'+(dSum.g? gwPct(dSum.w):'—')+'</div></div>'+
+      '<div><div class="k">공격 펫으로</div><div class="v">'+(aSum.g? aSum.n+'조합 '+aSum.g+'판':'기록 없음')+'</div></div>'+
+      '<div><div class="k">그때 공격 성공</div><div class="v">'+(aSum.g? gwPct(aSum.w):'—')+'</div></div></div>'+
+    (PM.length? '<div class="tiny muted" style="margin-top:7px">세나리뷰 12/10 시뮬레이션 표에 펫이 적힌 방어덱·공격덱만 집계했습니다.</div>':'')+
+    (cards.length? '<span class="lbl" style="margin-top:14px">이 펫이 적힌 방어덱</span><div class="wraprow" style="gap:5px">'+
+      cards.map(c=>(c.defense.heroes||[]).map(h=>heroChip(h)).join('')).join('<span class="tiny muted" style="align-self:center">/</span>')+'</div>':'');
+  $('#sheet-body').innerHTML=body+
+    '<div class="row" style="gap:6px;margin-top:18px"><button class="btn ghost tiny-btn" data-close="1">닫기</button></div>';
+  $('#sheet').classList.add('on'); $('#sheet-bg').classList.add('on');
+  $('#sheet').setAttribute('aria-hidden','false'); document.body.classList.add('lock');
+  $('#sheet').scrollTop=0;
+}
 function openHero(name){
   const h=H[name]; if(!h) return;
   const elc=h.element?elColor(h.element):'#8a7350';
@@ -3098,8 +3561,11 @@ function openHero(name){
   const arenaN=h.arena?parseInt(h.arena,10)||0:0;
   const skills=(h.skills||[]).map(s=>{
     const cls=s.type==='패시브'?'passive':(s.type==='각성'?'awake':(s.type==='기본'?'basic':''));
-    return '<div class="skillcard"><div class="sk '+cls+'">'+esc(s.type)+'</div>'+
-      '<div><b>'+esc(s.name)+'</b><p>'+esc(s.desc)+'</p></div></div>';
+    const ic=s.ic?skillIcon(s.ic):'';
+    const badge='<span class="sk '+cls+'">'+esc(s.type)+'</span>';
+    return '<div class="skillcard">'+(ic||badge)+
+      '<div class="skwrap"><div class="skhd">'+(ic?badge:'')+'<b style="margin:0">'+esc(s.name)+'</b></div>'+
+      '<p>'+esc(s.desc)+'</p></div></div>';
   }).join('');
   const stat=(k,v)=>v?'<div><div class="k">'+k+'</div><div class="v">'+v+'</div></div>':'';
   const gearHTML=gearSection(h);
@@ -3152,6 +3618,7 @@ document.addEventListener('keydown',e=>{ if(e.key!=='Escape') return; if($('#pic
 /* ═══════════ 이벤트 ═══════════ */
 document.addEventListener('click',e=>{
   const hb=e.target.closest('[data-hero]'); if(hb){ openHero(hb.dataset.hero); return; }
+  const pt=e.target.closest('[data-pet]'); if(pt){ openPet(pt.dataset.pet); return; }
   const cp=e.target.closest('[data-copy]');
   if(cp){
     const ok=copyText(cp.dataset.copy);
