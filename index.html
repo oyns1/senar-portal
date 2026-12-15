@@ -3656,7 +3656,7 @@ function cpNickAsLabel(nick){
   const n=cpNickClean(nick);
   return n?cpClip(n,12):'';
 }
-/* 응답 해석 — 성공(배열 안 cid 있는 항목) / 캐릭터 없음 / 회원번호 오류 / 응답 이상 */
+/* 응답 해석 — 닉네임 확인 / 회원번호 확인(넷마블 미제공) / 캐릭터 없음 / 회원번호 오류 / 응답 이상 */
 function cpNickRead(raw){
   let p=raw;
   if(!p||typeof p!=='object') return {phase:'error',msg:''};
@@ -3672,11 +3672,15 @@ function cpNickRead(raw){
   const arr=Array.isArray(rd)?rd:((rd&&typeof rd==='object')?[rd]:[]);
   for(let i=0;i<arr.length;i++){
     const e=arr[i];
-    if(!e||typeof e!=='object'||e.cid==null||e.cid==='') continue;
-    const nick=cpNickClean(e.nickName);
-    if(!nick) continue;
-    return {phase:'ok',nick:nick,msg:''};
+    if(!e||typeof e!=='object') continue;
+    /* 세나 리버스(rewardData·viewDataList = pid)처럼 cid 를 주지 않는 게임이 있다.
+       cid 가 비었다고 건너뛰지 않고, 닉네임이 있으면 그대로 확인된 것으로 본다. */
+    const nick=cpNickClean(e.nickName||e.nickname||e.charName||e.characterName||e.userName);
+    if(nick) return {phase:'ok',nick:nick,msg:''};
   }
+  /* success:true 면 넷마블이 유효한 회원번호임을 확인해 준 것이다.
+     닉네임·캐릭터 ID 를 내려주지 않는 게임도 있으므로 항목이 있으면 통과시킨다. */
+  if(arr.length>0) return {phase:'verified',nick:'',msg:'확인된 회원번호 (넷마블 미제공 게임)'};
   return {phase:'missing',msg:'캐릭터 없음'};
 }
 function cpNickFetch(uid,cb){
@@ -3725,7 +3729,7 @@ function cpNickRun(uid,force){
     cpNickSet(u,out.phase,out.msg,out.nick);
     cpRenderNick();
     cpRenderUids();
-    if(out.phase==='ok'){
+    if(out.phase==='ok'||out.phase==='verified'){
       const h=$('#cp-hint');
       if(h&&String(h.className||'').indexOf('err')>=0) cpHintDefault();
     }
@@ -3764,6 +3768,13 @@ function cpNickHTML(){
     return '<span class="cpn-tag ok">✅ 인게임 닉네임</span>'+
       '<b class="cpn-val">'+esc(nick)+'</b>'+
       (tm?'<span class="cpn-tm">'+esc(tm)+' 확인</span>':'')+cpNickReBtn();
+  }
+  if(phase==='verified'){
+    /* 회원번호는 넷마블이 확인해 줬지만 닉네임을 주지 않는 게임 — 통과 표시 */
+    const vt=(st&&st.at)?cpTime(new Date(st.at).toISOString()):'';
+    return '<span class="cpn-tag ok">✅ 확인된 회원번호</span>'+
+      '<span class="cpn-msg">닉네임은 넷마블 미제공</span>'+
+      (vt?'<span class="cpn-tm">'+esc(vt)+' 확인</span>':'')+cpNickReBtn();
   }
   if(phase==='missing')
     return '<span class="cpn-tag bad">❌ 회원번호를 확인해 주세요</span>'+
@@ -4219,8 +4230,10 @@ function cpRunBatch(){
   }
   if(!/^[0-9]{6,20}$/.test(uid)) cpHint('warn','회원번호는 보통 숫자입니다. 숫자가 맞는지 한 번 확인해 주세요.');
   else cpHintDefault();
-  /* 직전 닉네임 조회에서 없는 회원번호로 확인됐으면 쿠폰을 쏘지 않고 먼저 확인시킨다 */
+  /* 직전 닉네임 조회에서 없는 회원번호로 확인됐으면 쿠폰을 쏘지 않고 먼저 확인시킨다.
+     verified(넷마블이 회원번호를 확인해 준 상태)는 정상 계정이므로 막지 않는다. */
   const ns=cpNickState(uid);
+  if(ns&&ns.phase==='verified') cpHintDefault();
   if(ns&&ns.phase==='missing'){
     cpHint('err','회원번호를 확인해 주세요. 중계 서버에서 이 회원번호의 캐릭터를 찾지 못했어요. 쿠폰은 보내지 않았어요 — 닉네임을 다시 확인하는 중이니 결과를 보고 한 번 더 눌러 주세요.');
     cpNickRun(uid,true);
