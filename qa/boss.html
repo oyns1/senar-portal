@@ -2573,7 +2573,10 @@ input,textarea,select,option,[contenteditable=""],[contenteditable="true"],
     },
     removeChannel: function(){ return thenable({}); }
   };
-  window.supabase = { createClient: function(){ return client; } };
+  /* CDN SDK 가 나중에 window.supabase 를 덮어쓰지 못하게 getter/setter 로 고정한다 */
+  var MOCK = { createClient: function(){ return client; } };
+  try{ Object.defineProperty(window, 'supabase', { configurable: true, get: function(){ return MOCK; }, set: function(){} }); }
+  catch(e){ window.supabase = MOCK; }
 })();
 </script>
 
