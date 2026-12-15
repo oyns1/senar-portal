@@ -2396,15 +2396,17 @@ input,textarea,select,option,[contenteditable=""],[contenteditable="true"],
 
 /* 포럼 본문 팝업 */
 .fmod-bg{position:fixed;inset:0;z-index:120;background:rgba(3,5,10,.76);
-  opacity:0;pointer-events:none;transition:opacity .22s}
-.fmod-bg.on{opacity:1;pointer-events:auto}
+  opacity:0;pointer-events:none;visibility:hidden;
+  transition:opacity .22s,visibility 0s linear .22s}
+.fmod-bg.on{opacity:1;pointer-events:auto;visibility:visible;transition:opacity .22s,visibility 0s}
 .fmod{position:fixed;z-index:121;left:50%;top:50%;transform:translate(-50%,-48%);
   width:min(720px,calc(100% - 24px));max-height:min(86vh,900px);display:flex;flex-direction:column;
   border-radius:20px;border:1px solid rgba(245,208,118,.26);
   background:linear-gradient(180deg,rgba(16,23,38,.99),rgba(9,13,22,.99));
-  box-shadow:0 40px 100px -40px #000;opacity:0;pointer-events:none;
-  transition:opacity .22s,transform .22s}
-.fmod.on{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
+  box-shadow:0 40px 100px -40px #000;opacity:0;pointer-events:none;visibility:hidden;
+  transition:opacity .22s,transform .22s,visibility 0s linear .22s}
+.fmod.on{opacity:1;pointer-events:auto;visibility:visible;transform:translate(-50%,-50%);
+  transition:opacity .22s,transform .22s,visibility 0s}
 .fmod-hd{display:flex;gap:10px;align-items:flex-start;padding:14px 16px 10px;
   border-bottom:1px solid rgba(255,255,255,.06)}
 .fmod-hd .fh{min-width:0;flex:1}
@@ -7159,7 +7161,15 @@ function cineCreate(v){
         onReady:function(ev){
           CINE.ready=true; CINE.fails=0;
           try{ ev.target.mute(); }catch(e){}
+          cineAllow();                     /* iframe 에 autoplay 권한을 붙여 자동 재생이 막히지 않게 */
           if(CINE.want&&CINE.inView&&!document.hidden){ try{ ev.target.playVideo(); }catch(e){} }
+          setTimeout(function(){           /* 브라우저가 첫 자동재생을 막았으면 한 번 더 */
+            try{
+              if(!CINE.player||!CINE.player.getPlayerState) return;
+              var st=CINE.player.getPlayerState();
+              if(CINE.want&&CINE.inView&&!document.hidden&&(st===-1||st===5)) CINE.player.playVideo();
+            }catch(e){}
+          },1600);
         },
         onStateChange:function(ev){
           if(!window.YT) return;
@@ -7174,6 +7184,16 @@ function cineCreate(v){
       }
     });
   }catch(e){ cineFallback('유튜브 플레이어를 만들지 못했습니다 · 일러스트로 보여 드립니다'); }
+}
+
+function cineAllow(){
+  try{
+    var f=document.querySelector('#cine-yt iframe');
+    if(!f) return;
+    f.setAttribute('allow','autoplay; encrypted-media; picture-in-picture; fullscreen');
+    f.setAttribute('title','세나 리버스 공식·공략 영상');
+    f.setAttribute('referrerpolicy','strict-origin-when-cross-origin');
+  }catch(e){}
 }
 
 function cineGo(step){
