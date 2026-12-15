@@ -3624,6 +3624,7 @@ function cpChipHTML(it,active,armed){
   const lb=it.label||'계정';
   return '<span class="cp-chip'+(active?' active':'')+(armed?' armed':'')+'" data-cp-uid="'+esc(it.uid)+'"'+
     ' role="button" tabindex="0" aria-pressed="'+(active?'true':'false')+'"'+
+    ' aria-label="'+esc(lb+' 계정으로 전환 ('+cpShortUid(it.uid)+')')+'"'+
     ' title="'+esc(lb+' · '+it.uid)+'">'+
     '<b class="lb">'+esc(lb)+'</b>'+
     '<span class="nm">('+esc(cpShortUid(it.uid))+')</span>'+
