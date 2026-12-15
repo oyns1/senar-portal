@@ -8322,6 +8322,8 @@ function adminOn(){ return !!(V.me && V.me.role === 'admin'); }
 function syncAdminTab(){
   var t = byId('tab-admin'); if(!t) return;
   if(adminOn()) remCls(t, 'hid'); else addCls(t, 'hid');
+  /* 탭이 나타나/사라지면 탭 폭이 달라진다 — 금빛 인디케이터를 다시 맞춘다 */
+  later(function(){ try{ if(typeof syncTabInd === 'function') syncTabInd(); }catch(e){} }, 80);
 }
 function findMember(id){
   for(var i = 0; i < V.members.length; i++){ if(String(V.members[i].id) === String(id)) return V.members[i]; }
@@ -8413,7 +8415,7 @@ function renderAdmin(){
               '<span class="admbadge ' + (isAdm ? 'adm' : 'mem') + '">' + (isAdm ? '👑 관리자' : '길드원') + '</span>' +
               '<span class="admbadge ' + (isBlk ? 'blk' : 'ok') + '">' + (isBlk ? '차단' : '정상') + '</span>' +
               (onl ? '<span class="admbadge onl">🟢 접속</span>' : '') +
-              '<span class="admwhen">마지막 ' + escV(timeText(m.last_seen_at)) + '</span>' +
+              '<span class="admwhen">' + escV('접속 ' + timeText(m.last_seen_at)) + '</span>' +
             '</div>' +
           '</div>' +
           '<div class="admbtns">' +
