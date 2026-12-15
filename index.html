@@ -4052,11 +4052,16 @@ function cpKindText(k){
 function cpRowHTML(k,log){
   const code=String(k.code||''),st=cpStateOf(k,log),rec=log[code]||null;
   const rw=k.reward||(rec&&rec.r)||'';
+  /* 예전에 '확인 필요'로 남은 기록이라도 지금 데이터가 만료(24002·24003)로 확인된 코드면
+     만료로 보여 준다. 그때의 오류 문구(잘못된 쿠폰 번호…)는 지금 판정과 맞지 않아 뺀다. */
+  const promoted=!!(rec&&rec.s==='need'&&st.k==='dead');
+  const rk=rec?(promoted?'dead':rec.s):'';
+  const rm=(rec&&!promoted&&rec.m)?(' · '+esc(rec.m)):'';
   let res='';
-  if(rec&&rec.s==='done') res='<div class="cprow-res done">✅ 우편함 지급 완료'+(rec.r?' · '+esc(rec.r):'')+(rec.m?' · '+esc(rec.m):'')+'<span class="cprow-tm">'+esc(cpTime(rec.t))+'</span></div>';
-  else if(rec&&rec.s==='used') res='<div class="cprow-res used">🔁 이미 사용한 쿠폰'+(rec.m?' · '+esc(rec.m):'')+'<span class="cprow-tm">'+esc(cpTime(rec.t))+'</span></div>';
-  else if(rec&&rec.s==='dead') res='<div class="cprow-res dead">⛔ 만료된 쿠폰'+(rec.m?' · '+esc(rec.m):'')+'<span class="cprow-tm">'+esc(cpTime(rec.t))+'</span></div>';
-  else if(rec&&rec.s==='need') res='<div class="cprow-res need">확인 필요'+(rec.m?' · '+esc(rec.m):'')+'<span class="cprow-tm">'+esc(cpTime(rec.t))+'</span></div>';
+  if(rk==='done') res='<div class="cprow-res done">✅ 우편함 지급 완료'+(rec.r?' · '+esc(rec.r):'')+rm+'<span class="cprow-tm">'+esc(cpTime(rec.t))+'</span></div>';
+  else if(rk==='used') res='<div class="cprow-res used">🔁 이미 사용한 쿠폰'+rm+'<span class="cprow-tm">'+esc(cpTime(rec.t))+'</span></div>';
+  else if(rk==='dead') res='<div class="cprow-res dead">⛔ 만료된 쿠폰'+rm+'<span class="cprow-tm">'+esc(cpTime(rec.t))+'</span></div>';
+  else if(rk==='need') res='<div class="cprow-res need">확인 필요'+rm+'<span class="cprow-tm">'+esc(cpTime(rec.t))+'</span></div>';
   return '<div class="cprow">'+
     '<div class="cprow-hd"><span class="code cpcode">'+esc(code)+'</span>'+
     '<span class="cpst '+st.k+'">'+esc(st.label)+'</span>'+
