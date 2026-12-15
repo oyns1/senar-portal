@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ko">
+<!-- 임시 미리보기 — 모바일 폭 확인용. 확인이 끝나면 지웁니다. -->
+<head>
+<meta charset="UTF-8">
+<title>portal preview</title>
+<style>
+  html,body{margin:0;background:#0a0d14;font-family:system-ui,sans-serif}
+  .row{display:flex;gap:18px;padding:16px;justify-content:center;align-items:flex-start}
+  .dev{border-radius:18px;overflow:hidden;box-shadow:0 30px 60px -30px #000;border:1px solid #232a3a;background:#05070c}
+  .cap{color:#8b95a8;font-size:11px;text-align:center;padding:6px 0;font-weight:700}
+  iframe{display:block;border:0;background:#05070c}
+</style>
+</head>
+<body>
+<script>
+  try{ sessionStorage.setItem('sena.portal.unlocked','v1'); sessionStorage.setItem('sena.tab','home'); }catch(e){}
+</script>
+<div class="row">
+  <div>
+    <div class="cap">390 × 844</div>
+    <div class="dev"><iframe src="index.html" width="390" height="844" id="m390"></iframe></div>
+  </div>
+</div>
+</body>
+</html>
