@@ -391,6 +391,52 @@ h3{font-size:13.5px;font-weight:800;letter-spacing:-.02em}
   gap:4px 10px;align-items:center;line-height:1.5}
 .cp-tally .k{color:#9a8552;font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:9.5px}
 .cp-tally:empty{display:none}
+/* 저장된 계정 칩 · 원터치 전환 */
+.cp-uids{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:9px;min-width:0}
+.cp-uids:empty{display:none}
+.cp-uids-empty{font-size:10.5px;color:#7f8a9d;line-height:1.6;min-width:0}
+.cp-chip{display:inline-flex;align-items:center;gap:5px;min-width:0;max-width:100%;
+  background:rgba(255,255,255,.032);border:1px solid rgba(255,255,255,.09);border-radius:999px;
+  padding:3px 4px 3px 11px;cursor:pointer;color:#c3ccdb;
+  transition:border-color .16s,background .16s,color .16s}
+.cp-chip:hover{border-color:rgba(232,198,106,.38);background:rgba(232,198,106,.06)}
+.cp-chip:focus-visible{outline:0;border-color:rgba(232,198,106,.6);box-shadow:0 0 0 3px rgba(232,198,106,.12)}
+.cp-chip .lb{font-size:11.5px;font-weight:800;color:#e7d9b4;max-width:96px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cp-chip .nm{font-family:'Barlow Condensed','Pretendard',sans-serif;font-size:11.5px;letter-spacing:.06em;
+  color:#8f9cb0;white-space:nowrap}
+.cp-chip.active{border-color:rgba(232,198,106,.62);
+  background:linear-gradient(180deg,rgba(232,198,106,.17),rgba(232,198,106,.055));
+  box-shadow:inset 0 0 0 1px rgba(232,198,106,.16),0 2px 10px rgba(232,198,106,.1)}
+.cp-chip.active .lb{color:#f9edcb}
+.cp-chip.active .nm{color:#dcc98f}
+.cp-chip .x{width:18px;height:18px;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
+  padding:0;font-family:'Pretendard',sans-serif;font-size:11px;font-weight:800;line-height:1;cursor:pointer;
+  color:#7d8798;background:rgba(255,255,255,.05);border:1px solid transparent;border-radius:50%;
+  transition:color .16s,background .16s,border-color .16s}
+.cp-chip .x:hover{color:#f0b8a8;background:rgba(196,69,58,.16);border-color:rgba(196,69,58,.34)}
+.cp-chip.armed{border-color:rgba(196,69,58,.5);background:rgba(196,69,58,.12)}
+.cp-chip.armed .lb,.cp-chip.armed .nm{color:#f2c9c0}
+.cp-chip.armed .x{width:auto;border-radius:8px;padding:0 6px;font-size:9.5px;
+  color:#ffe0d8;background:rgba(196,69,58,.3);border-color:rgba(196,69,58,.55)}
+.cp-add{display:inline-flex;align-items:center;gap:3px;flex:0 0 auto;padding:4px 11px;border-radius:999px;
+  border:1px dashed rgba(232,198,106,.36);background:none;color:#c9a961;
+  font-family:'Pretendard',sans-serif;font-size:10.5px;font-weight:800;cursor:pointer;
+  transition:color .16s,border-color .16s,background .16s}
+.cp-add:hover{color:#f6e7b8;border-color:rgba(232,198,106,.62);background:rgba(232,198,106,.07)}
+.cp-edit{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px;padding:8px 10px;min-width:0;
+  border:1px solid rgba(232,198,106,.26);border-radius:11px;background:rgba(0,0,0,.3)}
+.cp-edit .lb{font-size:9.5px;font-weight:800;letter-spacing:.1em;color:#9a8552;white-space:nowrap}
+.cp-edit input{flex:1 1 110px;min-width:0;background:rgba(0,0,0,.36);border:1px solid rgba(232,198,106,.22);
+  border-radius:8px;padding:6px 9px;color:#f2e7ca;font-family:'Pretendard',sans-serif;font-size:12.5px;outline:0}
+.cp-edit input:focus{border-color:rgba(232,198,106,.6);box-shadow:0 0 0 3px rgba(232,198,106,.09)}
+.cp-edit .who{font-family:'Barlow Condensed',monospace;font-size:11px;letter-spacing:.06em;
+  color:#8d99ad;white-space:nowrap}
+.cp-edit .btn{padding:5px 10px;font-size:10.5px;border-radius:8px}
+@media (max-width:420px){
+  .cp-chip .lb{max-width:70px}
+  .cp-edit input{flex:1 1 100%}
+}
 
 /* 알려진 코드 한 줄 */
 .cprow{padding:9px 0;border-bottom:1px solid rgba(255,255,255,.055);min-width:0}
@@ -3476,6 +3522,8 @@ function renderCoupon(){
   const C=D.coupons||{}, E=D.events||{};
   $('#cp-sub').textContent=C.checked?(C.reviewed? C.checked+' 확인 · '+C.reviewed+' 재확인':C.checked+' 확인'):'';
   $('#cp-status').innerHTML=cpStatusHTML(C);
+  cpRenderUids();
+  cpRenderUidEdit();
   $('#cp-known').innerHTML=cpKnownHTML(C);
   cpRenderKnownSub();
   cpRenderTally();
@@ -3512,12 +3560,14 @@ function renderCoupon(){
 /* ── 쿠폰 · 회원번호(UID) 일괄 자동 등록 ───────────────── */
 const CP_WORKER='https://odd-union-5feb.p41612343.workers.dev';
 const CP_UID_KEY='senar_uid';
+const CP_UIDS_KEY='senar_uids';
 const CP_LOG_PREFIX='senar_cp_log_';
 const CP_GAP=250;
 const CP_UID_ERR={11001:1,11002:1,11003:1,11005:1,11006:1,21001:1,21002:1,21003:1,22003:1};
 const CP_USED_ERR={24001:1,24004:1};
 const CP_DEAD_ERR={24003:1};
 let cpBusy=false,cpStop=false,cpResetArmed=false,cpSvTimer=null,cpShownUid='';
+let cpEditOpen=false,cpEditUid='',cpEditLabel='',cpDelArmed='',cpDelTimer=null;
 
 function cpClean(v){ return String(v==null?'':v).replace(/[^0-9A-Za-z]/g,''); }
 function cpLoadUid(){ let v=''; try{ v=localStorage.getItem(CP_UID_KEY)||''; }catch(e){ v=''; } return cpClean(v); }
@@ -3528,6 +3578,154 @@ function cpUid(){
   return cpClean(raw);
 }
 function cpLogKey(uid){ return CP_LOG_PREFIX+(uid||'none'); }
+/* ── 저장된 계정(UID) 여러 개 · 원톨 전환 ────────────────
+   senar_uid·senar_cp_log_<uid> 는 그대로 쓰고, 목록만 senar_uids 에 따로 둔다. */
+function cpLoadUids(){
+  let a=null;
+  try{ a=JSON.parse(localStorage.getItem(CP_UIDS_KEY)||'[]'); }catch(e){ a=null; }
+  if(!Array.isArray(a)) return [];
+  const out=[],seen={};
+  a.forEach(function(x){
+    if(!x||typeof x!=='object') return;
+    const uid=cpClean(x.uid);
+    if(!uid||seen[uid]) return;
+    seen[uid]=1;
+    out.push({label:String(x.label==null?'':x.label).replace(/\s+/g,' ').trim().slice(0,16),uid:uid});
+  });
+  return out;
+}
+function cpStoreUids(list){
+  try{ localStorage.setItem(CP_UIDS_KEY,JSON.stringify(list)); }catch(e){}
+  return list;
+}
+function cpShortUid(uid){
+  const u=cpClean(uid);
+  if(!u) return '';
+  return u.length<=8?u:(u.slice(0,4)+'\u2026'+u.slice(-4));
+}
+function cpFindLabel(list,uid){
+  const u=cpClean(uid);
+  for(let i=0;i<list.length;i++) if(list[i].uid===u) return list[i].label;
+  return '';
+}
+function cpNextLabel(list){
+  if(!list.some(function(x){ return x.label==='본계'; })) return '본계';
+  let n=1;
+  while(list.some(function(x){ return x.label===('부계'+n); })) n++;
+  return '부계'+n;
+}
+function cpFreeLabel(list){
+  let n=1;
+  while(list.some(function(x){ return x.label===('계정 '+n); })) n++;
+  return '계정 '+n;
+}
+function cpChipHTML(it,active,armed){
+  const lb=it.label||'계정';
+  return '<span class="cp-chip'+(active?' active':'')+(armed?' armed':'')+'" data-cp-uid="'+esc(it.uid)+'"'+
+    ' role="button" tabindex="0" aria-pressed="'+(active?'true':'false')+'"'+
+    ' title="'+esc(lb+' · '+it.uid)+'">'+
+    '<b class="lb">'+esc(lb)+'</b>'+
+    '<span class="nm">('+esc(cpShortUid(it.uid))+')</span>'+
+    '<button class="x" type="button" data-cp-del="'+esc(it.uid)+'" aria-label="'+esc(lb+' 계정 삭제')+'"'+
+      ' title="'+esc(armed?'한 번 더 누르면 삭제':'목록에서 삭제')+'">'+(armed?'삭제':'\u00d7')+'</button>'+
+    '</span>';
+}
+function cpRenderUids(){
+  const el=$('#cp-uids');
+  if(!el) return;
+  const list=cpLoadUids(),cur=cpUid();
+  let html='';
+  if(!list.length){
+    html='<span class="cp-uids-empty">저장된 계정이 없어요. 회원번호를 넣고 [＋ 계정 추가]를 누르면 본계·부계를 한 번에 바꿀 수 있습니다.</span>';
+  }else{
+    html=list.map(function(it){ return cpChipHTML(it,it.uid===cur,cpDelArmed===it.uid); }).join('');
+  }
+  el.innerHTML=html+'<button class="cp-add" type="button" id="cp-uids-add"'+
+    ' aria-label="현재 회원번호를 계정으로 저장">＋ 계정 추가</button>';
+}
+function cpRenderUidEdit(){
+  const el=$('#cp-uids-edit');
+  if(!el) return;
+  if(!cpEditOpen){ el.innerHTML=''; return; }
+  el.innerHTML='<div class="cp-edit">'+
+    '<span class="lb">별명</span>'+
+    '<input id="cp-uids-label" type="text" maxlength="12" autocomplete="off" spellcheck="false"'+
+      ' enterkeyhint="done" placeholder="본계 · 부계1" value="'+esc(cpEditLabel)+'" aria-label="계정 별명">'+
+    '<span class="who">'+esc(cpShortUid(cpEditUid))+'</span>'+
+    '<button class="btn solid tiny-btn" type="button" id="cp-uids-save">저장</button>'+
+    '<button class="btn ghost tiny-btn" type="button" id="cp-uids-cancel">취소</button>'+
+    '</div>';
+}
+function cpUidOpenEdit(){
+  const uid=cpUid();
+  if(!uid){
+    cpHint('err','회원번호(UID)를 먼저 입력해 주세요. 그 회원번호를 계정으로 저장합니다.');
+    const el=$('#cp-uid'); if(el&&el.focus) el.focus();
+    return;
+  }
+  const list=cpLoadUids();
+  cpEditOpen=true; cpEditUid=uid;
+  cpEditLabel=cpFindLabel(list,uid)||cpNextLabel(list);
+  cpRenderUidEdit();
+  const inp=$('#cp-uids-label');
+  if(inp&&inp.focus){ try{ inp.focus(); }catch(e){} if(inp.select){ try{ inp.select(); }catch(e){} } }
+}
+function cpUidCloseEdit(){
+  cpEditOpen=false; cpEditUid=''; cpEditLabel='';
+  cpRenderUidEdit();
+}
+function cpUidSaveEdit(){
+  if(!cpEditOpen) return;
+  const uid=cpClean(cpEditUid||cpUid());
+  if(!uid){ cpUidCloseEdit(); return; }
+  const inp=$('#cp-uids-label');
+  let label=(inp&&inp.value!=null)?String(inp.value):String(cpEditLabel||'');
+  label=label.replace(/\s+/g,' ').trim().slice(0,16);
+  const list=cpLoadUids();
+  let at=-1;
+  for(let i=0;i<list.length;i++) if(list[i].uid===uid){ at=i; break; }
+  if(!label) label=at>=0?(list[at].label||cpFreeLabel(list)):cpFreeLabel(list);
+  if(at>=0) list[at].label=label;
+  else list.push({label:label,uid:uid});
+  cpStoreUids(list);
+  cpEditOpen=false; cpEditUid=''; cpEditLabel='';
+  cpSaveUid(uid); cpShownUid=uid;
+  cpRenderUidEdit(); cpRenderUids();
+  const sv=$('#cp-sv');
+  if(sv){ sv.classList.add('on'); clearTimeout(cpSvTimer); cpSvTimer=setTimeout(function(){ sv.classList.remove('on'); },1400); }
+  toast(at>=0?('별명을 \''+label+'\'로 바꿨어요'):(label+' 계정을 저장했어요'));
+}
+function cpUidSwitch(uid){
+  const u=cpClean(uid);
+  if(!u) return;
+  if(cpBusy){ toast('일괄 등록 중이에요. 끝난 뒤에 계정을 바꿔 주세요.'); return; }
+  if(cpEditOpen&&cpEditUid!==u) cpUidCloseEdit();
+  cpDelArmed=''; if(cpDelTimer) clearTimeout(cpDelTimer);
+  const el=$('#cp-uid'); if(el) el.value=u;
+  cpSaveUid(u); cpShownUid=u;
+  cpSetProgress('');
+  const sm=$('#cp-sum'); if(sm) sm.innerHTML='';
+  const pg=$('#cp-prog'); if(pg) pg.innerHTML='';
+  cpRenderUids(); cpRenderKnown(); cpRenderTally(); cpHintDefault();
+  const lb=cpFindLabel(cpLoadUids(),u);
+  toast(lb?(lb+' 계정으로 바꿨어요'):'계정을 바꿨어요');
+}
+function cpUidDel(uid){
+  const u=cpClean(uid);
+  if(!u) return;
+  if(cpDelArmed!==u){
+    cpDelArmed=u; cpRenderUids();
+    if(cpDelTimer) clearTimeout(cpDelTimer);
+    cpDelTimer=setTimeout(function(){ cpDelArmed=''; cpDelTimer=null; cpRenderUids(); },4000);
+    return;
+  }
+  if(cpDelTimer) clearTimeout(cpDelTimer);
+  cpDelArmed=''; cpDelTimer=null;
+  cpStoreUids(cpLoadUids().filter(function(x){ return x.uid!==u; }));
+  if(cpEditOpen&&cpEditUid===u) cpUidCloseEdit();
+  cpRenderUids();
+  toast('목록에서 지웠어요 · 이 계정의 쿠폰 기록은 남아 있어요');
+}
 function cpLog(uid){
   let o=null;
   try{ o=JSON.parse(localStorage.getItem(cpLogKey(uid))||'{}'); }catch(e){ o=null; }
@@ -3593,6 +3791,8 @@ function cpStatusHTML(C){
         '<button class="btn ghost tiny-btn" id="cp-reset" type="button" hidden>기록 지우기</button>'+
       '</div>'+
     '</div>'+
+    '<div class="cp-uids" id="cp-uids"></div>'+
+    '<div id="cp-uids-edit"></div>'+
     '<div class="cp-hint" id="cp-hint"></div>'+
     '<div class="cp-prog" id="cp-prog"></div>'+
     '<div class="cp-sum" id="cp-sum"></div>'+
@@ -3886,6 +4086,16 @@ function wireCoupon(){
     if(!t||typeof t.closest!=='function') return;
     const ap=t.closest('[data-cp-apply]');
     if(ap){ cpApplyOne(String(ap.dataset.cpApply||''),ap); return; }
+    const cx=t.closest('[data-cp-del]');
+    if(cx){ cpUidDel(String(cx.dataset.cpDel||'')); return; }
+    const add=t.closest('#cp-uids-add');
+    if(add){ cpUidOpenEdit(); return; }
+    const sv=t.closest('#cp-uids-save');
+    if(sv){ cpUidSaveEdit(); return; }
+    const cc=t.closest('#cp-uids-cancel');
+    if(cc){ cpUidCloseEdit(); return; }
+    const ch=t.closest('[data-cp-uid]');
+    if(ch){ cpUidSwitch(String(ch.dataset.cpUid||'')); return; }
     const bulk=t.closest('#cp-bulk');
     if(bulk){
       if(cpBusy){ cpStop=true; bulk.textContent='중지하는 중…'; }
@@ -3908,6 +4118,7 @@ function wireCoupon(){
     }
     const sv=$('#cp-sv');
     if(sv){ sv.classList.add('on'); clearTimeout(cpSvTimer); cpSvTimer=setTimeout(function(){ sv.classList.remove('on'); },1400); }
+    cpRenderUids();
     cpRenderKnown();
     cpRenderTally();
   });
@@ -3916,7 +4127,23 @@ function wireCoupon(){
     if(!t||t.id!=='cp-uid') return;
     cpRenderKnown();
     cpRenderTally();
+    cpRenderUids();
     cpHintDefault();
+  });
+  document.addEventListener('keydown',function(e){
+    const t=e.target;
+    if(!t||typeof t.closest!=='function') return;
+    if(t.id==='cp-uids-label'){
+      if(e.key==='Enter'){ e.preventDefault(); cpUidSaveEdit(); }
+      else if(e.key==='Escape'){ e.preventDefault(); cpUidCloseEdit(); }
+      return;
+    }
+    if(e.key!=='Enter'&&e.key!==' ') return;
+    if(t.closest('[data-cp-del]')||t.closest('button')) return;
+    const ch=t.closest('[data-cp-uid]');
+    if(!ch) return;
+    e.preventDefault();
+    cpUidSwitch(String(ch.dataset.cpUid||''));
   });
 }
 
