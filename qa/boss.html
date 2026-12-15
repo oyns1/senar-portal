@@ -3620,7 +3620,7 @@ input,textarea,select,option,[contenteditable=""],[contenteditable="true"],
     <div class="gsim-disc">※ 속공·스킬 예약·반지 기반 2D 전술 모의전 (실제 인게임 판정과 다를 수 있음)</div>
   </div>
 </div>
-<script src="data.js?qa=1797349542"></script>
+<script src="data.js?qa=1797349879"></script>
 <script>
 'use strict';
 /* ═══════════ 기반 ═══════════ */
@@ -4141,7 +4141,7 @@ function bgRounds(list){
   '<div class="bg-legend"><span>🟡 위</span><span>🔵 아래</span><span>🟣 각성</span><span>점선 = 보스 체력 적을 때 대체</span></div>';
 }
 function bgBuild(v){
-  let h='<div class="bg-block"><div class="bg-sub">빌드 '+esc(v.label||'')+
+  let h='<div class="bg-block"><div class="bg-sub">'+esc(v.label||'')+
     (v.when?'<span class="w2">'+esc(v.when)+'</span>':'')+
     (v.round?'<span class="bg-chip">'+esc(v.round)+'</span>':'')+'</div>';
   const team=v.team||[];
