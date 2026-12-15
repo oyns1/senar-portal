@@ -6,10 +6,13 @@
 <iframe id="f" src="/senar-portal/preview/" title="portal preview"></iframe>
 <script>
 try{
-  var m=/[?&]w=(\d+)/.exec(location.search), h=/[?&]h=(\d+)/.exec(location.search);
-  var f=document.getElementById('f');
-  if(m) f.style.width=m[1]*1+'px';
-  if(h) f.style.height=h[1]*1+'px';
+  var f=document.getElementById('f'), q=location.search;
+  var g=function(k){ var m=new RegExp('[?&]'+k+'=(\\d+|[\\w-]+)').exec(q); return m?m[1]:null; };
+  if(g('w')) f.style.width=g('w')+'px';
+  if(g('h')) f.style.height=g('h')+'px';
+  var tab=g('t'), y=g('y');
+  if(tab) f.src='/senar-portal/preview/#'+tab;
+  if(y) f.addEventListener('load',function(){ setTimeout(function(){ try{ f.contentWindow.scrollTo(0,+y); }catch(e){} }, 700); });
 }catch(e){}
 </script>
 </body></html>
