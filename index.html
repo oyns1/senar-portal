@@ -3517,7 +3517,7 @@ const CP_GAP=250;
 const CP_UID_ERR={11001:1,11002:1,11003:1,11005:1,11006:1,21001:1,21002:1,21003:1,22003:1};
 const CP_USED_ERR={24001:1,24004:1};
 const CP_DEAD_ERR={24003:1};
-let cpBusy=false,cpStop=false,cpResetArmed=false,cpSvTimer=null;
+let cpBusy=false,cpStop=false,cpResetArmed=false,cpSvTimer=null,cpShownUid='';
 
 function cpClean(v){ return String(v==null?'':v).replace(/[^0-9A-Za-z]/g,''); }
 function cpLoadUid(){ let v=''; try{ v=localStorage.getItem(CP_UID_KEY)||''; }catch(e){ v=''; } return cpClean(v); }
@@ -3586,7 +3586,7 @@ function cpStatusHTML(C){
     '<div class="cp-remote">'+
       '<label class="cp-uid" for="cp-uid"><span class="lb">회원번호</span>'+
         '<input id="cp-uid" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" enterkeyhint="done" placeholder="넷마블 회원번호(UID)" value="'+esc(uid)+'" aria-label="회원번호(UID)">'+
-        '<span class="sv" id="cp-sv">저장됨</span></label>'+
+        '<span class="sv" id="cp-sv" aria-hidden="true">저장됨</span></label>'+
       '<div class="cp-actions">'+
         '<button class="btn solid tiny-btn" id="cp-bulk" type="button">⚡ 사용 가능 쿠폰 일괄 등록</button>'+
         '<a class="btn ghost tiny-btn" href="'+esc(C.official||'')+'" target="_blank" rel="noopener">쿠폰 입력 페이지</a>'+
@@ -3795,6 +3795,7 @@ function cpRunBatch(){
   }
   if(!/^[0-9]{6,20}$/.test(uid)) cpHint('warn','회원번호는 보통 숫자입니다. 숫자가 맞는지 한 번 확인해 주세요.');
   else cpHintDefault();
+  cpShownUid=uid;
   const T=cpTargets(uid);
   if(!T.list.length){
     cpSetProgress('');
@@ -3843,6 +3844,7 @@ function cpApplyOne(code,btn){
   }
   if(!/^[0-9]{6,20}$/.test(uid)) cpHint('warn','회원번호는 보통 숫자입니다. 숫자가 맞는지 한 번 확인해 주세요.');
   else cpHintDefault();
+  cpShownUid=uid;
   let rw='';
   ((D.coupons||{}).known||[]).forEach(function(k){ if(String(k.code)===String(code)) rw=k.reward||''; });
   if(btn){ btn.disabled=true; btn.textContent='확인 중…'; }
@@ -3899,6 +3901,11 @@ function wireCoupon(){
     const clean=cpClean(t.value);
     if(clean!==t.value) t.value=clean;
     cpSaveUid(clean);
+    if(clean!==cpShownUid){
+      cpShownUid=clean;
+      cpSetProgress('');
+      const sm=$('#cp-sum'); if(sm) sm.innerHTML='';
+    }
     const sv=$('#cp-sv');
     if(sv){ sv.classList.add('on'); clearTimeout(cpSvTimer); cpSvTimer=setTimeout(function(){ sv.classList.remove('on'); },1400); }
     cpRenderKnown();
