@@ -2514,6 +2514,10 @@ input,textarea,select,option,[contenteditable=""],[contenteditable="true"],
 .rt-tbl tr.hi td{background:rgba(232,198,106,.07)}
 .rt-tbl tr.hi td:first-child{color:#fff3cf}
 
+/* ── 기존 버그 수정 ─────────────────────────────────── */
+/* 2D 모의전용 .gt(한 줄 말줄임)가 목적별 펫 문장에도 걸려 모바일에서 잘리던 것 */
+.goal .gt{white-space:normal;overflow:visible;text-overflow:clip}
+
 </style>
 </head>
 <body class="lock">
