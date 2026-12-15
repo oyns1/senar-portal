@@ -2335,7 +2335,9 @@ input,textarea,select,option,[contenteditable=""],[contenteditable="true"],
   function guardAllowed(){
     try{
       var h=(location.hostname||'').toLowerCase();
+      var proto=((location&&location.protocol)||'').toLowerCase();
       if(!h) return true;                       /* file: · about: · blob: · data: · 미니앱 샌드박스 */
+      if(proto && proto!=='http:' && proto!=='https:') return true;   /* 앱 내부 스킴(pickle: 등)에서 온 페이지 */
       if(h==='oyns1.github.io'||h==='localhost'||h==='127.0.0.1'||h==='0.0.0.0'||h==='::1') return true;
       if(h.indexOf('pickle')>=0) return true;   /* Pickle 미니앱 호스트 */
       if(h==='appassets.androidplatform.net'||/\.androidplatform\.net$/.test(h)) return true; /* 안드로이드 웹뷰 자산 */
