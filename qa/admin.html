@@ -2632,6 +2632,9 @@ input,textarea,select,option,[contenteditable=""],[contenteditable="true"],
 .gate-pend-who b{display:block;font-size:12.5px;font-weight:800;color:#f2e4c2}
 .gate-pend-who span{display:block;margin-top:3px;font-size:10.5px;font-weight:600;color:#8f99ac;
   word-break:break-all}
+#gp-pending{text-align:center}
+#gp-pending .gate-form{margin-top:12px}
+#gate-pout{display:block;margin:11px auto 0}
 @media (max-height:700px){
   .gate-hero{height:92px}
   .gate-card{padding:14px 18px 18px}
@@ -2910,20 +2913,19 @@ input,textarea,select,option,[contenteditable=""],[contenteditable="true"],
         +'정식 주소 · <b style="color:#e9cf8c">is.gd/byeok9</b><br>'
         +'제작자 · <b style="color:#e9cf8c">서든어택</b></p></div>
 <script>
-/* QA: 관리자 콘솔 화면까지 자동으로 열어 둔다 */
+/* QA: 관리자 콘솔 화면까지 열어 둔다 — 실제 사용자처럼 탭을 누른다 */
 (function(){
   var q = window.__QA || {};
   if(!q.openAdmin) return;
   var tries = 0;
   var t = setInterval(function(){
     tries++;
-    try{
-      if(typeof showView === 'function' && typeof v8IsAdmin === 'function' && v8IsAdmin()){
-        showView('admin', false); clearInterval(t);
-      }
-    }catch(e){}
-    if(tries > 40) clearInterval(t);
-  }, 120);
+    var v = document.getElementById('v-admin');
+    var on = v && v.classList && v.classList.contains('on');
+    var b = document.getElementById('tab-admin');
+    if(!on && b && b.className.indexOf('hid') < 0){ try{ b.click(); }catch(e){} }
+    if(on || tries > 20) clearInterval(t);
+  }, 400);
 })();
 </script>
 </body>';
