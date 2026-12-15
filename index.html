@@ -2743,9 +2743,103 @@ input,textarea,select,option,[contenteditable=""],[contenteditable="true"],
 #v-guildwar[data-gwp="finder"]>.sec[data-gwp="finder"],
 #v-guildwar[data-gwp="defense5"]>.sec[data-gwp="defense5"],
 #v-guildwar[data-gwp="newmeta"]>.sec[data-gwp="newmeta"],
-#v-guildwar[data-gwp="info"]>.sec[data-gwp="info"]{display:block}
+#v-guildwar[data-gwp="info"]>.sec[data-gwp="info"],
+#v-guildwar[data-gwp="boss"]>.sec[data-gwp="boss"]{display:block}
 /* 묶음 첫 섹션은 위 여백을 줄여 탭 바와 붙여 준다 */
 #v-guildwar>.sec[data-gwp]{margin-top:0}
+</style>
+
+<style id="gwbosscss">
+/* ══════════════════════════════════════════════════════════════════
+   🐉 파괴신 · ⚡ 강림 원정대 — 2026-12-16
+   래밍 유튜브 최신 공략(설명란 타임라인 + 화면 슬라이드 판독)을 카드로 옮긴 탭.
+   ══════════════════════════════════════════════════════════════════ */
+.bg-wrap{display:grid;gap:13px;min-width:0}
+.bg-card{position:relative;min-width:0;border:1px solid rgba(245,208,118,.18);border-radius:18px;
+  background:linear-gradient(165deg,rgba(26,32,50,.93),rgba(9,13,22,.96));
+  box-shadow:0 26px 60px -42px #000,inset 0 1px 0 rgba(255,255,255,.05);padding:13px 13px 11px}
+.bg-card:before{content:'';position:absolute;left:14px;right:14px;top:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(245,208,118,.6),transparent)}
+.bg-hd{display:flex;gap:9px;align-items:flex-start;min-width:0}
+.bg-emo{font-size:17px;line-height:1.25;filter:saturate(.95)}
+.bg-name{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:15.5px;font-weight:900;
+  color:#f4e3b6;letter-spacing:-.03em;line-height:1.2}
+.bg-badge{font-size:9.5px;font-weight:900;color:#241a07;border-radius:999px;padding:2px 8px;
+  background:linear-gradient(180deg,#f8eac5,#d8ba72);box-shadow:0 6px 14px -10px rgba(232,198,106,.9)}
+.bg-chip{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:800;color:#cbb887;
+  border:1px solid rgba(245,208,118,.24);border-radius:999px;padding:2px 8px;background:rgba(245,208,118,.06);white-space:nowrap}
+.bg-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.bg-sum{font-size:11.5px;color:#9aa5b8;line-height:1.55;margin-top:5px;max-width:88ch}
+.bg-block{margin-top:11px;padding-top:9px;border-top:1px solid rgba(255,255,255,.06)}
+.bg-lbl{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11px;font-weight:900;
+  color:#f0dca6;letter-spacing:-.01em;margin-bottom:7px}
+.bg-lbl .t2{color:#8d97a8;font-weight:700;font-size:10px}
+.bg-row{display:grid;grid-template-columns:112px minmax(0,1fr) 74px;gap:8px;align-items:center;
+  padding:7px 8px;border-radius:12px;background:rgba(255,255,255,.028);
+  border:1px solid rgba(255,255,255,.045);margin-bottom:5px;min-width:0}
+.bg-who{display:flex;align-items:center;gap:6px;min-width:0}
+.bg-who .nm{font-size:11.5px;font-weight:800;color:#e8eef8;line-height:1.15;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block;max-width:72px}
+.bg-pos{display:inline-block;font-size:9px;font-weight:900;color:#9fb0c8;border-radius:5px;
+  padding:1px 4px;margin-top:2px;background:rgba(255,255,255,.07)}
+.bg-meta{min-width:0;font-size:10.5px;line-height:1.5}
+.bg-line{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-bottom:2px}
+.bg-set{font-size:9.5px;font-weight:900;color:#241a07;border-radius:6px;padding:1px 6px;
+  background:linear-gradient(180deg,#efdcae,#cbab68)}
+.bg-opt{font-size:9.5px;font-weight:800;color:#cfd8e8;border-radius:6px;padding:1px 6px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.09)}
+.bg-req{color:#e4cfa0;font-weight:700}
+.bg-note{color:#8d97a8;font-size:10px}
+.bg-side{text-align:right;min-width:0}
+.bg-rk{display:inline-block;font-size:9.5px;font-weight:900;color:#a9e6cd;border-radius:6px;
+  padding:2px 6px;background:rgba(92,201,167,.1);border:1px solid rgba(92,201,167,.3);line-height:1.3}
+.bg-spd{font-size:10.5px;color:#c9d3e2;margin-top:6px;line-height:1.55}
+.bg-spd b{color:#f0dca6}
+.bg-rings{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;align-items:center}
+.bg-rng{display:inline-flex;gap:4px;align-items:center;font-size:10px;font-weight:700;color:#b9c5d6;
+  border:1px solid rgba(255,255,255,.09);border-radius:7px;padding:2px 6px;background:rgba(255,255,255,.035)}
+.bg-rng b{color:#e8d6a7;font-weight:900;font-size:9.5px}
+.bg-note2{font-size:10px;color:#7f8899;margin-top:6px;line-height:1.55}
+.bg-sub{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:9px 0 5px;
+  font-size:11px;font-weight:900;color:#bfe0ff}
+.bg-sub .w2{font-size:9.5px;font-weight:800;color:#8d97a8;border:1px solid rgba(255,255,255,.1);
+  border-radius:999px;padding:1px 7px}
+.bg-rounds{display:grid;gap:8px;margin-top:6px}
+.bg-round{border-radius:12px;border:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.022);padding:7px 8px}
+.bg-round .rh{font-size:9.5px;font-weight:900;color:#9fb0c8;letter-spacing:.02em;margin-bottom:5px}
+.bg-sk{display:flex;flex-wrap:wrap;gap:4px}
+.bg-sk .s{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;
+  border-radius:8px;padding:3px 7px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.045);color:#dbe2ee}
+.bg-sk .s b{font-size:9px;font-weight:900;color:#8d97a8;letter-spacing:-.02em}
+.bg-sk .s.up{border-color:rgba(232,198,106,.5);background:rgba(232,198,106,.1);color:#f4e3b6}
+.bg-sk .s.down{border-color:rgba(110,160,235,.45);background:rgba(110,160,235,.1);color:#c3d8f8}
+.bg-sk .s.aw{border-color:rgba(186,140,240,.5);background:rgba(186,140,240,.11);color:#ddc8fa}
+.bg-sk .s.alt{border-style:dashed;opacity:.75}
+.bg-legend{display:flex;flex-wrap:wrap;gap:7px;font-size:10px;color:#8d97a8;margin-top:7px}
+.bg-tips{margin:2px 0 0;padding-left:15px;font-size:11px;line-height:1.6;color:#c6d0de}
+.bg-tips li{margin-bottom:3px}
+.bg-srcrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:6px 0;
+  border-bottom:1px solid rgba(255,255,255,.05);font-size:11px;min-width:0}
+.bg-srcrow:last-child{border-bottom:0}
+.bg-srcrow .dt{font-size:9.5px;font-weight:900;color:#c9a961;min-width:66px}
+.bg-srcrow .tt{flex:1 1 190px;min-width:0;color:#dbe2ee;font-weight:700;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bg-srcrow .ch{font-size:9.5px;color:#8d97a8}
+.bg-srcrow a{font-size:9.5px;font-weight:900;color:#8ce0bd;text-decoration:none;border:1px solid rgba(92,201,167,.35);
+  border-radius:6px;padding:1px 6px;white-space:nowrap}
+.bg-tl{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 0;width:100%}
+.bg-tl span{font-size:9px;color:#93a0b4;border:1px solid rgba(255,255,255,.07);border-radius:5px;padding:1px 5px}
+.bg-tl span b{color:#c9a961;font-weight:900}
+/* 서브 탭 5개가 폰 폭에서 2·2·1 로 접힐 때 마지막 탭만 한 줄을 다 쓴다(가로 스크롤 없음) */
+@media (max-width:460px){
+  .gw-subnav .gw-tab:last-child{flex:1 1 100%}
+}
+@media (max-width:560px){
+  .bg-row{grid-template-columns:96px minmax(0,1fr);grid-template-areas:"who meta" "side side";row-gap:4px}
+  .bg-who{grid-area:who}.bg-meta{grid-area:meta}.bg-side{grid-area:side;text-align:left;padding-left:2px}
+  .bg-name{font-size:14.5px}
+  .bg-srcrow .tt{white-space:normal}
+}
 </style>
 </head>
 <body class="lock">
@@ -3115,6 +3209,7 @@ input,textarea,select,option,[contenteditable=""],[contenteditable="true"],
         <button class="gw-tab" type="button" role="tab" data-gwtab="defense5" aria-selected="false"><span class="gwe" aria-hidden="true">🏆</span><span class="gwt">아군 방어 5팀</span></button>
         <button class="gw-tab" type="button" role="tab" data-gwtab="newmeta" aria-selected="false"><span class="gwe" aria-hidden="true">🔥</span><span class="gwt">신메타·주의</span></button>
         <button class="gw-tab" type="button" role="tab" data-gwtab="info" aria-selected="false"><span class="gwe" aria-hidden="true">📜</span><span class="gwt">진행·규칙</span></button>
+        <button class="gw-tab" type="button" role="tab" data-gwtab="boss" aria-selected="false"><span class="gwe" aria-hidden="true">🐉</span><span class="gwt">파괴신·강림</span></button>
       </nav>
     </div>
 
@@ -3195,6 +3290,21 @@ input,textarea,select,option,[contenteditable=""],[contenteditable="true"],
     <div class="sec" data-gwp="defense5">
       <div class="sec-hd"><h2>방어덱 전적</h2><span class="sub" id="gw-sub"></span></div>
       <div class="card" id="gw-defenses"></div>
+    </div>
+
+    <div class="sec" data-gwp="boss">
+      <div class="sec-hd"><h2>🐉 파괴신</h2><span class="sub" id="bg-sub-destroyer">래밍 최신 공략</span></div>
+      <div class="bg-wrap" id="boss-destroyer"></div>
+    </div>
+
+    <div class="sec" data-gwp="boss">
+      <div class="sec-hd"><h2>⚡ 강림 원정대</h2><span class="sub" id="bg-sub-advent">태오 · 카일 · 연희 · 카르마</span></div>
+      <div class="bg-wrap" id="boss-advent"></div>
+    </div>
+
+    <div class="sec" data-gwp="boss">
+      <div class="sec-hd"><h2>출처 · 판독 메모</h2><span class="sub">래밍 설명란 타임라인 · 화면 슬라이드</span></div>
+      <div class="card flat" id="boss-sources"></div>
     </div>
   </section>
 
@@ -3902,7 +4012,7 @@ function gideonBuildList(b){
    섹션 DOM 은 그대로 두고 #v-guildwar 의 data-gwp 만 바꾼다.
    그래서 gw-cards·gw-defense5·gw-newmeta 의 id, 검색, 모의전 모달, 1R/2R/3R 담기는
    지금까지 쓰던 그대로 동작한다. */
-const GW_TABS=['finder','defense5','newmeta','info'];
+const GW_TABS=['finder','defense5','newmeta','info','boss'];
 const GW_TAB_KEY='sena.gwtab';
 function gwTabNow(){
   try{ const t=sessionStorage.getItem(GW_TAB_KEY); if(t&&GW_TABS.indexOf(t)>=0) return t; }catch(e){}
@@ -3949,6 +4059,127 @@ function wireGwSubnav(){
     const btn=nav.querySelector('[data-gwtab="'+n+'"]');
     if(btn&&btn.focus) btn.focus();
   });
+}
+
+/* ═══════════ 🐉 파괴신 · ⚡ 강림 원정대 — 래밍 최신 공략 카드 ═══════════
+   자료는 data/bossguides.json → merge.py → D.bossGuides 에서 온다.
+   화면은 영웅 초상화(faceHTML)·기존 카드 톤을 그대로 쓰고,
+   영상에 없는 값은 '영상 미표기'로 그대로 보여 준다. */
+function bgCls(d){ return d==='위'?'up':(d==='아래'?'down':'aw'); }
+function bgHeroRow(h){
+  const nm = String(h.name||'');
+  const pos = h.pos?'<span class="bg-pos">'+esc(h.pos)+'</span>':'';
+  const set = h.set?'<span class="bg-set">'+esc(h.set)+'</span>':'';
+  const opt = h.opt?'<span class="bg-opt">'+esc(h.opt)+'</span>':'';
+  const line = (set||opt)?'<div class="bg-line">'+set+opt+'</div>':'';
+  const req = h.req?'<div class="bg-req">'+esc(h.req)+'</div>':'';
+  const note = h.note?'<div class="bg-note">'+esc(h.note)+'</div>':'';
+  const rk = h.spdRank?'<span class="bg-rk">'+esc(h.spdRank)+'</span>':'';
+  return '<div class="bg-row">'+
+    '<div class="bg-who">'+faceHTML(nm,'sm',{role:false})+
+      '<span><span class="nm">'+esc(nm)+'</span>'+pos+'</span></div>'+
+    '<div class="bg-meta">'+line+req+note+'</div>'+
+    '<div class="bg-side">'+rk+'</div>'+
+  '</div>';
+}
+function bgRounds(list){
+  return '<div class="bg-rounds">'+(list||[]).map(r=>{
+    const chips=(r.order||[]).map(s=>'<span class="s '+bgCls(s.dir)+(s.alt?' alt':'')+'">'+
+      '<b>'+esc(String(s.t))+'턴</b>'+esc(s.who)+' '+esc(s.dir)+'</span>').join('');
+    return '<div class="bg-round"><div class="rh">'+esc(r.label||'')+'</div><div class="bg-sk">'+chips+'</div></div>';
+  }).join('')+'</div>'+
+  '<div class="bg-legend"><span>🟡 위</span><span>🔵 아래</span><span>🟣 각성</span><span>점선 = 보스 체력 적을 때 대체</span></div>';
+}
+function bgBuild(v){
+  let h='<div class="bg-block"><div class="bg-sub">빌드 '+esc(v.label||'')+
+    (v.when?'<span class="w2">'+esc(v.when)+'</span>':'')+
+    (v.round?'<span class="bg-chip">'+esc(v.round)+'</span>':'')+'</div>';
+  const team=v.team||[];
+  if(team.length){
+    h+=team.every(t=>t.set||t.req)?team.map(bgHeroRow).join('')
+      :'<div class="bg-row" style="grid-template-columns:1fr"><div class="wraprow" style="gap:5px">'+
+        team.map(t=>heroChip(t.name)).join('')+'</div></div>';
+  }
+  if(v.spd) h+='<div class="bg-spd">속공 <b>'+esc(v.spd)+'</b></div>';
+  if((v.rings||[]).length) h+='<div class="bg-rings"><span class="tiny muted">반지</span>'+
+    v.rings.map(r=>'<span class="bg-rng"><b>'+esc(r.name)+'</b>'+esc(r.ring)+'</span>').join('')+'</div>';
+  if(v.pet) h+='<div class="bg-spd">펫 <b>'+esc(v.pet)+'</b></div>';
+  h+=bgRounds(v.skills||[]);
+  if(v.gearNote) h+='<div class="bg-note2">'+esc(v.gearNote)+'</div>';
+  if((v.tips||[]).length) h+='<ul class="bg-tips">'+v.tips.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>';
+  return h+'</div>';
+}
+function bgCard(b){
+  let h='<div class="bg-card"><div class="bg-hd"><span class="bg-emo">'+esc(b.emoji||'⚡')+'</span>'+
+    '<div style="min-width:0;flex:1">'+
+      '<div class="bg-name">'+esc(b.name||'')+
+        (b.badge?'<span class="bg-badge">'+esc(b.badge)+'</span>':'')+'</div>'+
+      (b.tagline?'<div class="bg-chips"><span class="bg-chip">'+esc(b.tagline)+'</span>'+
+        ((b.sources||[])[0]?'<span class="bg-chip">출처 '+(b.sources||[]).length+'편</span>':'')+'</div>':'')+
+      '<div class="bg-sum">'+esc(b.summary||'')+'</div>'+
+    '</div></div>';
+  (b.common||[]).forEach(c=>{
+    h+='<div class="bg-block"><div class="bg-lbl">'+esc(c.label||'')+
+      (c.goal?'<span class="t2">'+esc(c.goal)+'</span>':'')+
+      (c.formation?'<span class="bg-chip">진형 '+esc(c.formation)+'</span>':'')+'</div>';
+    h+=(c.team||[]).map(bgHeroRow).join('');
+    if(c.spd) h+='<div class="bg-spd">속공 <b>'+esc(c.spd)+'</b></div>';
+    if((c.rings||[]).length) h+='<div class="bg-rings"><span class="tiny muted">반지</span>'+
+      c.rings.map(r=>'<span class="bg-rng"><b>'+esc(r.name)+'</b>'+esc(r.ring)+'</span>').join('')+'</div>';
+    if(c.pet) h+='<div class="bg-spd">펫 <b>'+esc(c.pet)+'</b></div>';
+    if(c.note) h+='<div class="bg-note2">'+esc(c.note)+'</div>';
+    h+='</div>';
+  });
+  (b.builds||[]).forEach(v=>{ h+=bgBuild(v); });
+  if((b.checklist||[]).length){
+    h+='<div class="bg-block"><div class="bg-lbl">필수 체크리스트<span class="t2">영상 00:10</span></div>'+
+      '<ul class="bg-tips">'+b.checklist.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></div>';
+  }
+  if((b.sources||[]).length){
+    h+='<div class="bg-block"><div class="bg-lbl">출처 영상<span class="t2">눌러서 원본 보기</span></div>'+
+      b.sources.map(s=>'<div class="bg-srcrow"><span class="dt">'+esc(s.d||'')+'</span>'+
+        '<span class="tt">'+esc(s.t||'')+'</span><span class="ch">'+esc(s.ch||'')+
+        (s.len?' · '+esc(s.len):'')+'</span>'+
+        '<a href="'+esc(s.url||'#')+'" target="_blank" rel="noopener">▶ 영상</a>'+
+        ((s.timeline||[]).length?'<div class="bg-tl">'+s.timeline.map(t=>'<span><b>'+esc(t[0])+'</b> '+esc(t[1])+'</span>').join('')+'</div>':'')+
+      '</div>').join('')+'</div>';
+  }
+  return h+'</div>';
+}
+function renderBossGuides(){
+  const G=D.bossGuides||{};
+  const bosses=G.bosses||[];
+  const kind=(k)=>bosses.filter(b=>b.kind===k);
+  const put=(sel,list,empty)=>{
+    const box=$(sel); if(!box) return;
+    box.innerHTML=list.length?list.map(bgCard).join(''):
+      '<div class="card flat tiny muted">'+esc(empty)+'</div>';
+  };
+  put('#boss-destroyer',kind('destroyer'),'파괴신 자료가 아직 없습니다(data/bossguides.json).');
+  put('#boss-advent',kind('advent'),'강림 원정대 자료가 아직 없습니다(data/bossguides.json).');
+  const sub1=$('#bg-sub-destroyer'); if(sub1) sub1.textContent=(G.snapshot?'스냅샷 '+G.snapshot+' · ':'')+(G.primary||'')+' 최신 공략';
+  const box=$('#boss-sources'); if(!box) return;
+  let h='';
+  if(G.note) h+='<div class="tiny muted" style="margin-bottom:8px">'+esc(G.note)+'</div>';
+  if((G.pets||[]).length){
+    h+='<div class="bg-lbl" style="margin-top:4px">펫 · 잠재</div>'+
+      G.pets.map(p=>'<div class="bg-srcrow"><span class="dt">펫</span><span class="tt">'+esc(p.name)+
+        '</span><span class="ch">'+esc(p.eff||'')+'</span></div>'+
+        (p.pot?'<div class="bg-tl"><span><b>잠재</b> '+esc(p.pot)+'</span></div>':'')+
+        (p.note?'<div class="bg-note2" style="width:100%">'+esc(p.note)+'</div>':'')).join('');
+  }
+  const cc=G.crosscheck;
+  if(cc){
+    h+='<div class="bg-lbl" style="margin-top:10px">교차 확인 · '+esc(cc.ch||'')+
+      '<span class="t2">'+esc(cc.d||'')+'</span></div>'+
+      '<div class="tiny muted" style="margin-bottom:6px">'+esc(cc.note||'')+'</div>'+
+      (cc.videos||[]).map(v=>'<div class="bg-srcrow"><span class="tt">'+esc(v.t||'')+
+        '</span><a href="'+esc(v.url||'#')+'" target="_blank" rel="noopener">▶ 영상</a></div>').join('');
+  }
+  h+='<div class="tiny muted" style="margin-top:10px">'+
+    '출처는 '+esc(G.source||'래밍 유튜브')+' 입니다. 화면에 없던 값은 채우지 않았고, '+
+    '자료 원본은 <code class="code">scripts/senar-portal/data/bossguides.json</code> 입니다.</div>';
+  box.innerHTML=h;
 }
 
 /* ═══════════ GUILD WAR ═══════════ */
@@ -7155,6 +7386,7 @@ function init(){
   renderGuildwarBase();
   renderGuildwarNewMeta();
   renderGwDefense5();
+  renderBossGuides();
   wireGuildwar();
   wireGwSubnav();
   setGwTab(gwTabNow(),{scroll:false});
