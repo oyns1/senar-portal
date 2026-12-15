@@ -2703,6 +2703,49 @@ input,textarea,select,option,[contenteditable=""],[contenteditable="true"],
 }
 
 </style>
+<style id="gwsubcss">
+/* ══════════════════════════════════════════════════════════════════
+   길드전 서브 내비게이션 · 2026-12-15
+   "길드전 네비게이션 바를 통합으로 나누어서 따로따로 보게"
+   → 길드전 화면 맨 위(히어로 배너 아래·검색창 위)에 서브 탭 바를 두고,
+     고른 묶음의 섹션만 보여 준다. 기존 id·검색·모의전은 건드리지 않고
+     display 만 바꾼다(.sec 는 ?attr 로 묶는다).
+   ══════════════════════════════════════════════════════════════════ */
+.gw-subnav-wrap{position:relative;margin:0 0 18px}
+.gw-subnav{display:flex;flex-wrap:wrap;gap:6px;padding:6px;border-radius:16px;
+  border:1px solid rgba(245,208,118,.2);
+  background:linear-gradient(180deg,rgba(23,29,46,.93),rgba(9,13,22,.93));
+  box-shadow:0 24px 54px -38px #000,inset 0 1px 0 rgba(255,255,255,.055)}
+.gw-tab{flex:1 1 auto;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  border:1px solid transparent;border-radius:11px;background:transparent;color:#9aa5b8;
+  font-family:inherit;font-size:12px;font-weight:800;letter-spacing:-.02em;line-height:1.2;
+  padding:9px 10px;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent;
+  transition:color .16s,background .16s,border-color .16s,box-shadow .16s,transform .16s}
+.gw-tab:hover{color:#e9d7a8;background:rgba(255,255,255,.045)}
+.gw-tab:active{transform:translateY(1px)}
+.gw-tab:focus-visible{outline:2px solid rgba(245,208,118,.65);outline-offset:2px}
+.gw-tab .gwe{font-size:12.5px;line-height:1;filter:saturate(.92)}
+.gw-tab .gwt{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.gw-tab[aria-selected="true"]{color:#241a07;border-color:rgba(255,238,199,.55);
+  background:linear-gradient(180deg,#f8eac5,#d8ba72);
+  box-shadow:0 9px 22px -13px rgba(232,198,106,.9),inset 0 1px 0 rgba(255,255,255,.6)}
+.gw-tab[aria-selected="true"] .gwe{filter:none}
+.view.on>.gw-subnav-wrap{animation:v6secIn .5s var(--v6-ease) both}
+@media (max-width:460px){
+  .gw-subnav{gap:4px;padding:4px;border-radius:14px}
+  .gw-tab{flex:1 1 calc(50% - 2px);font-size:11px;padding:8px 6px;gap:4px;border-radius:10px}
+  .gw-tab .gwe{font-size:11px}
+}
+
+/* 서브 탭별로 보이는 섹션 묶음 */
+#v-guildwar>.sec{display:none}
+#v-guildwar[data-gwp="finder"]>.sec[data-gwp="finder"],
+#v-guildwar[data-gwp="defense5"]>.sec[data-gwp="defense5"],
+#v-guildwar[data-gwp="newmeta"]>.sec[data-gwp="newmeta"],
+#v-guildwar[data-gwp="info"]>.sec[data-gwp="info"]{display:block}
+/* 묶음 첫 섹션은 위 여백을 줄여 탭 바와 붙여 준다 */
+#v-guildwar>.sec[data-gwp]{margin-top:0}
+</style>
 </head>
 <body class="lock">
 <!-- ══════════ 벽력 길드 입장 게이트 · v8 · Supabase 로그인 ══════════ -->
@@ -2935,7 +2978,7 @@ input,textarea,select,option,[contenteditable=""],[contenteditable="true"],
         <p class="hero-sub">상위권 실측 조합과 인게임 도감을 한 화면에. <b>길드전 파훼덱</b> · 결투장 · 총력전부터 장비 세팅까지.</p>
         <div class="nums" id="hero-nums"></div>
         <div class="hero-cta">
-          <button class="btn solid" data-goto="guildwar">길드전 파훼덱 찾기</button>
+          <button class="btn solid" data-goto="guildwar" data-gwtab="finder">길드전 파훼덱 찾기</button>
           <button class="btn ghost" data-goto="arena">결투장 상위 100</button>
           <button class="btn ghost" data-goto="codex">영웅 도감</button>
         </div>
@@ -3062,9 +3105,19 @@ input,textarea,select,option,[contenteditable=""],[contenteditable="true"],
   </section>
 
   <!-- ══════════ GUILD WAR ══════════ -->
-  <section class="view" id="v-guildwar" role="tabpanel" aria-label="길드전">
+  <section class="view" id="v-guildwar" role="tabpanel" aria-label="길드전" data-gwp="finder">
 
-    <div class="sec" id="gw-finder">
+    <!-- ══════════ 길드전 서브 내비게이션 · 섹션 따로따로 보기 ══════════ -->
+    <div class="gw-subnav-wrap">
+      <nav class="gw-subnav" id="gw-subnav" role="tablist" aria-label="길드전 하위 메뉴">
+        <button class="gw-tab" type="button" role="tab" data-gwtab="finder" aria-selected="true"><span class="gwe" aria-hidden="true">⚔️</span><span class="gwt">파훼덱 찾기</span></button>
+        <button class="gw-tab" type="button" role="tab" data-gwtab="defense5" aria-selected="false"><span class="gwe" aria-hidden="true">🏆</span><span class="gwt">아군 방어 5팀</span></button>
+        <button class="gw-tab" type="button" role="tab" data-gwtab="newmeta" aria-selected="false"><span class="gwe" aria-hidden="true">🔥</span><span class="gwt">신메타·주의</span></button>
+        <button class="gw-tab" type="button" role="tab" data-gwtab="info" aria-selected="false"><span class="gwe" aria-hidden="true">📜</span><span class="gwt">진행·규칙</span></button>
+      </nav>
+    </div>
+
+    <div class="sec" id="gw-finder" data-gwp="finder">
       <div class="card finder">
         <div class="fhd">
           <div>
@@ -3089,27 +3142,27 @@ input,textarea,select,option,[contenteditable=""],[contenteditable="true"],
       </div>
     </div>
 
-    <div class="sec">
+    <div class="sec" data-gwp="finder">
       <div class="sec-hd"><h2>내 3라운드 공격대</h2><span class="sub">중복 영웅 · 펫 자동 검사</span></div>
       <div class="card gold" id="gw-rounds"></div>
     </div>
 
-    <div class="sec">
+    <div class="sec" data-gwp="info">
       <div class="sec-hd"><h2>지금 길드전</h2><span class="sub">라운드 48시간 · KST</span></div>
       <div class="card live-card" id="gw-phase"></div>
     </div>
 
-    <div class="sec">
+    <div class="sec" data-gwp="newmeta">
       <div class="sec-hd"><h2>기드온 · 카르마 이후 메타</h2><span class="sub">신캐 반영 상위 공방</span></div>
       <div id="gw-newmeta"></div>
     </div>
 
-    <div class="sec">
+    <div class="sec" data-gwp="defense5">
       <div class="sec-hd"><h2>🏆 메이저 길드 방어팀 5팀</h2><span class="sub">15명 중복 없이 · 최신 메타</span></div>
       <div id="gw-defense5"></div>
     </div>
 
-    <div class="sec">
+    <div class="sec" data-gwp="finder">
       <div class="sec-hd"><h2>전체 파훼덱 자료</h2><span class="sub">방어덱별 실전 기록</span></div>
       <div class="card flat">
         <div class="search">
@@ -3130,7 +3183,7 @@ input,textarea,select,option,[contenteditable=""],[contenteditable="true"],
       <div id="gw-cards" style="margin-top:11px"></div>
     </div>
 
-    <div class="sec">
+    <div class="sec" data-gwp="info">
       <div class="sec-hd"><h2>규칙 · 리그</h2><span class="sub">메이저 / 마이너</span></div>
       <div class="split">
         <div class="card" id="gw-rules"></div>
@@ -3138,7 +3191,7 @@ input,textarea,select,option,[contenteditable=""],[contenteditable="true"],
       </div>
     </div>
 
-    <div class="sec">
+    <div class="sec" data-gwp="defense5">
       <div class="sec-hd"><h2>방어덱 전적</h2><span class="sub" id="gw-sub"></span></div>
       <div class="card" id="gw-defenses"></div>
     </div>
@@ -3842,6 +3895,59 @@ function gideonBuildList(b){
   const rows=[['세트',b.set],['주옵션',b.main],['반지·세공',b.ring],['조율',b.tune],['펫',b.pet]];
   return '<ul class="note-list">'+rows.filter(r=>r[1]).map(r=>'<li><b style="color:#dfca91">'+esc(r[0])+'</b> '+esc(r[1])+'</li>').join('')+'</ul>'+
     (b.note?'<div class="tiny muted" style="margin-top:6px">'+esc(b.note)+'</div>':'');
+}
+
+/* ═══════════ 길드전 서브 탭 — 파훼덱 · 아군 방어 5팀 · 신메타 · 진행·규칙 ═══════════
+   섹션 DOM 은 그대로 두고 #v-guildwar 의 data-gwp 만 바꾼다.
+   그래서 gw-cards·gw-defense5·gw-newmeta 의 id, 검색, 모의전 모달, 1R/2R/3R 담기는
+   지금까지 쓰던 그대로 동작한다. */
+const GW_TABS=['finder','defense5','newmeta','info'];
+const GW_TAB_KEY='sena.gwtab';
+function gwTabNow(){
+  try{ const t=sessionStorage.getItem(GW_TAB_KEY); if(t&&GW_TABS.indexOf(t)>=0) return t; }catch(e){}
+  return 'finder';
+}
+function setGwTab(t,opts){
+  if(GW_TABS.indexOf(t)<0) t='finder';
+  const view=$('#v-guildwar');
+  if(view&&view.setAttribute) view.setAttribute('data-gwp',t);
+  $$('[data-gwtab]').forEach(b=>{
+    const on=b.getAttribute('data-gwtab')===t;
+    if(b.setAttribute) b.setAttribute('aria-selected',on?'true':'false');
+    if(b.classList&&b.classList.toggle) b.classList.toggle('on',on);
+  });
+  try{ sessionStorage.setItem(GW_TAB_KEY,t); }catch(e){}
+  /* 탭을 누르면 그 묶음이 바로 보이게 — 히어로 배너가 아니라 서브 탭 바 위치로 올린다 */
+  if(!opts||opts.scroll!==false){
+    try{
+      const wrap=$('.gw-subnav-wrap');
+      let y=0;
+      if(wrap&&wrap.getBoundingClientRect) y=wrap.getBoundingClientRect().top+((window.pageYOffset||0));
+      const tb=$('.topbar');
+      const off=(tb&&tb.offsetHeight)?tb.offsetHeight+8:96;
+      window.scrollTo(0,Math.max(0,y-off));
+    }catch(e){ try{ window.scrollTo(0,0); }catch(_e){} }
+  }
+  return t;
+}
+function wireGwSubnav(){
+  const nav=$('#gw-subnav');
+  if(!nav||!nav.addEventListener||nav.dataset.wired) return;
+  nav.dataset.wired='1';
+  nav.addEventListener('click',e=>{
+    const b=(e.target&&e.target.closest)?e.target.closest('[data-gwtab]'):null;
+    if(!b) return;
+    setGwTab(b.getAttribute('data-gwtab'));
+  });
+  nav.addEventListener('keydown',e=>{
+    const k=e&&e.key;
+    if(k!=='ArrowRight'&&k!=='ArrowLeft') return;
+    const i=GW_TABS.indexOf(gwTabNow());
+    const n=GW_TABS[(i+(k==='ArrowRight'?1:GW_TABS.length-1))%GW_TABS.length];
+    setGwTab(n);
+    const btn=nav.querySelector('[data-gwtab="'+n+'"]');
+    if(btn&&btn.focus) btn.focus();
+  });
 }
 
 /* ═══════════ GUILD WAR ═══════════ */
@@ -6448,7 +6554,8 @@ document.addEventListener('click',e=>{
     if(!ok){ const codeEl=cp.parentElement&&cp.parentElement.querySelector('.code'); if(codeEl) selectNode(codeEl); }
     return;
   }
-  const gt=e.target.closest('[data-goto]'); if(gt){ showView(gt.dataset.goto); return; }
+  const gt=e.target.closest('[data-goto]'); if(gt){ showView(gt.dataset.goto);
+    if(gt.dataset.gwtab&&gt.dataset.goto==='guildwar') setGwTab(gt.dataset.gwtab,{scroll:false}); return; }
   if(e.target.closest('[data-close]')){ closeSheet(); }
 });
 document.addEventListener('keydown',e=>{
@@ -7048,6 +7155,8 @@ function init(){
   renderGuildwarNewMeta();
   renderGwDefense5();
   wireGuildwar();
+  wireGwSubnav();
+  setGwTab(gwTabNow(),{scroll:false});
   renderGuildwarFilterBar();
   renderGuildwarCards();
   renderCodexFilters();
@@ -7161,7 +7270,7 @@ function v6Spotlight(){
       '<h2 class="spot-t">'+esc(label)+'</h2></div>'+
       '<div class="spot-stat"><b>'+esc(String(pct==null?'':pct))+'%</b><span>'+esc(battles)+' · 실전 기록</span></div></div>'+
     '<div class="spot-stage">'+stage+'</div>'+
-    '<div class="spot-ft"><button class="btn solid" type="button" data-goto="guildwar">이 방어덱 파훼하기 →</button></div>'+
+    '<div class="spot-ft"><button class="btn solid" type="button" data-goto="guildwar" data-gwtab="finder">이 방어덱 파훼하기 →</button></div>'+
     '</div>';
 }
 
