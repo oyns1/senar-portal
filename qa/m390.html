@@ -1,0 +1,29 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>벽력 포털 QA · 390px 미리보기</title>
+<!-- 임시 QA 껍데기: 배포본을 390×844 로 잘라 본다. 확인 후 삭제한다. -->
+<style>html,body{margin:0;background:#0b0f18;font:700 11px/1 -apple-system,system-ui,sans-serif;color:#7c879b}
+.bar{padding:8px 12px;letter-spacing:.06em}
+iframe{width:390px;height:844px;border:0;display:block;background:#05070c;margin:0 auto}</style>
+<div class="bar" id="bar">390 × 844</div>
+<iframe id="f" src="../index.html" title="portal"></iframe>
+<script>
+  const q = new URLSearchParams(location.search);
+  const tab = q.get('tab') || 'finder';
+  const y = parseInt(q.get('y') || '0', 10) || 0;
+  const f = document.getElementById('f');
+  document.getElementById('bar').textContent = '390 × 844 · guildwar / ' + tab + (y ? ' · y=' + y : '');
+  f.addEventListener('load', function () {
+    setTimeout(function () {
+      try {
+        const w = f.contentWindow;
+        if (w.gateClose) w.gateClose();
+        w.document.body.classList.remove('lock');
+        if (w.showView) w.showView('guildwar');
+        if (w.setGwTab) w.setGwTab(tab, { scroll: false });
+        if (y) w.scrollTo(0, y);
+      } catch (e) { document.getElementById('bar').textContent += ' · err ' + e.message; }
+    }, 1200);
+  });
+</script>
