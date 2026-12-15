@@ -3613,7 +3613,12 @@ function cpLoadNames(){
   return (o&&typeof o==='object'&&!Array.isArray(o))?o:{};
 }
 function cpSaveNames(o){ try{ localStorage.setItem(CP_NAMES_KEY,JSON.stringify(o)); }catch(e){} }
-function cpNickClean(v){ return String(v==null?'':v).replace(/\s+/g,' ').trim().slice(0,32); }
+/* 이모지가 섞인 닉네임도 글자 단위로 자른다(서로게이트 페어가 깨지지 않게) */
+function cpClip(v,n){
+  const a=Array.from(String(v==null?'':v));
+  return a.length>n?a.slice(0,n).join(''):a.join('');
+}
+function cpNickClean(v){ return cpClip(String(v==null?'':v).replace(/\s+/g,' ').trim(),32); }
 function cpNickCached(uid){
   const u=cpClean(uid);
   if(!u) return null;
@@ -3638,8 +3643,8 @@ function cpNickState(uid){
 function cpNickSet(uid,phase,msg,nick){
   const u=cpClean(uid);
   if(!u) return;
-  cpNickStates[u]={phase:String(phase||''),msg:String(msg||'').slice(0,90),
-    nick:String(nick||'').slice(0,32),at:Date.now()};
+  cpNickStates[u]={phase:String(phase||''),msg:cpClip(String(msg||''),90),
+    nick:cpClip(String(nick||''),32),at:Date.now()};
 }
 function cpNickFor(uid){
   const st=cpNickState(uid);
@@ -3649,8 +3654,7 @@ function cpNickFor(uid){
 }
 function cpNickAsLabel(nick){
   const n=cpNickClean(nick);
-  if(!n) return '';
-  return n.length>12?n.slice(0,12):n;
+  return n?cpClip(n,12):'';
 }
 /* 응답 해석 — 성공(배열 안 cid 있는 항목) / 캐릭터 없음 / 회원번호 오류 / 응답 이상 */
 function cpNickRead(raw){
