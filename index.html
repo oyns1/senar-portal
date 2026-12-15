@@ -4706,7 +4706,7 @@ function libHeader(target){
   const box=$(target); if(!box) return;
   box.innerHTML='<div class="libgrid">'+
     card('heroes',IC.crown,'linear-gradient(180deg,#c4574a,#8d2f26)','영웅 도감',c.heroes.toLocaleString(),'초상화 '+c.faces+'장')+
-    card('pets',IC.paw,'linear-gradient(180deg,#4f9d6b,#2b6644)','펫 도감',c.pets,'전설 18 · 희귀 12')+
+    card('pets',IC.paw,'linear-gradient(180deg,#4f9d6b,#2b6644)','펫 도감',c.pets,(function(){var P=(D.pets||[]);function n(g){return P.filter(function(p){return p.grade===g;}).length;}return '전설 '+n('전설')+' · 에픽 '+n('에픽');})())+
     card('gear',IC.gear,'linear-gradient(180deg,#5873c4,#2f3f86)','장비 도감',c.sets+'세트','2셋 / 4셋 효과')+
     '</div><div class="tiny muted" style="margin-top:9px">영웅 초상화는 인게임 카드 아트를 스프라이트 3장으로 묶었습니다. '+c.faces+'종 모두 실제 카드 아트입니다.</div>';
   $$('[data-lib]',box).forEach(b=>b.addEventListener('click',()=>{
@@ -4805,7 +4805,7 @@ function renderPets(){
     '<div class="gp">'+g.pick.map(n=>{const p=P.find(x=>x.name===n); return p?'<span class="petart sm" role="img" aria-label="'+esc(n)+'" style="--c:'+p.col+';--r:'+p.row+'"></span>':'';}).join('')+'</div>'+
     '<div class="gt">'+esc(g.note)+'</div></div></div>').join('');
   $('#pet-notes').innerHTML='<ul class="note-list">'+(D.petNotes||[]).map(n=>'<li>'+esc(n)+'</li>').join('')+'</ul>'+
-    '<div class="tiny muted" style="margin-top:9px">펫 30종은 카제나 펫 도감(★6 · 스킬 강화 3단계 값)을 그대로 옮겼습니다.</div>';
+    '<div class="tiny muted" style="margin-top:9px">펫 44종은 세나리뷰 펫 데이터(4·5·6성 성장·스킬 강화 단계)를 그대로 옮겼습니다. 등급은 에픽 6 · 전설 15 · 희귀 8 · 일반 15.</div>';
 }
 
 /* ═══════════ PVE ═══════════ */
@@ -6784,8 +6784,8 @@ var V6_BANNERS = {
   codex:{k:'Hero Codex · 177', t:'영웅 도감 · 세팅',
     s:'177종 인게임 초상화 · 스킬 아이콘 · 조율과 전용장비 · 추천 장비 세팅.',
     a:'rgba(198,140,60,.34)', b:'rgba(120,86,196,.26)'},
-  pets:{k:'Pets · 30 ★6', t:'펫 도감 · 상성',
-    s:'★6 30종의 스킬 강화 3단계와 상대 펫 상성 42건. 공격 펫 추천까지.',
+  pets:{k:'Pets · 44', t:'펫 도감 · 상성',
+    s:'전 등급 44종의 성장·스킬 강화와 상대 펫 상성 42건. 공격 펫 추천까지.',
     a:'rgba(96,168,148,.30)', b:'rgba(214,146,60,.28)'},
   pve:{k:'Total War · PVE', t:'총력전 · PVE',
     s:'상위 100 조합 · 2~5팀 다중 덱 편성 · 레이드 · 공성전 · 강림 · 심연 · 탑.',
@@ -7541,8 +7541,10 @@ function renderRings(){
         (s===0?'전체 '+all.length+'종':s+'성 '+all.filter(function(r){return r.s===s;}).length+'종')+'</button>';
     }).join('')+'</div>'+
     '<div class="rg-grid">'+list.map(function(r){
+      var nm=String(r.n||''), star=r.s+'성';
+      var chip=(nm.indexOf(star)>=0)?'':'<i>'+star+'</i>';   /* 이름에 이미 성급이 있으면 겹쳐 쓰지 않는다 */
       return '<div class="rg s'+r.s+'">'+ringIco(r.id)+
-        '<div><b>'+esc(r.n)+'<i>'+r.s+'성</i></b><span>'+esc(r.d||'')+'</span></div></div>';
+        '<div><b>'+esc(nm)+chip+'</b><span>'+esc(r.d||'')+'</span></div></div>';
     }).join('')+'</div>'+
     '<div class="tiny muted" style="margin-top:9px">'+
       '기본 옵션은 공격력 '+all[0].a+'% 처럼 반지마다 다릅니다. 4성 32 · 5성 32 · 6성 37(기념 반지 포함) = '+all.length+'종.</div>';
