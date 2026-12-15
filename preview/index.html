@@ -1427,7 +1427,7 @@ h3{font-size:13.5px;font-weight:800;color:#f0e4c4}
 @keyframes secIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 
 /* ══════════ 히어로 (시네마틱 배너) ══════════ */
-.hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:0;overflow:hidden;
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:0;overflow:hidden;align-items:stretch;
   border-radius:24px;border:1px solid rgba(245,208,118,.26);background:#060a12;
   margin-bottom:15px;min-height:0;
   box-shadow:0 56px 96px -64px #000,inset 0 1px 0 rgba(255,255,255,.07)}
@@ -1470,8 +1470,9 @@ h3{font-size:13.5px;font-weight:800;color:#f0e4c4}
   padding:16px 20px 22px;min-width:0}
 .hero .eyebrow{font-family:'Barlow Condensed',sans-serif;font-size:9.5px;letter-spacing:.34em;
   text-transform:uppercase;color:#c2a469;font-weight:700}
-.hero-title{margin:0;line-height:1;font-family:var(--disp);font-size:52px;font-weight:700;
-  letter-spacing:.06em;color:#f8eccb}
+.hero .hero-title{margin:0;line-height:1;font-family:var(--disp);font-size:52px;font-weight:700;
+  letter-spacing:.06em;color:#f8eccb;background:none;-webkit-background-clip:border-box;background-clip:border-box;
+  -webkit-text-fill-color:currentColor}
 .shimmer{display:inline-block;
   background:linear-gradient(100deg,#e8c66a 0%,#c9963b 24%,#fff8e4 46%,#ffeec2 52%,#e8c66a 76%,#a87c2e 100%);
   background-size:280% 100%;background-position:130% 0;
@@ -1503,12 +1504,12 @@ h3{font-size:13.5px;font-weight:800;color:#f0e4c4}
   .hero-cta{display:flex;flex-wrap:wrap;gap:7px}
   .hero-cta .btn{font-size:11.5px;padding:9px 14px;flex:0 0 auto}
   .hero-in{padding:34px 30px 34px 34px;gap:11px}
-  .hero-title{font-size:60px}
+  .hero .hero-title{font-size:60px}
   .hero .hero-sub{font-size:12.5px}
   #hero-nums b{font-size:24px}
   #hero-nums div{padding-right:15px;margin-right:15px}
 }
-@media (min-width:1180px){.hero-title{font-size:66px}}
+@media (min-width:1180px){.hero .hero-title{font-size:66px}}
 
 /* ══════════ 3열 대시보드 ══════════ */
 .dash{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
