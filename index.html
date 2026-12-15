@@ -9,7 +9,8 @@
    이 파일의 코드와 자료는 벽력 길드원 열람용이며, 허가 없는 사용을 금합니다.
   ══════════════════════════════════════════════════════════════════════
 -->
-<!-- 세나 리버스 포털 v7 · 2026-12-15 · 히어로 시네마(공식 PV+PvP/PvE 자동재생) · 공식 포럼 연동 · 영웅 상세 탭(초월·성장·스킬·코스튬) · 펫 44 · 반지 101 · 웹상점/확률표 -->
+<!-- 세나 리버스 포털 v8 · 2026-12-15 · Supabase 길드원 로그인(가입·비밀번호 찾기·메일 인증) · 실시간 접속자(Presence) · 👑 제작자 관리자 콘솔
+     v7 기능 전부 유지: 히어로 시네마(공식 PV+PvP/PvE 자동재생) · 공식 포럼 연동 · 영웅 상세 탭(초월·성장·스킬·코스튬) · 펫 44 · 반지 101 · 웹상점/확률표 -->
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -2525,39 +2526,263 @@ input,textarea,select,option,[contenteditable=""],[contenteditable="true"],
   background-position:calc(var(--c) * 20%) calc(var(--r) * 100% / 7)}
 
 </style>
+<link rel="preconnect" href="https://zmzbqdexsqbbjhsczjtb.supabase.co">
+<script id="v8sdk" async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style id="v8css">
+/* ══════════════════════════════════════════════════════════════════
+   v8 · 2026-12-15
+   Supabase 길드원 인증(로그인·회원가입·비밀번호 찾기) · 실시간 접속 배지
+   · 👑 제작자 전용 관리자 콘솔
+   v7 의 다크·골드 시스템을 그대로 쓰고, 새로 생긴 요소만 얹는다.
+   ══════════════════════════════════════════════════════════════════ */
+
+/* ── 게이트: 로그인 / 회원가입 / 비밀번호 찾기 탭 ─────────────── */
+.gate-tabs{display:flex;gap:4px;margin:16px 0 0;padding:3px;border-radius:12px;
+  background:rgba(0,0,0,.44);border:1px solid rgba(232,198,106,.18)}
+.gate-tabs.off{display:none}
+.gate-tab{flex:1 1 0;min-width:0;font-family:inherit;font-size:11.5px;font-weight:800;letter-spacing:-.01em;
+  color:#8f99ac;background:transparent;border:1px solid transparent;border-radius:9px;padding:8px 3px;
+  cursor:pointer;white-space:nowrap;transition:color .2s,background .2s,border-color .2s}
+.gate-tab:hover{color:#e9dcbc}
+.gate-tab.on{color:#1a1410;border-color:#e8c66a;
+  background:linear-gradient(160deg,#f6e3b0,#d5ac57 62%,#c39c48);
+  box-shadow:0 8px 18px -14px rgba(232,198,106,.95),inset 0 1px 0 rgba(255,255,255,.5)}
+.gate-panel{display:none;text-align:left}
+.gate-panel.on{display:block}
+.gate-panel .gate-form{margin-top:12px}
+.gate-input.txt{height:46px;padding:0 13px;text-align:left;text-indent:0;font-size:13px;letter-spacing:0;
+  font-family:'Pretendard','Apple SD Gothic Neo','Noto Sans KR',sans-serif;font-weight:600}
+.gate-input.txt::placeholder{font-size:11.5px;letter-spacing:.02em;text-indent:0;font-weight:600}
+.gate-input.code{height:50px;font-size:19px;letter-spacing:.42em;text-indent:.42em}
+.gate-hint{margin-top:10px;font-size:10.5px;line-height:1.62;color:#828da1;font-weight:600;
+  text-align:center;word-break:keep-all}
+.gate-hint b{color:#e9d09a;font-weight:800}
+.gate-note{min-height:0;margin-top:10px;font-size:11px;font-weight:700;line-height:1.55;
+  color:#e8c66a;opacity:0;transition:opacity .16s;text-align:center;word-break:keep-all}
+.gate-note.on{opacity:1}
+.gate-mini{display:inline-block;margin:11px auto 0;font-family:inherit;font-size:10.5px;font-weight:700;
+  color:#b9a273;background:transparent;border:0;border-bottom:1px solid rgba(232,198,106,.35);
+  padding:0 0 2px;cursor:pointer}
+.gate-mini:hover{color:#f0dca6}
+.gate-vmail{margin-top:14px;padding:11px 13px;border-radius:11px;text-align:center;
+  background:rgba(232,198,106,.07);border:1px solid rgba(232,198,106,.24)}
+.gate-vmail b{display:block;font-size:12.5px;color:#f4e6c3;word-break:break-all}
+.gate-vmail span{display:block;margin-top:4px;font-size:10.5px;color:#9aa4b8;font-weight:600;line-height:1.5}
+.gate-warn{display:none;margin-top:14px;padding:12px 14px;border-radius:11px;text-align:left;
+  background:rgba(196,69,58,.10);border:1px solid rgba(196,69,58,.42)}
+.gate-warn.on{display:block}
+.gate-warn b{display:block;font-size:11.5px;color:#ffb2a6;font-weight:800}
+.gate-warn span{display:block;margin-top:5px;font-size:10.5px;line-height:1.62;color:#c9b7b3;font-weight:600;
+  word-break:keep-all}
+.gate-warn a{display:inline-block;margin-top:9px;font-size:11px;font-weight:800;color:#141922;
+  background:linear-gradient(150deg,#f7e6b6,#d9b15c);border-radius:9px;padding:7px 12px;text-decoration:none}
+.gate-btn[disabled]{filter:grayscale(.34) brightness(.86);cursor:default}
+.gate-err{text-align:center;word-break:keep-all}
+@media (max-height:700px){
+  .gate-hero{height:92px}
+  .gate-card{padding:14px 18px 18px}
+  .gate-panel .gate-form{gap:7px;margin-top:10px}
+  .gate-input.txt{height:42px}
+}
+@media (min-width:720px){
+  .gate-tab{font-size:12px;padding:9px 6px}
+  .gate-input.txt{height:48px;font-size:13.5px}
+}
+
+/* ── 헤더: 🟢 접속 배지 · 내 닉네임 · 로그아웃 ─────────────────── */
+.acct{display:none;align-items:center;gap:7px;flex:0 1 auto;min-width:0}
+.acct.on{display:flex}
+.acct-on{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:800;color:#9ff0c6;
+  background:linear-gradient(180deg,rgba(92,201,167,.17),rgba(92,201,167,.05));
+  border:1px solid rgba(92,201,167,.36);padding:4px 10px;border-radius:999px;white-space:nowrap}
+.acct-on i{width:5px;height:5px;border-radius:50%;background:#5cc9a7;
+  box-shadow:0 0 9px #5cc9a7;animation:breathe 2.6s ease-in-out infinite;flex:0 0 5px}
+.acct-on b{color:#eafff5;font-family:'Barlow Condensed','Pretendard',sans-serif;font-size:12px;line-height:1}
+.acct-me{display:inline-flex;align-items:center;gap:4px;min-width:0;max-width:124px;
+  font-size:11px;font-weight:800;color:#f2e4c2}
+.acct-me b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.acct-me .crown{display:none;font-size:10px;line-height:1}
+.acct-me .crown.on{display:inline}
+.acct-out{font-family:inherit;font-size:10.5px;font-weight:800;color:#a9b2c3;
+  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.11);border-radius:9px;
+  padding:5px 9px;cursor:pointer;white-space:nowrap;transition:color .2s,border-color .2s}
+.acct-out:hover{color:#f0dca6;border-color:rgba(232,198,106,.42)}
+@media (max-width:760px){
+  .topbar-in{flex-wrap:wrap;row-gap:6px}
+  .acct{order:9;flex:1 0 100%;justify-content:flex-end;padding-top:5px;margin-top:1px;
+    border-top:1px solid rgba(245,208,118,.10)}
+  .acct-me{max-width:44vw}
+}
+
+/* ── 👑 관리자 콘솔 ─────────────────────────────────────────────── */
+.tab.tab-admin{color:#ffdf9e}
+.tab.tab-admin:hover{border-color:rgba(245,208,118,.3);background:rgba(245,208,118,.08)}
+.tab.hid{display:none}
+.admkpis{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:820px){.admkpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.admkpi{position:relative;min-width:0;padding:13px 15px;border-radius:14px;
+  background:linear-gradient(160deg,rgba(24,32,50,.86),rgba(8,12,20,.94));
+  border:1px solid rgba(232,198,106,.18);
+  box-shadow:0 22px 42px -36px #000,inset 0 1px 0 rgba(255,255,255,.05)}
+.admkpi .k{font-size:10px;font-weight:800;letter-spacing:.01em;color:#8f99ac}
+.admkpi .v{margin-top:7px;font-family:'Barlow Condensed','Pretendard',sans-serif;
+  font-size:27px;font-weight:800;line-height:1;color:#f6e7bd;letter-spacing:-.01em}
+.admkpi .v small{font-family:'Pretendard',sans-serif;font-size:11px;font-weight:700;
+  color:#9aa4b8;margin-left:3px}
+.admkpi .d{margin-top:6px;font-size:9.5px;font-weight:700;color:#78839a;line-height:1.4}
+.admkpi.gold{border-color:rgba(245,208,118,.32)}
+.admkpi.g .v{color:#8ce8bc}
+.admkpi.r .v{color:#ff9b8f}
+.admhead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:0 0 7px;
+  border-bottom:1px solid rgba(245,208,118,.14);font-size:9.5px;font-weight:800;
+  letter-spacing:.06em;color:#7f8a9e;text-transform:uppercase}
+.admrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 12px;padding:11px 0;
+  border-bottom:1px solid rgba(255,255,255,.055);align-items:center}
+.admrow:last-child{border-bottom:0}
+.admwho{min-width:0}
+.admnm{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:#f2e6c9;min-width:0}
+.admnm b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.admnm .me{font-size:9px;font-weight:800;color:#9ff0c6;border:1px solid rgba(92,201,167,.36);
+  border-radius:999px;padding:1px 5px;flex:0 0 auto}
+.admem{display:block;margin-top:2px;font-size:10px;color:#7d8798;font-weight:600;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.admmeta{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;align-items:center}
+.admbadge{font-size:9.5px;font-weight:800;padding:2px 7px;border-radius:999px;border:1px solid;
+  white-space:nowrap;line-height:1.5}
+.admbadge.adm{color:#ffe6b0;border-color:rgba(245,208,118,.5);background:rgba(245,208,118,.12)}
+.admbadge.mem{color:#9fb0c8;border-color:rgba(255,255,255,.14);background:rgba(255,255,255,.04)}
+.admbadge.ok,.admbadge.onl{color:#8ce8bc;border-color:rgba(92,201,167,.4);background:rgba(92,201,167,.10)}
+.admbadge.blk{color:#ff9b8f;border-color:rgba(196,69,58,.5);background:rgba(196,69,58,.12)}
+.admwhen{font-size:9.5px;font-weight:700;color:#6f7a8e}
+.admbtns{display:flex;flex-wrap:wrap;gap:5px;justify-content:flex-end;min-width:0}
+.admb{font-family:inherit;font-size:10px;font-weight:800;color:#b9c2d4;background:rgba(255,255,255,.035);
+  border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:5px 8px;cursor:pointer;
+  white-space:nowrap;transition:color .18s,border-color .18s,background .18s}
+.admb:hover{color:#f0dca6;border-color:rgba(232,198,106,.42)}
+.admb.gold{color:#ffe6b0;border-color:rgba(245,208,118,.4)}
+.admb.warn{color:#ffb0a4;border-color:rgba(196,69,58,.44)}
+.admb.armed{color:#2a1210;border-color:#e0705f;background:linear-gradient(150deg,#ffc0b4,#e0705f)}
+.admempty{padding:20px 6px;text-align:center;font-size:11.5px;font-weight:600;color:#818b9e;
+  line-height:1.6;word-break:keep-all}
+.admempty b{color:#e9d09a}
+@media (max-width:540px){
+  .admrow{grid-template-columns:minmax(0,1fr)}
+  .admbtns{justify-content:flex-start}
+  .admhead{display:none}
+}
+
+</style>
 </head>
 <body class="lock">
-<!-- ══════════ 벽력 길드 암호 잠금 게이트 ══════════ -->
-<div id="auth-gate" role="dialog" aria-modal="true" aria-label="벽력 길드 포털 잠금">
+<!-- ══════════ 벽력 길드 입장 게이트 · v8 · Supabase 로그인 ══════════ -->
+<div id="auth-gate" role="dialog" aria-modal="true" aria-label="벽력 길드 포털 로그인">
   <div class="gate-glow" aria-hidden="true"></div>
   <div class="gate-wrap">
     <div class="gate-card" id="gate-card">
       <div class="gate-hero" aria-hidden="true"></div>
       <div class="gate-crest" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><rect x="4.6" y="10.4" width="14.8" height="9.6" rx="2.2"/><path d="M8.2 10.4V7.6a3.8 3.8 0 0 1 7.6 0v2.8"/><path d="M12 14v2.6"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2.9 20 5.5v6.1c0 4.6-3.2 8.1-8 9.5-4.8-1.4-8-4.9-8-9.5V5.5z"/><path d="M8.7 11.9l2.4 2.5 4.3-4.6"/></svg>
       </div>
       <img class="gate-logo" src="images/logo.png" alt="Seven Knights Re:BIRTH" width="68" height="34">
       <div class="gate-kicker">Guild Access · Re:Birth</div>
       <div class="gate-rule" aria-hidden="true"></div>
       <h2 class="gate-title">벽력</h2>
       <p class="gate-latin">Byeokryeok · Seven Knights Re:Birth</p>
-      <p class="gate-sub">길드원 확인을 위해 암호를 입력해 주세요</p>
-      <div class="gate-form">
-        <input id="gate-code" class="gate-input" type="password" inputmode="numeric" autocomplete="off"
-               placeholder="암호 4자리" maxlength="4" aria-label="길드 암호 4자리">
-        <button id="gate-enter" class="gate-btn" type="button">입장하기</button>
+      <p class="gate-sub" id="gate-sub">길드원 계정으로 들어와 주세요</p>
+
+      <div class="gate-tabs" id="gate-tabs" role="tablist" aria-label="입장 방법">
+        <button class="gate-tab on" type="button" role="tab" data-panel="login" aria-selected="true">로그인</button>
+        <button class="gate-tab" type="button" role="tab" data-panel="signup" aria-selected="false">회원가입</button>
+        <button class="gate-tab" type="button" role="tab" data-panel="recover" aria-selected="false">비밀번호 찾기</button>
       </div>
-      <p id="gate-err" class="gate-err" role="alert">암호가 일치하지 않습니다.</p>
-      <div class="gate-foot">길드 관계자 외 열람을 제한합니다<br>암호는 길드 공지사항을 확인해 주세요</div>
+
+      <!-- 로그인 -->
+      <div class="gate-panel on" id="gp-login">
+        <div class="gate-form">
+          <input id="gate-email" class="gate-input txt" type="email" inputmode="email" autocomplete="username"
+                 autocapitalize="off" spellcheck="false" placeholder="이메일" aria-label="이메일">
+          <input id="gate-pw" class="gate-input txt" type="password" autocomplete="current-password"
+                 placeholder="비밀번호" aria-label="비밀번호">
+          <button id="gate-login" class="gate-btn" type="button">로그인</button>
+        </div>
+        <p class="gate-hint">처음이면 <b>회원가입</b>에서 인게임 닉네임으로 가입해 주세요.</p>
+      </div>
+
+      <!-- 회원가입 -->
+      <div class="gate-panel" id="gp-signup">
+        <div class="gate-form">
+          <input id="gate-nick" class="gate-input txt" type="text" maxlength="14" autocomplete="nickname"
+                 placeholder="인게임 닉네임" aria-label="인게임 닉네임">
+          <input id="gate-semail" class="gate-input txt" type="email" inputmode="email" autocomplete="email"
+                 autocapitalize="off" spellcheck="false" placeholder="이메일" aria-label="가입 이메일">
+          <input id="gate-spw" class="gate-input txt" type="password" autocomplete="new-password"
+                 placeholder="비밀번호 (6자 이상)" aria-label="비밀번호">
+          <input id="gate-spw2" class="gate-input txt" type="password" autocomplete="new-password"
+                 placeholder="비밀번호 확인" aria-label="비밀번호 확인">
+          <button id="gate-signup" class="gate-btn" type="button">길드원 가입</button>
+        </div>
+        <p class="gate-hint">가입하면 인증 메일이 갑니다 · <b>링크를 누르면 바로 입장</b>돼요.</p>
+      </div>
+
+      <!-- 메일 인증 대기 -->
+      <div class="gate-panel" id="gp-verify">
+        <div class="gate-vmail"><b id="gate-vmail">—</b><span>메일함의 <b>인증 링크</b>를 눌러 주세요</span></div>
+        <div class="gate-form">
+          <input id="gate-otp" class="gate-input code" type="text" inputmode="numeric" maxlength="6"
+                 autocomplete="one-time-code" placeholder="인증 코드 6자리" aria-label="인증 코드 6자리">
+          <button id="gate-otp-go" class="gate-btn" type="button">코드로 인증하기</button>
+        </div>
+        <p class="gate-hint">메일에 <b>6자리 코드</b>가 함께 적혀 있으면 위에 넣어 주세요.</p>
+        <button class="gate-mini" id="gate-resend" type="button">인증 메일 다시 받기</button>
+      </div>
+
+      <!-- 비밀번호 찾기 -->
+      <div class="gate-panel" id="gp-recover">
+        <div class="gate-form">
+          <input id="gate-remail" class="gate-input txt" type="email" inputmode="email" autocomplete="email"
+                 autocapitalize="off" spellcheck="false" placeholder="가입한 이메일" aria-label="가입한 이메일">
+          <button id="gate-recover" class="gate-btn" type="button">재설정 메일 보내기</button>
+        </div>
+        <p class="gate-hint">메일의 링크를 누르면 새 비밀번호를 정할 수 있어요.</p>
+      </div>
+
+      <!-- 새 비밀번호 (재설정 링크로 들어왔을 때) -->
+      <div class="gate-panel" id="gp-newpass">
+        <div class="gate-form">
+          <input id="gate-npw" class="gate-input txt" type="password" autocomplete="new-password"
+                 placeholder="새 비밀번호 (6자 이상)" aria-label="새 비밀번호">
+          <input id="gate-npw2" class="gate-input txt" type="password" autocomplete="new-password"
+                 placeholder="새 비밀번호 확인" aria-label="새 비밀번호 확인">
+          <button id="gate-npw-go" class="gate-btn" type="button">비밀번호 저장</button>
+        </div>
+        <p class="gate-hint">저장하면 바로 포털로 들어갑니다.</p>
+      </div>
+
+      <div class="gate-warn" id="gate-warn">
+        <b>이 화면에서는 보안 로그인이 막혀 있어요</b>
+        <span id="gate-warn-txt">앱 안의 미니앱 화면은 외부 연결이 차단됩니다. 브라우저로 열면 바로 로그인할 수 있어요.</span>
+        <a id="gate-warn-link" href="https://oyns1.github.io/senar-portal/" target="_blank" rel="noopener">브라우저로 포털 열기</a>
+      </div>
+
+      <p id="gate-err" class="gate-err" role="alert"></p>
+      <p id="gate-note" class="gate-note" role="status"></p>
+      <div class="gate-foot">벽력 길드원 전용 · 제작자 서든어택<br><span id="gate-net">보안 연결 확인 중…</span></div>
     </div>
   </div>
 </div>
 <script>
-/* 이 기기·세션에서 이미 해제했다면 게이트를 첫 페인트 전에 감춘다 */
-(function(){try{ if(sessionStorage.getItem('sena.portal.unlocked')==='v1'){
-  var g=document.getElementById('auth-gate'); if(g){ if(g.classList) g.classList.add('off'); else g.className=((g.className||'')+' off'); }
-  document.body.classList.remove('lock');
-}}catch(e){}})();
+/* 메일 인증·비밀번호 재설정 링크로 들어왔거나(#access_token=…) 로그인 세션이 남아 있으면
+   첫 페인트 전에 게이트를 감춘다. 실제 확인은 v8 부팅(getSession → guild_members)에서 다시 한다. */
+(function(){try{
+  var h=(location.hash||'');
+  if(h.indexOf('access_token')>=0||h.indexOf('type=recovery')>=0){ return; }
+  var ls=window.localStorage, n=0, i, k;
+  if(ls&&typeof ls.length==='number'){
+    for(i=0;i<ls.length;i++){ k=ls.key?ls.key(i):''; if(k&&k.indexOf('sb-')===0&&k.slice(-11)==='-auth-token'){ n++; } }
+  }
+  if(n>0){ var g=document.getElementById('auth-gate'); if(g&&g.classList) g.classList.add('off');
+    if(document.body&&document.body.classList) document.body.classList.remove('lock'); }
+}catch(e){}})();
 </script>
 <script>/* 실행 도메인 잠금 — 벽력 길드 전용 포털 (제작자: 서든어택) · 무단 복제·재호스팅 차단 */
 (function(){
@@ -2626,6 +2851,13 @@ input,textarea,select,option,[contenteditable=""],[contenteditable="true"],
     </div>
     <div class="kst" id="kst" role="timer" aria-label="대한민국 표준시 (KST)"><span class="kst-k" aria-hidden="true">KST</span><span class="kst-t" id="kst-time">--:--:--</span></div>
     <div class="pill"><span class="dot"></span><span id="top-season">시즌 확인 중</span></div>
+    <!-- v8:acct -->
+    <div class="acct" id="acct">
+      <span class="acct-on" id="acct-on" title="지금 접속 중인 길드원" aria-label="실시간 접속 0명"><i aria-hidden="true"></i><b id="acct-n">0</b><span>명 온라인</span></span>
+      <span class="acct-me" id="acct-me"><span class="crown" id="acct-crown" aria-hidden="true">👑</span><b id="acct-nick">—</b></span>
+      <button class="acct-out" id="acct-out" type="button" title="로그아웃">로그아웃</button>
+    </div>
+    <!-- /v8:acct -->
   </div>
   <div class="tabs-scroll">
     <nav class="tabs" role="tablist" aria-label="콘텐츠">
@@ -2636,6 +2868,7 @@ input,textarea,select,option,[contenteditable=""],[contenteditable="true"],
       <button class="tab" role="tab" data-view="pets" aria-selected="false"><svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="12" cy="16.4" rx="4.3" ry="3.5"/><ellipse cx="6.5" cy="11.4" rx="2.1" ry="2.6"/><ellipse cx="9.9" cy="7.6" rx="2" ry="2.6"/><ellipse cx="14.3" cy="7.6" rx="2" ry="2.6"/><ellipse cx="17.7" cy="11.4" rx="2.1" ry="2.6"/></svg>펫 도감</button>
       <button class="tab" role="tab" data-view="pve" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c2.6 3.4 5.4 5 5.4 8.6A5.4 5.4 0 0 1 12 17a5.4 5.4 0 0 1-5.4-5.4C6.6 8 9.4 6.4 12 3z"/><path d="M8 21h8"/></svg>총력전 · PVE</button>
       <button class="tab" role="tab" data-view="coupon" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 8.5A2 2 0 0 1 5 7h14a2 2 0 0 1 2 1.5 2.5 2.5 0 0 0 0 7A2 2 0 0 1 19 17H5a2 2 0 0 1-2-1.5 2.5 2.5 0 0 0 0-7z"/><path d="M12 8v8" stroke-dasharray="2 2.5"/></svg>쿠폰 · 이벤트</button>
+      <button class="tab tab-admin hid" id="tab-admin" role="tab" data-view="admin" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 18h18M4.5 8.5 7 14h10l2.5-5.5L17 10l-5-6-5 6z"/></svg>👑 관리자</button>
       <i class="tab-ind" id="tab-ind" aria-hidden="true"></i>
     </nav>
   </div>
@@ -3031,6 +3264,24 @@ input,textarea,select,option,[contenteditable=""],[contenteditable="true"],
       <div class="foot-credit"><i class="fc-gem" aria-hidden="true"></i>벽력 길드원:<b>제작자 서든어택</b></div>
     </div>
   </footer>
+
+  <!-- v8:adminview -->
+  <section class="view" id="v-admin" role="tabpanel" aria-label="관리자">
+    <div class="sec">
+      <div class="sec-hd"><h2>👑 제작자 관리 콘솔</h2><span class="sub" id="adm-sub">관리자 전용</span></div>
+      <div class="admkpis" id="adm-kpi"></div>
+    </div>
+    <div class="sec">
+      <div class="sec-hd"><h2>실시간 접속 중</h2><span class="sub" id="adm-online-sub">—</span></div>
+      <div class="card" id="adm-online"></div>
+    </div>
+    <div class="sec">
+      <div class="sec-hd"><h2>길드원 관리</h2><span class="sub" id="adm-mem-sub"></span></div>
+      <div class="card" id="adm-members"></div>
+      <p class="tiny muted" style="margin-top:9px;line-height:1.6">차단하면 그 길드원은 로그인해도 들어올 수 없습니다(계정은 남습니다). 관리자 지정은 👑 한 번 더 누르면 확정됩니다.</p>
+    </div>
+  </section>
+  <!-- /v8:adminview -->
 </main>
 
 <div class="pick-bg" id="pick-bg"></div>
@@ -3308,16 +3559,25 @@ function selectNode(el){ try{ const r=document.createRange(); r.selectNodeConten
   const s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }catch(e){} }
 
 /* ═══════════ 탭 ═══════════ */
-const VIEWS=['home','guildwar','arena','codex','pets','pve','coupon'];
+const VIEWS=['home','guildwar','arena','codex','pets','pve','coupon','admin'];
 function showView(v,push){
   if(VIEWS.indexOf(v)<0) v='home';
+  /* 👑 관리자 화면은 관리자에게만 — 주소로 직접 열어도 막는다 */
+  if(v==='admin' && !(typeof v8IsAdmin==='function' && v8IsAdmin())) v='home';
   $$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
   $$('.tab').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.view===v)));
   try{ sessionStorage.setItem('sena.tab',v); }catch(e){}
-  if(push!==false){ try{ history.replaceState(null,'','#'+v); }catch(e){} }
+  /* 메일 인증·재설정 링크의 #access_token 은 지우지 않는다(Supabase 가 그걸 읽는다) */
+  if(push!==false){ try{
+    var _h=String(location.hash||'');
+    if(_h.indexOf('access_token')<0 && _h.indexOf('error_description')<0 && _h.indexOf('type=recovery')<0){
+      history.replaceState(null,'','#'+v);
+    }
+  }catch(e){} }
   if(v==='coupon'&&typeof cpAutoNick==='function') cpAutoNick();
   window.scrollTo(0,0);
   if(typeof syncTabInd==='function') syncTabInd();
+  if(typeof v8OnView==='function'){ try{ v8OnView(v); }catch(e){} }
 }
 $$('.tab').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
 
@@ -6475,96 +6735,9 @@ function wireGwSim(){
   }
 }
 
-/* ═══════════ 길드 암호 게이트 ═══════════ */
-var GATE_KEY='sena.portal.unlocked', GATE_VAL='v1';
-/* 길드 암호 — char-code 대조(암호화 API 불필요, jsdom·비HTTPS 미리보기에서도 동일) */
-var GATE_CODE=[57,57,48,49];
-function gateCodeOk(v){
-  var s=String(v==null?'':v).replace(/[^0-9]/g,'');
-  if(s.length!==4) return false;
-  for(var i=0;i<4;i++){ if(s.charCodeAt(i)!==GATE_CODE[i]) return false; }
-  return true;
-}
-function gateUnlocked(){ try{ return sessionStorage.getItem(GATE_KEY)===GATE_VAL; }catch(e){ return false; } }
-function gateLockedRegions(mode){
-  try{
-    var regs=[document.querySelector('header.topbar'), document.querySelector('main')];
-    for(var i=0;i<regs.length;i++){ var el=regs[i]; if(!el||!el.setAttribute) continue;
-      if(mode){ el.setAttribute('inert',''); el.setAttribute('aria-hidden','true'); }
-      else{ el.removeAttribute&&el.removeAttribute('inert'); el.setAttribute('aria-hidden','false'); }
-    }
-  }catch(e){}
-}
-function gateClose(){
-  var g=document.getElementById('auth-gate');
-  gateLockedRegions(false);
-  try{ document.body.classList.remove('lock'); }catch(e){}
-  if(!g) return;
-  g.setAttribute('aria-hidden','true');
-  if(g.classList) g.classList.add('off');
-  else g.className=((g.className||'')+' off');
-}
-function gateOpen(){
-  var g=document.getElementById('auth-gate');
-  try{ document.body.classList.add('lock'); }catch(e){}
-  gateLockedRegions(true);
-  if(!g) return;
-  g.setAttribute('aria-hidden','false');
-  if(g.classList) g.classList.remove('off');
-  else g.className=(g.className||'').replace(/\s*\boff\b/g,'');
-  var i=document.getElementById('gate-code');
-  if(i&&i.focus){ try{ i.focus(); }catch(e){} }
-}
-var gateShakeT=0;
-function gateFail(){
-  var c=document.getElementById('gate-card'), e=document.getElementById('gate-err'), i=document.getElementById('gate-code');
-  if(e){ if(e.classList) e.classList.add('on'); }
-  if(c&&c.classList){
-    c.classList.remove('shake');
-    void c.offsetWidth; /* reflow로 애니메이션 재시작 */
-    c.classList.add('shake');
-    if(gateShakeT&&typeof clearTimeout==='function') clearTimeout(gateShakeT);
-    if(typeof setTimeout==='function') gateShakeT=setTimeout(function(){ c.classList.remove('shake'); },640);
-  }
-  if(i){ if(i.select){ try{ i.select(); }catch(err){} } if(i.value!=='') i.value=''; }
-}
-function gateSubmit(){
-  var i=document.getElementById('gate-code');
-  var v=i?(i.value||''):'';
-  if(gateCodeOk(v)){
-    try{ sessionStorage.setItem(GATE_KEY,GATE_VAL); }catch(e){}
-    var e=document.getElementById('gate-err'); if(e&&e.classList) e.classList.remove('on');
-    if(i) i.value='';
-    gateClose();
-    return true;
-  }
-  gateFail();
-  return false;
-}
-function wireGate(){
-  var g=document.getElementById('auth-gate');
-  if(!g) return;
-  var i=document.getElementById('gate-code'), b=document.getElementById('gate-enter');
-  if(i){
-    i.addEventListener('keydown', function(ev){
-      if(!ev) return;
-      var k=ev.key, kc=ev.keyCode;
-      if(k==='Enter'||kc===13){ if(ev.preventDefault) ev.preventDefault(); gateSubmit(); return; }
-      if(k&&k.length!==1) return;
-      if(kc===8) return;
-      var ch=k||(kc>=48&&kc<=57?String.fromCharCode(kc):'');
-      if(ch&&!/[0-9]/.test(ch)&&ev.preventDefault) ev.preventDefault();
-    });
-    i.addEventListener('input', function(){
-      var raw=i.value||'', d=raw.replace(/[^0-9]/g,'').slice(0,4);
-      if(d!==raw) i.value=d;
-      var e=document.getElementById('gate-err');
-      if(e&&e.classList&&e.classList.contains&&e.classList.contains('on')) e.classList.remove('on');
-    });
-  }
-  if(b) b.addEventListener('click', function(ev){ if(ev&&ev.preventDefault) ev.preventDefault(); gateSubmit(); });
-  if(gateUnlocked()) gateClose(); else gateOpen();
-}
+/* ═══════════ 게이트 (v8: 인증은 id="v8js" 스크립트가 맡는다) ═══════════
+   9901 암호 대조(gateCodeOk/gateSubmit/gateFail/gateUnlocked)는 v8 에서 제거했다.
+   표시/숨김은 v8 의 gateOpen/gateClose 가 그대로 이어받는다. */
 
 /* ═══════════════ v5 · 대시보드 · 모션 ═══════════════ */
 const REDUCED_MOTION=(function(){ try{ return !!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches); }catch(e){ return false; } })();
@@ -7067,7 +7240,6 @@ function v6Init(){
   try{ kstClockInit(); }catch(e){}
 }
 
-wireGate();
 wireGwSim();
 init();
 try{ v6Init(); }catch(e){}
@@ -7666,6 +7838,871 @@ window.openForum=openForum; window.closeForum=closeForum;
 window.renderForumCard=renderForumCard; window.renderRings=renderRings;
 window.renderPetsV7=renderPetsV7; window.renderShopRates=renderShopRates;
 window.hxMount=hxMount; window.hxShow=hxShow;
+})();
+
+</script>
+<!-- v8js -->
+<script id="v8js">
+/* ══════════════════════════════════════════════════════════════════
+   v8 · 2026-12-15
+   벽력 포털 — Supabase 길드원 인증 · 실시간 접속(Presence) · 👑 관리자 콘솔
+   · 기존 9901 암호 게이트를 없애고 진짜 계정으로 들어온다
+   · mini-app 검증(dukpy/Duktape)에서도 돌도록 ES5 문법만 쓴다
+   ══════════════════════════════════════════════════════════════════ */
+(function(){
+'use strict';
+
+var SB_URL = 'https://zmzbqdexsqbbjhsczjtb.supabase.co';
+var SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InptemJxZGV4c3FiYmpoc2N6anRiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTczMTY5NTQsImV4cCI6MjExMjg5Mjk1NH0.ud1feF376ohMIfAZKLa_e27IAbSVpDPUMvlfrrsFuFA';
+var SITE = 'https://oyns1.github.io/senar-portal/';
+var OTP_MAX = 6;
+
+var PANELS = ['login', 'signup', 'recover', 'verify', 'newpass'];
+var SUBTEXT = {
+  login: '길드원 계정으로 들어와 주세요',
+  signup: '인게임 닉네임으로 길드원 가입',
+  recover: '가입한 이메일로 재설정 링크를 보냅니다',
+  verify: '메일 인증을 기다리는 중입니다',
+  newpass: '새로 쓸 비밀번호를 정해 주세요'
+};
+var TABNAME = {
+  home: '홈', guildwar: '길드전', arena: '결투장', codex: '영웅 도감',
+  pets: '펫 도감', pve: '총력전', coupon: '쿠폰', admin: '관리자'
+};
+
+var V = {
+  sb: null, user: null, me: null, panel: 'login',
+  onlineN: 0, onlineList: [], presence: {},
+  members: [], memErr: '', memAt: 0,
+  lastRpc: 0, lastTrack: 0, tick: 0, memT: 0,
+  pending: '', degraded: false, busy: false, armed: '', armAt: 0,
+  channel: null, memFeed: null, sdkWait: 0, booted: false, synced: 0
+};
+
+/* ── 작은 도우미 ─────────────────────────────────────────────── */
+function byId(id){ try{ return document.getElementById(id); }catch(e){ return null; } }
+function txt(id, v){ var e = byId(id); if(e){ try{ e.textContent = v == null ? '' : String(v); }catch(x){} } }
+function hasCls(e, c){ try{ return !!(e && e.classList && e.classList.contains(c)); }catch(x){ return false; } }
+function addCls(e, c){ try{ if(e && e.classList) e.classList.add(c); }catch(x){} }
+function remCls(e, c){ try{ if(e && e.classList) e.classList.remove(c); }catch(x){} }
+function shown(e, on){
+  if(!e) return;
+  if(on){ remCls(e, 'off'); try{ e.removeAttribute('hidden'); }catch(x){} }
+  else { addCls(e, 'off'); try{ e.setAttribute('hidden', 'hidden'); }catch(x){} }
+}
+function val(id){ var e = byId(id); return e && e.value != null ? String(e.value) : ''; }
+function setVal(id, v){ var e = byId(id); if(e){ try{ e.value = v; }catch(x){} } }
+function once(el, type, key, fn){
+  if(!el) return false;
+  try{
+    if(el.getAttribute && el.getAttribute('data-wire-' + key) === '1') return false;
+    el.setAttribute('data-wire-' + key, '1');
+    el.addEventListener(type, fn, false);
+    return true;
+  }catch(e){ return false; }
+}
+function later(fn, ms){
+  try{ if(typeof setTimeout === 'function'){ return setTimeout(fn, ms || 0); } }catch(e){}
+  return 0;
+}
+function safeToast(msg){ try{ if(typeof toast === 'function') toast(msg); }catch(e){} }
+function escV(s){
+  try{ if(typeof esc === 'function') return esc(s); }catch(e){}
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+    return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+  });
+}
+function emailOk(s){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(s || '')); }
+function onClick(el, fn){
+  if(!el) return;
+  /* 두 번 배선되지 않게 — v8Init 과 bootAuth 가 각각 wireGate() 를 부른다 */
+  once(el, 'click', 'click:' + (el.id || ''), function(ev){
+    if(ev && ev.preventDefault) ev.preventDefault();
+    fn(ev);
+  });
+}
+function onEnter(ids, fn){
+  for(var i = 0; i < ids.length; i++){
+    (function(id){
+      var e = byId(id); if(!e) return;
+      once(e, 'keydown', 'enter:' + id, function(ev){
+        if(!ev) return;
+        var k = ev.key, kc = ev.keyCode;
+        if(k === 'Enter' || kc === 13){ if(ev.preventDefault) ev.preventDefault(); fn(); }
+      });
+    })(ids[i]);
+  }
+}
+
+/* ── 게이트 표시/숨김 (기존 게이트와 같은 이름 유지) ────────── */
+function gateLockedRegions(mode){
+  try{
+    var regs = [document.querySelector('header.topbar'), document.querySelector('main')];
+    for(var i = 0; i < regs.length; i++){
+      var el = regs[i]; if(!el || !el.setAttribute) continue;
+      if(mode){ el.setAttribute('inert', ''); el.setAttribute('aria-hidden', 'true'); }
+      else { if(el.removeAttribute) el.removeAttribute('inert'); el.setAttribute('aria-hidden', 'false'); }
+    }
+  }catch(e){}
+}
+function gateClose(){
+  gateLockedRegions(false);
+  try{ document.body.classList.remove('lock'); }catch(e){}
+  var g = byId('auth-gate'); if(!g) return;
+  try{ g.setAttribute('aria-hidden', 'true'); }catch(e){}
+  addCls(g, 'off');
+}
+function gateOpen(panelName){
+  try{ document.body.classList.add('lock'); }catch(e){}
+  gateLockedRegions(true);
+  var g = byId('auth-gate'); if(!g) return;
+  try{ g.setAttribute('aria-hidden', 'false'); }catch(e){}
+  remCls(g, 'off');
+  if(panelName) showPanel(panelName);
+  try{ window.scrollTo(0, 0); }catch(e){}
+}
+function gateErr(msg){
+  var e = byId('gate-err');
+  if(e){ try{ e.textContent = msg || ''; }catch(x){} if(msg) addCls(e, 'on'); else remCls(e, 'on'); }
+  if(msg) gateShake();
+}
+function gateNote(msg){
+  var e = byId('gate-note');
+  if(e){ try{ e.textContent = msg || ''; }catch(x){} if(msg) addCls(e, 'on'); else remCls(e, 'on'); }
+}
+function gateShake(){
+  var c = byId('gate-card'); if(!c) return;
+  try{
+    remCls(c, 'shake');
+    void c.offsetWidth;
+    addCls(c, 'shake');
+    later(function(){ remCls(c, 'shake'); }, 660);
+  }catch(e){}
+}
+function netLine(msg){ txt('gate-net', msg); }
+
+function showPanel(name){
+  var i, on;
+  if(PANELS.indexOf(name) < 0) name = 'login';
+  V.panel = name;
+  for(i = 0; i < PANELS.length; i++){
+    var p = byId('gp-' + PANELS[i]);
+    if(p){ if(PANELS[i] === name) addCls(p, 'on'); else remCls(p, 'on'); }
+  }
+  var tabs = byId('gate-tabs');
+  if(tabs){ if(name === 'verify' || name === 'newpass') addCls(tabs, 'off'); else remCls(tabs, 'off'); }
+  try{
+    var all = document.querySelectorAll('.gate-tab');
+    for(i = 0; i < all.length; i++){
+      on = all[i].getAttribute('data-panel') === name;
+      all[i].setAttribute('aria-selected', on ? 'true' : 'false');
+      if(on) addCls(all[i], 'on'); else remCls(all[i], 'on');
+    }
+  }catch(e){}
+  txt('gate-sub', SUBTEXT[name] || SUBTEXT.login);
+  gateErr('');
+  gateNote('');
+}
+
+/* ── 오류 문구 ───────────────────────────────────────────────── */
+function authErrText(err){
+  var m = '';
+  try{ m = String((err && (err.message || err.error_description || err.msg || err.error)) || ''); }catch(e){}
+  var low = m.toLowerCase();
+  if(low.indexOf('invalid login credentials') >= 0) return '이메일 또는 비밀번호가 맞지 않습니다.';
+  if(low.indexOf('email not confirmed') >= 0) return '아직 이메일 인증이 끝나지 않았어요 · 메일함의 링크를 눌러 주세요.';
+  if(low.indexOf('user already registered') >= 0) return '이미 가입된 이메일입니다 · 로그인해 주세요.';
+  if(low.indexOf('password should be at least') >= 0) return '비밀번호는 6자 이상이어야 합니다.';
+  if(low.indexOf('unable to validate email') >= 0 || low.indexOf('invalid email') >= 0 || low.indexOf('email address is invalid') >= 0) return '이메일 주소를 확인해 주세요.';
+  if(low.indexOf('over_email_send_rate_limit') >= 0 || low.indexOf('rate limit') >= 0 || low.indexOf('too many') >= 0) return '메일 발송 한도를 넘었어요 · 조금 뒤에 다시 시도해 주세요.';
+  if(low.indexOf('failed to fetch') >= 0 || low.indexOf('networkerror') >= 0 || low.indexOf('load failed') >= 0 || low.indexOf('network') >= 0) return '네트워크 연결을 확인해 주세요.';
+  if(low.indexOf('signups not allowed') >= 0 || low.indexOf('signup is disabled') >= 0) return '지금은 새 가입을 받지 않고 있습니다.';
+  if(low.indexOf('token has expired') >= 0 || low.indexOf('invalid token') >= 0 || low.indexOf('otp') >= 0) return '인증 코드가 맞지 않거나 만료됐어요 · 다시 받아 주세요.';
+  if(low.indexOf('admin_only') >= 0) return '관리자만 할 수 있는 작업입니다.';
+  if(low.indexOf('user not found') >= 0) return '가입되지 않은 이메일입니다.';
+  return m ? m.slice(0, 140) : '문제가 생겼습니다 · 잠시 뒤 다시 시도해 주세요.';
+}
+function busy(on, label){
+  V.busy = !!on;
+  var ids = ['gate-login', 'gate-signup', 'gate-otp-go', 'gate-recover', 'gate-npw-go'], i;
+  for(i = 0; i < ids.length; i++){
+    var b = byId(ids[i]); if(!b) continue;
+    try{
+      if(on){ b.setAttribute('disabled', 'disabled'); if(!b.getAttribute('data-label')) b.setAttribute('data-label', b.textContent || ''); }
+      else { b.removeAttribute('disabled'); }
+    }catch(e){}
+  }
+  var cur = byId('gate-' + (V.panel === 'verify' ? 'otp-go' : V.panel === 'newpass' ? 'npw-go' : V.panel === 'signup' ? 'signup' : V.panel === 'recover' ? 'recover' : 'login'));
+  if(cur){
+    var base = cur.getAttribute('data-label') || cur.textContent || '';
+    try{ cur.textContent = on ? (label || '처리 중…') : base; }catch(e){}
+  }
+}
+
+/* ── Supabase 부팅 ───────────────────────────────────────────── */
+function sdkReady(){ return !!(window.supabase && typeof window.supabase.createClient === 'function'); }
+function sdkWait(ms, cb){
+  var t0 = Date.now();
+  (function poll(){
+    if(sdkReady()){ cb(true); return; }
+    if(Date.now() - t0 >= ms){ cb(false); return; }
+    later(poll, 120);
+  })();
+}
+function sandboxNotice(why){
+  var w = byId('gate-warn');
+  if(w){
+    txt('gate-warn-txt', why || '외부 보안 연결(Supabase)이 이 화면에서는 열리지 않습니다. 브라우저로 열면 로그인할 수 있어요.');
+    addCls(w, 'on');
+  }
+  var link = byId('gate-warn-link');
+  if(link){ try{ link.setAttribute('href', SITE); }catch(e){} }
+  var ids = ['gate-email', 'gate-pw', 'gate-login', 'gate-nick', 'gate-semail', 'gate-spw', 'gate-spw2', 'gate-signup',
+    'gate-remail', 'gate-recover', 'gate-otp', 'gate-otp-go', 'gate-resend'], i;
+  for(i = 0; i < ids.length; i++){
+    var b = byId(ids[i]); if(!b) continue;
+    try{ b.setAttribute('disabled', 'disabled'); }catch(e){}
+  }
+  var tabs = byId('gate-tabs'); if(tabs) addCls(tabs, 'off');
+  netLine('보안 연결 없음 · 미니앱/오프라인 화면');
+}
+function bootAuth(){
+  if(V.booted) return;
+  wireGate();
+  if(!sdkReady()){ sandboxNotice('보안 연결(Supabase)을 불러오지 못했습니다 · 브라우저로 열어 주세요.'); return; }
+  try{
+    V.sb = window.supabase.createClient(SB_URL, SB_KEY, {
+      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+    });
+  }catch(e){ sandboxNotice('보안 연결을 만들지 못했습니다 · 브라우저로 열어 주세요.'); return; }
+  V.booted = true;
+  busy(false);
+  netLine('보안 연결됨 · Supabase');
+  try{
+    V.sb.auth.onAuthStateChange(function(ev, session){
+      later(function(){ onAuth(ev, session); }, 0);
+    });
+  }catch(e){}
+  var p = null;
+  try{ p = V.sb.auth.getSession(); }catch(e){ p = null; }
+  if(p && typeof p.then === 'function'){
+    p.then(function(res){
+      var s = res && res.data ? res.data.session : null;
+      if(s) enterWithSession(s); else openGate('login');
+    }, function(){ openGate('login'); netLine('연결이 느립니다 · 다시 시도해 주세요'); });
+  } else { openGate('login'); }
+}
+function openGate(panelName){
+  gateOpen(panelName || 'login');
+  netLine(sdkReady() ? '보안 연결됨 · Supabase' : '보안 연결 확인 중…');
+}
+function onAuth(ev, session){
+  if(ev === 'PASSWORD_RECOVERY'){
+    V.recovering = true;
+    if(session && session.user) V.user = session.user;
+    openGate('newpass');
+    gateNote('새 비밀번호를 정해 주세요.');
+    return;
+  }
+  if(ev === 'SIGNED_OUT'){
+    leavePortal(true);
+    return;
+  }
+  if(ev === 'INITIAL_SESSION' || ev === 'SIGNED_IN' || ev === 'TOKEN_REFRESHED'){
+    if(session && session.user){
+      V.recovering = false;
+      if(!V.me && !V.loading) enterWithSession(session);
+    }
+  }
+}
+
+/* ── 로그인 후: 프로필 → 포털 ───────────────────────────────── */
+function enterWithSession(session){
+  var u = session && session.user;
+  if(!u || !V.sb) return;
+  V.user = u;
+  V.loading = true;
+  loadMember(0);
+}
+function fallbackMember(){
+  var u = V.user || {}, meta = u.user_metadata || {};
+  var mail = u.email || '';
+  var nick = String(meta.nickname || meta.name || mail.split('@')[0] || '길드원').slice(0, 14);
+  V.degraded = true;
+  return {
+    id: u.id, email: mail, nickname: nick, role: 'member', status: 'active',
+    current_tab: 'home', last_seen_at: null, created_at: null
+  };
+}
+function loadMember(tries){
+  if(!V.sb || !V.user) return;
+  var uid = V.user.id, p = null;
+  try{
+    p = V.sb.from('guild_members').select('*').eq('id', uid).limit(1);
+  }catch(e){ applyMember(fallbackMember()); return; }
+  if(!p || typeof p.then !== 'function'){ applyMember(fallbackMember()); return; }
+  p.then(function(res){
+    if(!V.user || V.user.id !== uid) return;
+    var rows = (res && res.data) || [];
+    if(rows.length){ applyMember(rows[0]); return; }
+    if(tries < 2){ later(function(){ loadMember(tries + 1); }, 800); return; }
+    applyMember(fallbackMember());
+  }, function(){
+    if(tries < 2){ later(function(){ loadMember(tries + 1); }, 800); return; }
+    applyMember(fallbackMember());
+  });
+}
+function applyMember(row){
+  V.loading = false;
+  V.me = row || fallbackMember();
+  if(String(V.me.status || 'active') === 'blocked'){ kickBlocked(); return; }
+  enterPortal();
+}
+function kickBlocked(){
+  var em = (V.me && V.me.email) || '';
+  V.user = null; V.me = null; V.members = [];
+  V.kickMsg = '이 길드에서 차단된 계정입니다' + (em ? ' (' + em + ')' : '') + ' · 제작자에게 문의해 주세요.';
+  stopPresence();
+  try{ V.sb.auth.signOut(); }catch(e){}
+  openGate('login');
+  gateErr(V.kickMsg);
+}
+function enterPortal(){
+  if(!V.me) return;
+  try{ gateClose(); }catch(e){}
+  paintAcct();
+  syncAdminTab();
+  startPresence();
+  gateErr('');
+  gateNote('');
+  if(V.degraded) safeToast('프로필을 읽지 못해 임시로 들어왔어요');
+  else safeToast('어서 오세요 · ' + (V.me.nickname || '') + ' 님');
+  try{ if(typeof syncTabInd === 'function') syncTabInd(); }catch(e){}
+}
+function leavePortal(silent){
+  stopPresence();
+  closeMemberFeed();
+  V.user = null; V.me = null; V.members = []; V.memErr = ''; V.onlineN = 0; V.onlineList = [];
+  V.presence = {}; V.armed = ''; V.recovering = false; V.loading = false;
+  clearAcct();
+  syncAdminTab();
+  clearAdmin();
+  try{ if(typeof showView === 'function' && currentView() === 'admin') showView('home', false); }catch(e){}
+  openGate('login');
+  if(V.kickMsg){ gateErr(V.kickMsg); V.kickMsg = ''; }
+  else if(!silent) gateNote('로그아웃했습니다.');
+}
+
+/* ── 헤더 계정 영역 ─────────────────────────────────────────── */
+function paintAcct(){
+  var a = byId('acct'); if(!a) return;
+  addCls(a, 'on');
+  txt('acct-nick', (V.me && V.me.nickname) || '—');
+  var c = byId('acct-crown');
+  if(c){ if(V.me && V.me.role === 'admin') addCls(c, 'on'); else remCls(c, 'on'); }
+  txt('acct-n', String(V.onlineN || 0));
+  var on = byId('acct-on');
+  if(on){ try{ on.setAttribute('aria-label', '실시간 접속 ' + (V.onlineN || 0) + '명'); }catch(e){} }
+}
+function clearAcct(){
+  var a = byId('acct'); if(a) remCls(a, 'on');
+  txt('acct-nick', '—'); txt('acct-n', '0');
+  var c = byId('acct-crown'); if(c) remCls(c, 'on');
+}
+function doLogout(){
+  if(!V.sb) return;
+  try{ V.sb.auth.signOut(); }catch(e){}
+  leavePortal(false);
+  safeToast('로그아웃했습니다');
+}
+
+/* ── 실시간 접속 (Presence + DB) ─────────────────────────────── */
+function currentView(){
+  try{
+    var on = document.querySelector('.view.on');
+    if(on && on.id) return String(on.id).replace(/^v-/, '');
+  }catch(e){}
+  return 'home';
+}
+function trackPresence(heartbeat){
+  if(!V.channel || !V.me || !V.sb) return;
+  var tab = currentView(), now = Date.now();
+  try{
+    V.channel.track({ nickname: V.me.nickname || '', role: V.me.role || 'member', tab: tab, at: now });
+  }catch(e){}
+  V.lastTrack = now;
+  if(heartbeat || now - V.lastRpc >= 15000){
+    V.lastRpc = now;
+    try{
+      var p = V.sb.rpc('update_my_presence', { tab_name: tab });
+      if(p && typeof p.then === 'function') p.then(function(){}, function(){});
+    }catch(e){}
+  }
+}
+function syncPresence(){
+  var st = {}, n = 0, list = [], k;
+  try{ st = (V.channel && V.channel.presenceState && V.channel.presenceState()) || {}; }catch(e){ st = {}; }
+  V.presence = st;
+  for(k in st){
+    if(!Object.prototype.hasOwnProperty.call(st, k)) continue;
+    var arr = st[k] || [], m = arr.length ? arr[arr.length - 1] : {};
+    n++;
+    list.push({
+      id: k, nickname: m.nickname || '', role: m.role || 'member',
+      tab: m.tab || 'home', at: m.at || 0
+    });
+  }
+  V.onlineN = n;
+  V.onlineList = list;
+  txt('acct-n', String(n));
+  paintAcct();
+  if(adminOn()) renderAdmin();
+}
+function startPresence(){
+  if(!V.sb || !V.user) return;
+  stopPresence();
+  var ch = null;
+  try{
+    ch = V.sb.channel('byeok-online', { config: { presence: { key: V.user.id } } });
+    V.channel = ch;
+    ch.on('presence', { event: 'sync' }, function(){ syncPresence(); });
+    ch.on('presence', { event: 'join' }, function(){ syncPresence(); });
+    ch.on('presence', { event: 'leave' }, function(){ syncPresence(); });
+    ch.subscribe(function(status){
+      if(status === 'SUBSCRIBED'){ trackPresence(true); syncPresence(); }
+    });
+  }catch(e){ ch = null; V.channel = null; }
+  if(!V.tick && typeof setInterval === 'function'){
+    V.tick = setInterval(function(){
+      if(V.user) trackPresence(true);
+      if(adminOn() && currentView() === 'admin') refreshAdmin(false);
+    }, 60000);
+  }
+  if(!V.visBound){
+    V.visBound = true;
+    try{
+      document.addEventListener('visibilitychange', function(){
+        if(!document.hidden && V.user) trackPresence(false);
+      }, false);
+    }catch(e){}
+    try{
+      window.addEventListener('beforeunload', function(){ stopPresence(); }, false);
+    }catch(e){}
+  }
+  if(adminOn()) startMemberFeed();
+}
+function stopPresence(){
+  var ch = V.channel; V.channel = null;
+  V.lastRpc = 0;
+  if(!ch || !V.sb) return;
+  try{ ch.untrack(); }catch(e){}
+  try{ V.sb.removeChannel(ch); }catch(e){}
+}
+function startMemberFeed(){
+  if(!V.sb || !adminOn() || V.memFeed) return;
+  var ch = null;
+  try{
+    ch = V.sb.channel('byeok-members-' + (V.user ? V.user.id : 'x'));
+    ch.on('postgres_changes', { event: '*', schema: 'public', table: 'guild_members' }, function(){
+      if(V.memT) { try{ clearTimeout(V.memT); }catch(e){} }
+      V.memT = later(function(){ V.memT = 0; refreshAdmin(true); }, 1200);
+    });
+    ch.subscribe();
+  }catch(e){ ch = null; }
+  V.memFeed = ch;
+}
+function closeMemberFeed(){
+  var ch = V.memFeed; V.memFeed = null;
+  if(!ch || !V.sb) return;
+  try{ V.sb.removeChannel(ch); }catch(e){}
+}
+
+/* ── 👑 관리자 ───────────────────────────────────────────────── */
+function adminOn(){ return !!(V.me && V.me.role === 'admin'); }
+function syncAdminTab(){
+  var t = byId('tab-admin'); if(!t) return;
+  if(adminOn()) remCls(t, 'hid'); else addCls(t, 'hid');
+}
+function findMember(id){
+  for(var i = 0; i < V.members.length; i++){ if(String(V.members[i].id) === String(id)) return V.members[i]; }
+  return null;
+}
+function timeText(iso){
+  if(!iso) return '기록 없음';
+  var t = Date.parse(iso); if(!t) return '기록 없음';
+  var now = Date.now(), diff = now - t;
+  if(diff < 0) diff = 0;
+  var d = new Date(t + 9 * 3600000);
+  var hh = d.getUTCHours(), mm = d.getUTCMinutes();
+  var pad = function(n){ return (n < 10 ? '0' : '') + n; };
+  if(diff < 60000) return '방금';
+  if(diff < 3600000) return Math.floor(diff / 60000) + '분 전';
+  if(diff < 86400000) return Math.floor(diff / 3600000) + '시간 전';
+  var day = d.getUTCDate(), mon = d.getUTCMonth() + 1;
+  return (diff < 172800000 ? '어제 ' : (mon + '/' + day + ' ')) + pad(hh) + ':' + pad(mm);
+}
+function renderAdmin(){
+  if(!adminOn()) return;
+  var kpi = byId('adm-kpi');
+  var members = V.members || [];
+  var i, blocked = 0, day = 0;
+  for(i = 0; i < members.length; i++){
+    if(String(members[i].status) === 'blocked') blocked++;
+    var t = Date.parse(members[i].last_seen_at || '');
+    if(t && Date.now() - t < 86400000) day++;
+  }
+  if(kpi){
+    kpi.innerHTML =
+      '<div class="admkpi gold"><div class="k">전체 가입자</div><div class="v">' + members.length + '<small>명</small></div>' +
+        '<div class="d">' + (members.length ? '길드원 명단' : '아직 가입자가 없습니다') + '</div></div>' +
+      '<div class="admkpi g"><div class="k">실시간 접속</div><div class="v">' + (V.onlineN || 0) + '<small>명</small></div>' +
+        '<div class="d">지금 이 순간 온라인</div></div>' +
+      '<div class="admkpi"><div class="k">최근 24시간</div><div class="v">' + day + '<small>명</small></div>' +
+        '<div class="d">마지막 접속 24시간 이내</div></div>' +
+      '<div class="admkpi' + (blocked ? ' r' : '') + '"><div class="k">차단 계정</div><div class="v">' + blocked + '<small>명</small></div>' +
+        '<div class="d">' + (blocked ? '해제하면 바로 들어올 수 있어요' : '차단된 계정 없음') + '</div></div>';
+  }
+  txt('adm-sub', '제작자 전용 · ' + (V.me ? V.me.nickname : ''));
+  /* 실시간 접속 목록 */
+  var box = byId('adm-online');
+  if(box){
+    if(!V.onlineList.length){
+      box.innerHTML = '<div class="admempty">지금 접속 중인 길드원이 없습니다.<br>다른 길드원이 포털을 열면 여기에 바로 나타납니다.</div>';
+    } else {
+      var rows = V.onlineList.slice().sort(function(a, b){
+        return String(a.nickname || '').localeCompare(String(b.nickname || ''));
+      });
+      box.innerHTML = rows.map(function(p){
+        var mine = V.user && String(p.id) === String(V.user.id);
+        return '<div class="admrow">' +
+          '<div class="admwho"><div class="admnm"><b>' + escV(p.nickname || '이름 없음') + '</b>' +
+            (mine ? '<span class="me">나</span>' : '') +
+            (String(p.role) === 'admin' ? '<span class="admbadge adm">👑</span>' : '') + '</div>' +
+            '<div class="admmeta"><span class="admbadge onl">🟢 접속 중</span>' +
+            '<span class="admwhen">보는 중 · ' + escV(TABNAME[p.tab] || p.tab || '홈') + '</span></div></div>' +
+          '<div class="admbtns"><span class="admwhen">' + escV(timeText(p.at ? new Date(p.at).toISOString() : '')) + '</span></div>' +
+          '</div>';
+      }).join('');
+    }
+    txt('adm-online-sub', (V.onlineN || 0) + '명 접속 중 · 실시간');
+  }
+  /* 전체 길드원 관리 */
+  var mb = byId('adm-members');
+  if(mb){
+    if(V.memErr){
+      mb.innerHTML = '<div class="admempty">명단을 읽지 못했습니다.<br><b>' + escV(V.memErr) + '</b></div>';
+    } else if(!members.length){
+      mb.innerHTML = '<div class="admempty">아직 가입한 길드원이 없습니다.<br>' +
+        (V.memAt ? '명단을 새로 읽는 중입니다.' : '명단을 읽는 중입니다…') + '</div>';
+    } else {
+      mb.innerHTML = '<div class="admhead"><span>길드원</span><span>관리</span></div>' + members.map(function(m){
+        var isMe = V.user && String(m.id) === String(V.user.id);
+        var isAdm = String(m.role) === 'admin';
+        var isBlk = String(m.status) === 'blocked';
+        var onl = false;
+        for(var j = 0; j < V.onlineList.length; j++){ if(String(V.onlineList[j].id) === String(m.id)){ onl = true; break; } }
+        var armKey = 'status:' + m.id + ':blocked';
+        var armRole = 'role:' + m.id + ':' + (isAdm ? 'member' : 'admin');
+        var armedStatus = V.armed === armKey, armedRole = V.armed === armRole;
+        return '<div class="admrow">' +
+          '<div class="admwho">' +
+            '<div class="admnm"><b>' + escV(m.nickname || '이름 없음') + '</b>' +
+              (isMe ? '<span class="me">나</span>' : '') + '</div>' +
+            '<span class="admem">' + escV(m.email || '') + '</span>' +
+            '<div class="admmeta">' +
+              '<span class="admbadge ' + (isAdm ? 'adm' : 'mem') + '">' + (isAdm ? '👑 관리자' : '길드원') + '</span>' +
+              '<span class="admbadge ' + (isBlk ? 'blk' : 'ok') + '">' + (isBlk ? '차단' : '정상') + '</span>' +
+              (onl ? '<span class="admbadge onl">🟢 접속</span>' : '') +
+              '<span class="admwhen">마지막 ' + escV(timeText(m.last_seen_at)) + '</span>' +
+            '</div>' +
+          '</div>' +
+          '<div class="admbtns">' +
+            '<button class="admb ' + (isBlk ? 'gold' : 'warn') + (armedStatus ? ' armed' : '') + '" type="button" ' +
+              'data-adm="status" data-id="' + escV(m.id) + '" data-v="' + (isBlk ? 'active' : 'blocked') + '">' +
+              (isBlk ? '차단 해제' : (armedStatus ? '정말 차단?' : '차단')) + '</button>' +
+            '<button class="admb ' + (isAdm ? '' : 'gold') + (armedRole ? ' armed' : '') + '" type="button" ' +
+              'data-adm="role" data-id="' + escV(m.id) + '" data-v="' + (isAdm ? 'member' : 'admin') + '">' +
+              (isAdm ? (armedRole ? '정말 해제?' : '👑 해제') : (armedRole ? '정말 지정?' : '👑 지정')) + '</button>' +
+            '<button class="admb" type="button" data-adm="reset" data-id="' + escV(m.id) + '" data-v="">비번 메일</button>' +
+          '</div></div>';
+      }).join('');
+    }
+    txt('adm-mem-sub', members.length ? (members.length + '명 · ' + (V.memAt ? timeText(new Date(V.memAt).toISOString()) + ' 갱신' : '')) : '');
+  }
+  wireAdminList();
+}
+function clearAdmin(){
+  var ids = ['adm-kpi', 'adm-online', 'adm-members'], i;
+  for(i = 0; i < ids.length; i++){ var e = byId(ids[i]); if(e){ try{ e.innerHTML = ''; }catch(x){} } }
+  txt('adm-sub', ''); txt('adm-online-sub', ''); txt('adm-mem-sub', '');
+}
+function refreshAdmin(force){
+  if(!adminOn() || !V.sb) return;
+  var now = Date.now();
+  if(!force && V.memAt && now - V.memAt < 20000){ renderAdmin(); return; }
+  V.memAt = now;
+  renderAdmin();
+  var p = null;
+  try{
+    p = V.sb.from('guild_members')
+      .select('id,email,nickname,role,status,current_tab,last_seen_at,created_at')
+      .order('created_at', { ascending: true }).limit(200);
+  }catch(e){ V.memErr = '명단을 불러오지 못했습니다.'; renderAdmin(); return; }
+  if(!p || typeof p.then !== 'function') return;
+  p.then(function(res){
+    if(!adminOn()) return;
+    if(res && res.error){ V.memErr = authErrText(res.error); }
+    else { V.memErr = ''; V.members = (res && res.data) || []; }
+    renderAdmin();
+  }, function(err){
+    if(!adminOn()) return;
+    V.memErr = authErrText(err);
+    renderAdmin();
+  });
+}
+function wireAdminList(){
+  var box = byId('adm-members'); if(!box) return;
+  once(box, 'click', 'adm', function(ev){
+    var b = null;
+    try{ b = ev && ev.target && ev.target.closest ? ev.target.closest('[data-adm]') : null; }catch(e){ b = null; }
+    if(!b) return;
+    if(ev && ev.preventDefault) ev.preventDefault();
+    onAdminAction(b.getAttribute('data-adm'), b.getAttribute('data-id'), b.getAttribute('data-v') || '', b);
+  });
+}
+function onAdminAction(kind, id, v, btn){
+  if(!adminOn() || !V.sb) return;
+  var m = findMember(id);
+  if(!m) return;
+  var isMe = V.user && String(V.user.id) === String(id);
+  if(kind === 'status' && isMe && v === 'blocked'){ safeToast('본인 계정은 차단할 수 없습니다'); return; }
+  if(kind === 'role' && isMe && v === 'member'){ safeToast('본인 관리자 권한은 해제할 수 없습니다'); return; }
+  var needArm = (kind === 'status' && v === 'blocked') || (kind === 'role');
+  var key = kind + ':' + id + ':' + v;
+  if(needArm && !(V.armed === key && Date.now() - V.armAt < 5000)){
+    V.armed = key; V.armAt = Date.now();
+    addCls(btn, 'armed');
+    var label = kind === 'status' ? '정말 차단?' : (v === 'admin' ? '정말 지정?' : '정말 해제?');
+    try{ if(btn) btn.textContent = label; }catch(e){}
+    later(function(){ if(V.armed === key){ V.armed = ''; renderAdmin(); } }, 5200);
+    return;
+  }
+  V.armed = '';
+  runAdminAction(kind, id, v, m);
+}
+function runAdminAction(kind, id, v, m){
+  var p = null, msg = '';
+  if(kind === 'status'){
+    try{ p = V.sb.rpc('admin_set_member_status', { target_id: id, new_status: v }); }catch(e){ p = null; }
+    msg = v === 'blocked' ? '차단했습니다 · ' + (m.nickname || '') : '차단을 풀었습니다 · ' + (m.nickname || '');
+  } else if(kind === 'role'){
+    try{ p = V.sb.rpc('admin_set_member_role', { target_id: id, new_role: v }); }catch(e){ p = null; }
+    msg = v === 'admin' ? '👑 관리자로 지정했습니다' : '관리자에서 해제했습니다';
+  } else if(kind === 'reset'){
+    if(!m || !m.email){ safeToast('이메일이 없어 보낼 수 없습니다'); return; }
+    try{ p = V.sb.auth.resetPasswordForEmail(m.email, { redirectTo: SITE }); }catch(e){ p = null; }
+    msg = '재설정 메일을 보냈습니다 · ' + m.email;
+  }
+  if(!p || typeof p.then !== 'function'){ safeToast('실행하지 못했습니다 · 연결을 확인해 주세요'); return; }
+  safeToast('처리 중…');
+  p.then(function(res){
+    if(res && res.error){ safeToast('실패 · ' + authErrText(res.error)); renderAdmin(); return; }
+    safeToast(msg);
+    if(kind === 'reset') return;
+    later(function(){ refreshAdmin(true); }, 350);
+  }, function(err){
+    safeToast('실패 · ' + authErrText(err));
+    renderAdmin();
+  });
+}
+
+/* ── 로그인 · 가입 · 비밀번호 찾기 ──────────────────────────── */
+function doLogin(){
+  if(V.busy || !V.sb) return;
+  var em = val('gate-email').replace(/\s+/g, '').toLowerCase(), pw = val('gate-pw');
+  if(!emailOk(em)){ gateErr('이메일 주소를 확인해 주세요.'); return; }
+  if(!pw){ gateErr('비밀번호를 넣어 주세요.'); return; }
+  gateErr(''); gateNote('');
+  busy(true, '확인 중…');
+  var p = V.sb.auth.signInWithPassword({ email: em, password: pw });
+  p.then(function(res){
+    busy(false);
+    if(res && res.error){
+      var low = String(res.error.message || '').toLowerCase();
+      if(low.indexOf('email not confirmed') >= 0){
+        V.pending = em; txt('gate-vmail', em); showPanel('verify');
+        gateNote('메일 인증이 아직 안 끝났어요 · 메일함을 확인해 주세요.');
+        return;
+      }
+      gateErr(authErrText(res.error));
+      return;
+    }
+    var s = res && res.data ? res.data.session : null;
+    if(s){ enterWithSession(s); }
+    else { gateErr('로그인하지 못했습니다 · 다시 시도해 주세요.'); }
+  }, function(err){ busy(false); gateErr(authErrText(err)); });
+}
+function doSignup(){
+  if(V.busy || !V.sb) return;
+  var nick = val('gate-nick').trim(), em = val('gate-semail').replace(/\s+/g, '').toLowerCase();
+  var p1 = val('gate-spw'), p2 = val('gate-spw2');
+  if(nick.length < 2){ gateErr('인게임 닉네임을 2자 이상 넣어 주세요.'); return; }
+  if(nick.length > 14){ gateErr('닉네임은 14자까지 쓸 수 있어요.'); return; }
+  if(!emailOk(em)){ gateErr('이메일 주소를 확인해 주세요.'); return; }
+  if(p1.length < 6){ gateErr('비밀번호는 6자 이상이어야 합니다.'); return; }
+  if(p1 !== p2){ gateErr('비밀번호 확인이 서로 다릅니다.'); return; }
+  gateErr(''); gateNote('');
+  busy(true, '가입 중…');
+  var p = V.sb.auth.signUp({
+    email: em, password: p1,
+    options: { data: { nickname: nick }, emailRedirectTo: SITE }
+  });
+  p.then(function(res){
+    busy(false);
+    if(res && res.error){ gateErr(authErrText(res.error)); return; }
+    var d = (res && res.data) || {};
+    V.pending = em;
+    if(d.session && d.session.user){
+      safeToast('가입 완료 · 바로 들어갑니다');
+      enterWithSession(d.session);
+      return;
+    }
+    txt('gate-vmail', em);
+    showPanel('verify');
+    var ghost = d.user && d.user.identities && d.user.identities.length === 0;
+    gateNote(ghost
+      ? '이미 가입된 이메일일 수 있어요 · 로그인하거나 비밀번호를 찾아보세요.'
+      : '가입 접수 완료 · 메일함의 인증 링크를 눌러 주세요.');
+  }, function(err){ busy(false); gateErr(authErrText(err)); });
+}
+function doRecover(){
+  if(V.busy || !V.sb) return;
+  var em = val('gate-remail').replace(/\s+/g, '').toLowerCase();
+  if(!emailOk(em)){ gateErr('이메일 주소를 확인해 주세요.'); return; }
+  gateErr(''); gateNote('');
+  busy(true, '보내는 중…');
+  var p = V.sb.auth.resetPasswordForEmail(em, { redirectTo: SITE });
+  p.then(function(res){
+    busy(false);
+    if(res && res.error){ gateErr(authErrText(res.error)); return; }
+    gateNote('재설정 메일을 보냈습니다 · 메일함의 링크를 눌러 주세요.');
+    safeToast('재설정 메일을 보냈습니다');
+  }, function(err){ busy(false); gateErr(authErrText(err)); });
+}
+function doOtp(){
+  if(V.busy || !V.sb) return;
+  var code = val('gate-otp').replace(/[^0-9]/g, '');
+  if(code.length !== OTP_MAX){ gateErr('인증 코드 ' + OTP_MAX + '자리를 넣어 주세요.'); return; }
+  if(!V.pending){ gateErr('가입한 이메일을 알 수 없습니다 · 다시 가입해 주세요.'); showPanel('signup'); return; }
+  gateErr(''); gateNote('');
+  busy(true, '인증 중…');
+  var p = V.sb.auth.verifyOtp({ email: V.pending, token: code, type: 'signup' });
+  p.then(function(res){
+    busy(false);
+    if(res && res.error){ gateErr(authErrText(res.error)); return; }
+    var s = res && res.data ? res.data.session : null;
+    if(s && s.user){ enterWithSession(s); }
+    else { gateNote('인증은 끝났어요 · 이제 로그인해 주세요.'); showPanel('login'); }
+  }, function(err){ busy(false); gateErr(authErrText(err)); });
+}
+function doResend(){
+  if(V.busy || !V.sb) return;
+  if(!V.pending){ gateErr('가입한 이메일을 알 수 없습니다 · 다시 가입해 주세요.'); return; }
+  gateErr(''); gateNote('');
+  busy(true, '보내는 중…');
+  var p = V.sb.auth.resend({ type: 'signup', email: V.pending, options: { emailRedirectTo: SITE } });
+  p.then(function(res){
+    busy(false);
+    if(res && res.error){ gateErr(authErrText(res.error)); return; }
+    gateNote('인증 메일을 다시 보냈습니다 · 메일함을 확인해 주세요.');
+  }, function(err){ busy(false); gateErr(authErrText(err)); });
+}
+function doNewPass(){
+  if(V.busy || !V.sb) return;
+  var p1 = val('gate-npw'), p2 = val('gate-npw2');
+  if(p1.length < 6){ gateErr('비밀번호는 6자 이상이어야 합니다.'); return; }
+  if(p1 !== p2){ gateErr('비밀번호 확인이 서로 다릅니다.'); return; }
+  gateErr(''); gateNote('');
+  busy(true, '저장 중…');
+  var p = V.sb.auth.updateUser({ password: p1 });
+  p.then(function(res){
+    busy(false);
+    if(res && res.error){ gateErr(authErrText(res.error)); return; }
+    setVal('gate-npw', ''); setVal('gate-npw2', '');
+    V.recovering = false;
+    gateNote('비밀번호를 바꿨습니다.');
+    safeToast('비밀번호를 바꿨어요');
+    if(V.user){ loadMember(0); }
+    else { showPanel('login'); }
+  }, function(err){ busy(false); gateErr(authErrText(err)); });
+}
+
+/* ── 배선 ───────────────────────────────────────────────────── */
+function wireGate(){
+  var tabs = byId('gate-tabs');
+  once(tabs, 'click', 'tabs', function(ev){
+    var b = null;
+    try{ b = ev && ev.target && ev.target.closest ? ev.target.closest('[data-panel]') : null; }catch(e){ b = null; }
+    if(!b) return;
+    if(ev && ev.preventDefault) ev.preventDefault();
+    showPanel(b.getAttribute('data-panel'));
+  });
+  onClick(byId('gate-login'), doLogin);
+  onClick(byId('gate-signup'), doSignup);
+  onClick(byId('gate-recover'), doRecover);
+  onClick(byId('gate-otp-go'), doOtp);
+  onClick(byId('gate-resend'), doResend);
+  onClick(byId('gate-npw-go'), doNewPass);
+  onClick(byId('acct-out'), doLogout);
+  onEnter(['gate-email', 'gate-pw'], doLogin);
+  onEnter(['gate-nick', 'gate-semail', 'gate-spw', 'gate-spw2'], doSignup);
+  onEnter(['gate-remail'], doRecover);
+  onEnter(['gate-otp'], doOtp);
+  onEnter(['gate-npw', 'gate-npw2'], doNewPass);
+  var otp = byId('gate-otp');
+  once(otp, 'input', 'otp', function(){
+    var raw = val('gate-otp'), d = raw.replace(/[^0-9]/g, '').slice(0, OTP_MAX);
+    if(d !== raw) setVal('gate-otp', d);
+    if(hasCls(byId('gate-err'), 'on')) gateErr('');
+  });
+}
+function v8OnView(v){
+  if(!V.me) return;
+  trackPresence(false);
+  if(v === 'admin') refreshAdmin(false);
+}
+function v8IsAdmin(){ return adminOn(); }
+
+function v8Init(){
+  wireGate();
+  if(!sdkReady()){
+    busy(true, '연결 중…');
+    sdkWait(6000, function(ok){
+      if(ok) bootAuth();
+      else sandboxNotice('보안 연결(Supabase)을 불러오지 못했습니다 · 브라우저로 열어 주세요.');
+    });
+  } else {
+    bootAuth();
+  }
+}
+
+window.v8IsAdmin = v8IsAdmin;
+window.v8OnView = v8OnView;
+window.SENA_AUTH = {
+  boot: bootAuth, state: V, panel: showPanel, login: doLogin, signup: doSignup,
+  recover: doRecover, otp: doOtp, resend: doResend, newPass: doNewPass,
+  logout: doLogout, refreshAdmin: refreshAdmin, enterWith: enterWithSession,
+  admin: onAdminAction, isAdmin: adminOn, panelNow: function(){ return V.panel; },
+  errText: authErrText, track: trackPresence, syncPresence: syncPresence,
+  sandbox: sandboxNotice, url: SB_URL, site: SITE
+};
+
+if(document.readyState === 'loading'){
+  document.addEventListener('DOMContentLoaded', v8Init, false);
+} else {
+  v8Init();
+}
+
 })();
 
 </script>
