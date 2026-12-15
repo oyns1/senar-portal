@@ -1784,11 +1784,11 @@ body{background:#03040a;color:#eee9df}
     linear-gradient(0deg,#f6e2ad,#f6e2ad) right 8px bottom 8px/1px 15px no-repeat;
   opacity:.62}
 .card>*{position:relative;z-index:1}
-/* 주요 카드 — 흐르는 금빛 테두리 */
+/* 주요 카드 — 흐르는 금빛 테두리 (padding-box 층이 불투명해야 테두리만 빛난다) */
 .card.gold,.dash-c,.finder,.live-card{
   border:1px solid transparent;
   background:
-    var(--v6-glass) padding-box,
+    linear-gradient(158deg,rgba(23,31,51,.95) 0%,rgba(12,17,30,.965) 52%,rgba(6,9,17,.975) 100%) padding-box,
     linear-gradient(125deg,rgba(255,226,162,.18),rgba(255,232,178,.85) 18%,rgba(168,124,48,.28) 34%,rgba(226,146,116,.7) 52%,rgba(255,228,168,.2) 66%,rgba(255,226,162,.88) 84%,rgba(150,104,32,.22) 100%) border-box;
   background-size:auto,300% 100%;
   animation:v6border 11s linear infinite}
@@ -1876,17 +1876,17 @@ h3{color:#f4e8ca}
   animation:v6halo 8.5s ease-in-out infinite}
 @keyframes v6halo{0%,100%{opacity:.62;transform:translate(-50%,-50%) scale(.96)}
   50%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}}
-.hero-art{position:absolute;inset:-6%;z-index:1;opacity:.96;
+.hero-art{position:absolute;inset:-6%;z-index:1;opacity:1;
   background:url(images/hero-v6.webp) 58% 22%/cover no-repeat;
   transform-origin:58% 40%;animation:v6kb 34s ease-in-out infinite alternate;
-  filter:saturate(1.06) contrast(1.06) brightness(.94)}
+  filter:saturate(1.1) contrast(1.05) brightness(1.04)}
 @keyframes v6kb{0%{transform:scale(1.02) translate3d(0,0,0)}
   100%{transform:scale(1.12) translate3d(-1.6%,-1.4%,0)}}
 .hero-art-wrap::after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;
   background:
-    linear-gradient(92deg,rgba(3,5,11,.97) 0%,rgba(3,5,11,.92) 30%,rgba(3,5,11,.62) 48%,rgba(3,5,11,.16) 74%,rgba(3,5,11,.42) 100%),
-    linear-gradient(0deg,rgba(3,5,11,.98) 0%,rgba(3,5,11,.44) 22%,transparent 54%),
-    linear-gradient(180deg,rgba(3,5,11,.86) 0%,rgba(3,5,11,.16) 20%,transparent 42%)}
+    linear-gradient(92deg,rgba(3,5,11,.96) 0%,rgba(3,5,11,.88) 28%,rgba(3,5,11,.52) 46%,rgba(3,5,11,.08) 72%,rgba(3,5,11,.34) 100%),
+    linear-gradient(0deg,rgba(3,5,11,.96) 0%,rgba(3,5,11,.34) 20%,transparent 50%),
+    linear-gradient(180deg,rgba(3,5,11,.78) 0%,rgba(3,5,11,.1) 18%,transparent 38%)}
 .hero-frame{position:absolute;inset:10px;z-index:3;pointer-events:none;border-radius:18px;
   border:1px solid rgba(255,238,196,.16);
   background:
@@ -1983,10 +1983,10 @@ h3{color:#f4e8ca}
 .spot-stage{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
   gap:8px;margin-top:14px;align-items:end}
 .spot-h{position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;padding:10px 4px 8px}
-.spot-h::before{content:'';position:absolute;left:50%;top:-14px;width:150%;height:190px;
+.spot-h::before{content:'';position:absolute;left:50%;top:-14px;width:140%;height:190px;
   transform:translateX(-50%);pointer-events:none;
-  background:linear-gradient(180deg,rgba(255,236,190,.3) 0%,rgba(255,214,150,.12) 38%,transparent 72%);
-  clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);filter:blur(3px);opacity:.85}
+  background:linear-gradient(180deg,rgba(255,236,190,.22) 0%,rgba(255,214,150,.07) 42%,transparent 74%);
+  clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);filter:blur(9px);opacity:.75}
 .spot-h::after{content:'';position:absolute;left:50%;bottom:0;width:86%;height:16px;transform:translateX(-50%);
   border-radius:50%;pointer-events:none;
   background:radial-gradient(50% 50% at 50% 50%,rgba(255,226,158,.6),rgba(255,196,110,.14) 58%,transparent 76%);
@@ -2050,7 +2050,7 @@ h3{color:#f4e8ca}
 .dash-c::after{content:'';position:absolute;left:24px;right:24px;top:0;height:1px;pointer-events:none;
   background:linear-gradient(90deg,transparent,rgba(255,248,226,.9),transparent);box-shadow:0 0 16px rgba(255,214,140,.55)}
 .dash-c.live-card{background:
-  var(--v6-glass) padding-box,
+  linear-gradient(158deg,rgba(28,32,44,.95) 0%,rgba(13,17,28,.965) 52%,rgba(6,9,17,.975) 100%) padding-box,
   linear-gradient(125deg,rgba(255,226,162,.2),rgba(255,232,178,.9) 18%,rgba(168,124,48,.28) 34%,rgba(226,146,116,.7) 52%,rgba(255,228,168,.2) 66%,rgba(255,226,162,.88) 84%,rgba(150,104,32,.22) 100%) border-box;
   background-size:auto,300% 100%}
 .dash-hd .t{color:#f7ebcd}
@@ -6324,7 +6324,9 @@ function v6Spotlight(){
   var host=document.getElementById('gw-spot');
   if(!host) return;
   var G=D.guildwar||{}, heroes=[], pct='', battles='', label='길드전 최고 승률 방어', kick='Guild War · Top Record';
-  var list=((G.defenses||[]).slice()).sort(function(a,b){ return (b.success||0)-(a.success||0); });
+  var all=(G.defenses||[]).slice();
+  var solid=all.filter(function(d){ return (d.battles||0)>=80; });
+  var list=(solid.length?solid:all).sort(function(a,b){ return (b.success||0)-(a.success||0); });
   var top=list[0];
   if(top&&(top.heroes||[]).length){
     heroes=top.heroes.slice(0,3); pct=top.success; battles=(top.battles||0)+'판';
