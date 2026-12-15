@@ -342,6 +342,8 @@ h3{font-size:13.5px;font-weight:800;letter-spacing:-.02em}
   border:1px solid rgba(196,69,58,.32);border-radius:6px;padding:2px 7px}
 .note-list{list-style:none;display:grid;gap:6px}
 .note-list li{position:relative;padding-left:11px;font-size:11.5px;color:#aab3c3;line-height:1.6}
+.note-list.trap li{color:#e9b4ac}
+.note-list.trap li::before{background:#d8564b}
 .note-list li::before{content:'';position:absolute;left:0;top:7px;width:4px;height:4px;border-radius:50%;
   background:rgba(232,198,106,.55)}
 .steps{list-style:none;counter-reset:s;display:grid;gap:7px}
@@ -3103,6 +3105,11 @@ input,textarea,select,option,[contenteditable=""],[contenteditable="true"],
     </div>
 
     <div class="sec">
+      <div class="sec-hd"><h2>🏆 메이저 길드 방어팀 5팀</h2><span class="sub">15명 중복 없이 · 최신 메타</span></div>
+      <div id="gw-defense5"></div>
+    </div>
+
+    <div class="sec">
       <div class="sec-hd"><h2>전체 파훼덱 자료</h2><span class="sub">방어덱별 실전 기록</span></div>
       <div class="card flat">
         <div class="search">
@@ -3898,6 +3905,61 @@ function renderGuildwarNewMeta(){
     '<div class="card flat"><div class="between" style="margin-bottom:4px"><b class="small" style="color:#f0dca6">기드온 세팅</b><span class="tiny muted">6초월</span></div>'+gideonBuildList(N.gideonBuild)+'</div>'+
     '<div class="card flat"><div class="between" style="margin-bottom:4px"><b class="small" style="color:#f0dca6">카르마 세팅</b><span class="tiny muted">리메이크</span></div>'+gideonBuildList(N.karmaBuild)+'</div>'+
     '</div></div>';
+  const watch=(N.defenseWatch||[]);
+  if(watch.length) html+='<div class="card flat" style="margin-top:11px"><div class="between" style="margin-bottom:4px">'+
+    '<b class="small" style="color:#f0dca6">지켜볼 신메타 방어덱</b><span class="tiny muted">확인된 파훼덱 없음</span></div>'+
+    watch.map(w=>'<div class="ev"><div class="ev-hd"><b>'+(w.heroes? esc(w.heroes.join(' · ')) : ('펫 '+esc(w.pet||'')))+'</b>'+
+      (w.hold!=null?' <span class="tiny muted">방어율 '+w.hold+'%'+(w.battles?' · '+w.battles+'판':'')+'</span>':'')+
+      (w.src?' <span class="tag" style="font-size:9.5px">'+esc(w.src)+'</span>':'')+'</div>'+
+      '<div class="ev-desc">'+esc(w.note||'')+'</div></div>').join('')+'</div>';
+  box.innerHTML=html;
+}
+
+/* ── 메이저 길드 방어팀 5팀 ── */
+function renderGwDefense5(){
+  const box=$('#gw-defense5'); if(!box) return;
+  const F=(D.guildwar||{}).defense5;
+  if(!F||!(F.teams||[]).length){ box.innerHTML=''; return; }
+  function holdTxt(t){ return (t.hold!=null? (Math.round(t.hold*10)/10)+'%' : '—'); }
+  function teamCard(t){
+    let h='<div class="card flat" style="margin:0">';
+    h+='<div class="between" style="align-items:flex-start;gap:8px">'+
+      '<span style="min-width:0"><b style="color:#f0dca6;font-size:13px">'+t.rank+'팀</b>'+
+      '<span class="tag" style="font-size:9.5px;margin-left:6px">'+esc(t.type||'')+'</span>'+
+      '<div class="gw-nm" style="font-size:12.5px;margin-top:3px">'+esc((t.heroes||[]).join(' · '))+'</div></span>'+
+      '<span style="text-align:right;min-width:76px"><b style="color:#8ce0bd;font-size:16px">'+holdTxt(t)+'</b>'+
+      '<div class="tiny muted">방어율</div></span></div>';
+    h+='<div class="wraprow" style="gap:6px;margin:9px 0 3px">'+teamRow(t.heroes,'sm')+'</div>';
+    h+='<div class="tiny muted">'+esc(t.holdSrc||'')+(t.recorded?' · 공격 조합 '+t.recorded+'종':'')+'</div>';
+    h+='<div class="formgrid" style="margin-top:9px">'+
+      ((t.front||[]).length? formRowLbl('전열',t.front):'')+
+      ((t.back||[]).length? formRowLbl('후열',t.back):'')+'</div>';
+    h+='<div class="tiny muted" style="margin-top:4px">'+(t.form? esc(t.form)+' · ':'')+esc(t.formSrc||'')+'</div>';
+    if(t.pet) h+='<div class="petrow" style="margin-top:7px"><span class="lb">펫</span>'+petArts(t.pet)+
+      (t.petSrc?'<span class="ptx" style="font-size:9.5px">'+esc(t.petSrc)+'</span>':'')+'</div>';
+    if((t.sk||[]).length){
+      h+='<span class="lbl" style="margin-top:9px">스킬 순서'+(t.skSrc?' <span style="color:#7883a0;font-weight:600">('+esc(t.skSrc)+')</span>':'')+'</span>'+skillFlow(t.sk);
+    } else if(t.skNote){
+      h+='<span class="lbl" style="margin-top:9px">스킬 순서</span><div class="tiny" style="color:#e8c98a">기록 없음 — '+esc(t.skNote)+'</div>';
+    }
+    if((t.why||[]).length) h+='<span class="lbl" style="margin-top:9px">운영 · 근거</span><ul class="note-list">'+t.why.map(w=>'<li>'+esc(w)+'</li>').join('')+'</ul>';
+    if((t.weak||[]).length) h+='<span class="lbl" style="margin-top:9px">이 팀을 잘 뚫는 조합 (실전)</span>'+
+      '<div class="tablewrap"><table class="stab"><thead><tr><th>공격 조합</th><th>만남</th><th>이김</th></tr></thead><tbody>'+
+      t.weak.map(w=>'<tr><td>'+esc((w.heroes||[]).join(' · '))+'</td><td class="num">'+(w.n||'—')+'</td><td class="w">'+Number(w.win||0).toFixed(1)+'%</td></tr>').join('')+
+      '</tbody></table></div>';
+    if((t.builds||[]).length) h+=buildTable(t.builds,'필수 장비 · 반지');
+    h+='</div>';
+    return h;
+  }
+  let html='<div class="card gold"><div class="kicker">'+esc(F.title||'메이저 길드 방어팀 5팀')+'</div>'+
+    '<div class="tiny muted" style="margin-top:8px">'+esc(F.note||'')+'</div>'+
+    '<div class="tiny muted" style="margin-top:5px">검수 '+esc(F.built||'')+' · 영웅 15명 중복 없음 · 1팀은 시뮬, 2~5팀은 실전 방어율</div>'+
+    '<div class="split even" style="margin-top:12px;gap:10px">'+F.teams.map(teamCard).join('')+'</div>';
+  if((F.altTeams||[]).length){
+    html+='<span class="lbl" style="margin-top:12px">중복 때문에 5팀에서 뺀 상위 방어덱</span><ul class="note-list">'+
+      F.altTeams.map(a=>'<li><b>'+esc((a.heroes||[]).join(' · '))+'</b> — 방어율 '+(Math.round((a.hold||0)*10)/10)+'% · '+(a.battles||0)+'판. '+esc(a.note||'')+'</li>').join('')+'</ul>';
+  }
+  html+='</div>';
   box.innerHTML=html;
 }
 
@@ -4836,6 +4898,26 @@ function buildTable(rows,title){
       '<td style="font-size:10.5px">'+esc(b.target||b.tune||'')+'</td></tr>').join('')+
     '</tbody></table></div>'+((rows[0]||{}).src?'<div class="tiny muted" style="margin-top:5px">출처: '+esc(rows[0].src)+'</div>':'');
 }
+function confBadge(c){
+  const k=c&&c.conf; if(!k) return '';
+  const st= k==='확실'? 'border-color:rgba(92,201,167,.55);color:#a9ecd2'
+        : k==='유튜브'? 'border-color:rgba(107,146,224,.6);color:#a9c2f0'
+        : 'border-color:rgba(240,208,90,.5);color:#f0dca6';
+  const tip= k==='확실'? '실전 20판 이상 기록 또는 세나리뷰 카운터 문장으로 확인된 파훼덱'
+        : k==='유튜브'? '유튜브에서 확인된 조합 — 우리 실전 표본은 아직 없음'
+        : '실전 10~19판 표본으로 확인된 파훼덱';
+  return '<span class="hitbadge" style="'+st+'" title="'+esc(tip)+'">'+esc(k)+'</span>';
+}
+function cutTable(rows){
+  if(!rows||!rows.length) return '';
+  return '<span class="lbl" style="margin-top:9px">실측 핵심 컷 · 세트</span><div class="tablewrap"><table class="stab"><thead><tr><th>영웅</th><th>세트 · 목표 수치</th></tr></thead><tbody>'+
+    rows.map(b=>'<tr><td style="white-space:nowrap"><span style="display:inline-flex;align-items:center;gap:5px;font-weight:700">'+
+      faceHTML(b.h,'xs',{role:false,el:false})+esc(b.h)+'</span></td>'+
+      '<td style="font-size:10.5px"><b>'+esc(b.set||'')+'</b> — '+esc(b.stat||'')+
+      (b.note?'<div class="tiny muted" style="margin-top:2px">'+esc(b.note)+'</div>':'')+
+      '<div class="tiny muted" style="margin-top:2px">'+esc(b.src||'')+(b.date?' · '+esc(b.date):'')+'</div></td></tr>').join('')+
+    '</tbody></table></div>';
+}
 function gwCard(c,i){
   const d=c.defense||{},a=c.attack||{};
   const hold=d.hold!=null? d.hold+'%' : null;
@@ -4846,6 +4928,7 @@ function gwCard(c,i){
   let hitBadge=gwState.heroes.length&&isDefenseCard(c)? '<span class="hitbadge'+(hit?'':' h0')+'">'+hit+'/'+gwState.heroes.length+' 일치</span>':'';
   if(pm==='match') hitBadge+='<span class="hitbadge" style="border-color:rgba(92,201,167,.55);color:#a9ecd2">+ 펫 일치</span>';
   else if(pm==='diff') hitBadge+='<span class="hitbadge h0">펫 다름 ('+esc(petOfCard(c))+')</span>';
+  hitBadge+=confBadge(c);
   const rd=[1,2,3].map(r=>'<button class="rdb" data-round="'+r+'" data-cid="'+esc(c.id)+'" aria-pressed="'+inRound(r,c.id)+'">'+r+'R 담기</button>').join('');
   const simBtn='<button class="gsim-open" type="button" data-sim="'+esc(c.id)+'" title="이 카드의 파훼덱·방어덱으로 3:3 모의전을 재생">▶ 모의전 테스트</button>';
   const meta=[];
@@ -4905,11 +4988,12 @@ function gwCard(c,i){
         ((c.weak&&c.weak.length)?'<span class="lbl">이 방어덱을 뚫는 공격 · 막힌 비율 낮은 순</span><div class="tablewrap"><table class="stab"><thead><tr><th>공격 조합</th><th>만남</th><th>공격 성공</th></tr></thead><tbody>'+
           c.weak.map(r=>'<tr><td>'+esc((r.attack||[]).join(' · '))+'</td><td class="num">'+(r.n||'—')+'</td><td class="w">'+Number(100-(r.win||0)).toFixed(1)+'%</td></tr>').join('')+
           '</tbody></table></div>':'')+
-        buildTable(c.defenseBuild,'방어덱 예상 장비 · 반지')+
+                ((c.traps&&c.traps.length)?'<span class="lbl" style="margin-top:9px;color:#f3b0a6">⚠️ 함정 조합 — 들어가지 마세요</span><ul class="note-list trap">'+c.traps.map(t=>'<li><b>'+esc((t.heroes||[]).join(' · '))+'</b> — 공격 승률 '+Number(t.win||0).toFixed(1)+'%'+(t.n?' · '+t.n+'판':'')+(t.note?' · '+esc(t.note):'')+'</li>').join('')+'</ul>':'')+buildTable(c.defenseBuild,'방어덱 예상 장비 · 반지')+
       '</div>'+
       tips+
+      cutTable(c.cuts)+
       (alt.length?'<span class="lbl">다른 공격 조합</span><div class="tablewrap"><table class="stab"><thead><tr><th>조합</th><th>판</th><th>실전</th><th>시뮬</th></tr></thead><tbody>'+
-        alt.map(x=>'<tr><td>'+esc(x.heroes.join(' · '))+(x.src?' <span class="tag" style="font-size:9.5px">'+esc(x.src)+'</span>':'')+'</td>'+
+        alt.map(x=>'<tr><td>'+esc(x.heroes.join(' · '))+(x.src?' <span class="tag" style="font-size:9.5px">'+esc(x.src)+'</span>':'')+(x.must?'<div class="tiny" style="color:#e8c98a;margin-top:2px">'+esc(x.must)+'</div>':'')+'</td>'+
           '<td class="num">'+(x.games||'—')+'</td><td class="w">'+esc(x.real||'—')+'</td><td class="num">'+esc(x.sim||'—')+'</td></tr>').join('')+
         '</tbody></table></div>':'')+
     '</div></details>';
@@ -6962,6 +7046,7 @@ function init(){
   loadRounds();
   renderGuildwarBase();
   renderGuildwarNewMeta();
+  renderGwDefense5();
   wireGuildwar();
   renderGuildwarFilterBar();
   renderGuildwarCards();
