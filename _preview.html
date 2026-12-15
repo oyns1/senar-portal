@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>preview · 벽력 포털 헤더/푸터 검수</title>
+<style>
+ html,body{margin:0;background:#0b0e15;color:#d8dce6;font:12px/1.5 -apple-system,sans-serif}
+ .row{display:flex;gap:10px;padding:10px;align-items:flex-start}
+ .col{background:#05070c;border:1px solid #2a3346;border-radius:8px;overflow:hidden}
+ .cap{font:700 11px/1 monospace;color:#8ea0bd;padding:5px 6px;background:#131a26}
+ iframe{display:block;border:0;background:#05070c}
+</style></head>
+<body>
+<script>try{sessionStorage.setItem('sena.portal.unlocked','v1');sessionStorage.setItem('sena.tab','home');}catch(e){}</script>
+<div class="row" id="row"></div>
+<script>
+var W=[320,360,375,390,400,414];
+var row=document.getElementById('row');
+W.forEach(function(w){
+  var c=document.createElement('div'); c.className='col';
+  c.innerHTML='<div class="cap">'+w+'×844</div>';
+  var f=document.createElement('iframe'); f.width=w; f.height=844; f.src='_cand.html';
+  f.setAttribute('data-w',w); c.appendChild(f); row.appendChild(c);
+});
+window.__M={};
+function grab(){
+  window.__M={};
+  document.querySelectorAll('iframe').forEach(function(f){
+    var w=f.getAttribute('data-w'), d=f.contentDocument, win=f.contentWindow;
+    if(!d) return;
+    var q=function(s){return d.querySelector(s)};
+    var bx=function(el){ if(!el) return null; var r=el.getBoundingClientRect();
+      return {x:+r.x.toFixed(1),w:+r.width.toFixed(1),right:+r.right.toFixed(1),y:+r.y.toFixed(1),h:+r.height.toFixed(1)}; };
+    var brand=bx(q('.brand')), kst=bx(q('#kst')), pill=bx(q('.pill')), t=q('.brand-txt b');
+    var ov=function(a,b){ return (a&&b)? +Math.max(0,Math.min(a.right,b.right)-Math.max(a.x,b.x)).toFixed(1):0; };
+    window.__M[w]={
+      innerW: win.innerWidth,
+      brand:brand, kst:kst, pill:pill,
+      brandKst:ov(brand,kst), kstPill:ov(kst,pill), brandPill:ov(brand,pill),
+      titleOverflow: t? (t.scrollWidth-t.clientWidth):null,
+      titleText: t? t.textContent:null,
+      time: q('#kst-time')? q('#kst-time').textContent:null,
+      labelShown: q('.kst-k')? win.getComputedStyle(q('.kst-k')).display!=='none':null,
+      userSelect: win.getComputedStyle(d.body).webkitUserSelect || win.getComputedStyle(d.body).userSelect,
+      footText: q('.foot-credit')? q('.foot-credit').textContent:null,
+      footFont: q('.foot-credit')? win.getComputedStyle(q('.foot-credit')).fontSize:null
+    };
+  });
+  var out=document.getElementById('out');
+  if(out) out.textContent=JSON.stringify(window.__M,null,1);
+}
+setTimeout(grab,2500); setTimeout(grab,4200);
+window.__scrollFoot=function(){
+  document.querySelectorAll('iframe').forEach(function(f){
+    var d=f.contentDocument; if(!d) return;
+    var el=d.querySelector('.foot'); if(el){ f.contentWindow.scrollTo(0, d.documentElement.scrollHeight); }
+  });
+};
+window.__scrollTop=function(){ document.querySelectorAll('iframe').forEach(function(f){ try{f.contentWindow.scrollTo(0,0);}catch(e){} }); };
+if(location.hash==='#foot') setTimeout(function(){ __scrollFoot(); },3000);
+</script>
+<pre id="out" style="padding:10px;font-size:10px"></pre>
+</body></html>
