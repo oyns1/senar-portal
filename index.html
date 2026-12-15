@@ -3640,8 +3640,10 @@ function cpRenderUids(){
   }else{
     html=list.map(function(it){ return cpChipHTML(it,it.uid===cur,cpDelArmed===it.uid); }).join('');
   }
-  el.innerHTML=html+'<button class="cp-add" type="button" id="cp-uids-add"'+
+  html+='<button class="cp-add" type="button" id="cp-uids-add"'+
     ' aria-label="현재 회원번호를 계정으로 저장">＋ 계정 추가</button>';
+  /* 같은 내용이면 DOM 을 갈아 끼우지 않는다 — 누르는 중인 버튼이 사라져 클릭이 먹히는 일을 막는다. */
+  if(el.innerHTML!==html) el.innerHTML=html;
 }
 function cpRenderUidEdit(){
   const el=$('#cp-uids-edit');
@@ -4127,7 +4129,6 @@ function wireCoupon(){
     if(!t||t.id!=='cp-uid') return;
     cpRenderKnown();
     cpRenderTally();
-    cpRenderUids();
     cpHintDefault();
   });
   document.addEventListener('keydown',function(e){
