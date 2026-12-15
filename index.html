@@ -9,7 +9,7 @@
    이 파일의 코드와 자료는 벽력 길드원 열람용이며, 허가 없는 사용을 금합니다.
   ══════════════════════════════════════════════════════════════════════
 -->
-<!-- 세나 리버스 포털 v6 · 2026-12-15 · 시네마틱 초고퀄 전면 대개편(앰비언트 라이팅·금가루·시네마 히어로·글래스 카드) · 영웅 177/177 -->
+<!-- 세나 리버스 포털 v7 · 2026-12-15 · 히어로 시네마(공식 PV+PvP/PvE 자동재생) · 공식 포럼 연동 · 영웅 상세 탭(초월·성장·스킬·코스튬) · 펫 44 · 반지 101 · 웹상점/확률표 -->
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -2296,6 +2296,223 @@ input,textarea,select,option,[contenteditable=""],[contenteditable="true"],
 
 </style>
 <style>html[data-guard="blocked"] body{visibility:hidden!important}</style>
+<style id="v7css">
+/* ══════════════════════════════════════════════════════════════════
+   v7 · 2026-12-15
+   ① 히어로 시네마 스크린 (공식 PV + PvP/PvE 공략 자동 연속 재생)
+   ② 홈 공식 포럼 카드 · 본문 팝업
+   ③ 영웅 상세 모달 탭 (초월 · 성장 · 스킬 · 코스튬)
+   ④ 반지 도감 101종 · 펫 등급 4단
+   ⑤ 쿠폰 탭 아래 웹상점 · 확률표 아코디언
+   ══════════════════════════════════════════════════════════════════ */
+
+/* ── ① 히어로 시네마 ───────────────────────────────── */
+.hero.v7{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;
+  min-height:0;padding:0;overflow:hidden}
+.hero.v7 .hero-in{max-width:none;padding:16px 16px 4px;z-index:3}
+.hero.v7 .cine{position:relative;z-index:6;order:-1;margin:10px 10px 0;min-width:0}
+.hero.v7 .cine-stage{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;
+  background:#06090f;border:1px solid rgba(255,238,196,.2);
+  box-shadow:0 20px 44px -30px #000,0 0 0 1px rgba(0,0,0,.4);isolation:isolate}
+/* 포스터(1.5주년 일러스트) — 영상이 붙기 전까지만 보인다 */
+.hero.v7 .hero-art-wrap{position:absolute;inset:0;z-index:0;overflow:hidden;border-radius:inherit;height:auto}
+.hero.v7 .hero-art-wrap::after{background:linear-gradient(0deg,rgba(4,7,12,.55),transparent 46%)}
+.hero.v7 .hero-halo{left:50%;top:52%;width:min(88%,520px);animation:v6halo 8.5s ease-in-out infinite}
+.hero.v7 .hero-art{inset:0;background-position:58% 20%;animation:none;transform:none}
+.hero.v7 .hero-art-cap{right:12px;bottom:10px;z-index:3;opacity:.85}
+.hero.v7 .hero-beams{opacity:.7}
+/* 유튜브 플레이어 — 영상 위에는 어떤 스크림도 얹지 않는다 */
+.cine-yt{position:absolute;inset:0;z-index:12;background:#000}
+.cine-yt iframe{display:block;width:100%;height:100%;border:0}
+.cine-stage.noyt .cine-yt{display:none}
+.cine-fb{position:absolute;left:0;right:0;bottom:0;z-index:13;display:none;
+  padding:7px 10px;font-size:10px;font-weight:700;letter-spacing:.01em;color:#e9dcbb;
+  background:linear-gradient(0deg,rgba(4,7,12,.9),rgba(4,7,12,.35));text-align:center}
+.cine-stage.noyt .cine-fb{display:block}
+/* 컨트롤 바 — 영상 아래 얇은 줄. 화면을 가리지 않는다 */
+.cine-bar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:7px;
+  padding:7px 2px 6px;min-width:0}
+.cine-modes{display:inline-flex;gap:2px;padding:2px;border-radius:999px;
+  background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.07)}
+.cine-mode{border:0;background:transparent;color:#96a0b3;cursor:pointer;border-radius:999px;
+  font-family:inherit;font-size:10px;font-weight:800;letter-spacing:.02em;padding:4px 9px;white-space:nowrap;
+  transition:color .18s,background .18s}
+.cine-mode[aria-pressed="true"]{color:#241a07;background:linear-gradient(180deg,#f7e7bf,#d8b96f);
+  box-shadow:0 1px 0 rgba(255,255,255,.5) inset}
+.cine-now{display:flex;align-items:center;gap:6px;min-width:0;overflow:hidden}
+.cine-tag{flex:0 0 auto;font-size:8.5px;font-weight:900;letter-spacing:.05em;padding:2px 6px;border-radius:5px;
+  color:#f1e2b6;background:rgba(232,198,106,.14);border:1px solid rgba(232,198,106,.34)}
+.cine-tag.t-pvp{color:#ffcfc4;background:rgba(196,69,58,.18);border-color:rgba(226,110,90,.4)}
+.cine-tag.t-pve{color:#c3ecdd;background:rgba(92,201,167,.15);border-color:rgba(92,201,167,.38)}
+.cine-title{font-size:10.5px;font-weight:700;color:#d9dfe9;white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis;min-width:0}
+.cine-idx{flex:0 0 auto;font-size:9px;font-weight:800;color:#78849a}
+.cine-btns{display:flex;gap:4px;flex:0 0 auto}
+.cine-btn{width:25px;height:25px;display:grid;place-items:center;cursor:pointer;border-radius:8px;
+  border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.055);color:#e9dfc4;
+  font-size:10px;line-height:1;padding:0;transition:background .18s,border-color .18s}
+.cine-btn:hover{background:rgba(255,255,255,.11);border-color:rgba(232,198,106,.4)}
+.cine-btn:active{transform:translateY(1px)}
+.cine-btn svg{width:11px;height:11px;fill:currentColor;stroke:none}
+.cine-btn.on{color:#ffe9a8;border-color:rgba(232,198,106,.55);background:rgba(232,198,106,.14)}
+@media (min-width:760px){
+  .hero.v7{grid-template-columns:minmax(300px,.86fr) minmax(0,1.14fr);gap:4px 10px;align-items:center}
+  .hero.v7 .cine{order:0;margin:14px 14px 14px 0}
+  .hero.v7 .hero-in{padding:26px 6px 26px 24px}
+  .hero.v7 .cine-stage{border-radius:18px}
+  .cine-bar{padding:9px 2px 2px}
+  .cine-title{font-size:11.5px}
+}
+@media (max-width:759px){
+  .hero.v7 .cine{margin:9px 9px 0}
+  .hero.v7 .hero-in{padding:12px 14px 16px}
+  .cine-bar{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"now btns" "modes modes";
+    row-gap:6px}
+  .cine-now{grid-area:now}
+  .cine-btns{grid-area:btns}
+  .cine-modes{grid-area:modes;justify-self:start}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero.v7 .hero-art{animation:none}
+}
+
+/* ── ② 홈 공식 포럼 카드 ───────────────────────────── */
+.fmfeed{display:grid;gap:7px}
+.fmitem{display:grid;grid-template-columns:46px minmax(0,1fr);gap:8px;align-items:center;
+  padding:6px 0;border-bottom:1px solid rgba(255,255,255,.05);cursor:pointer;text-align:left;
+  background:none;border-left:0;border-right:0;border-top:0;font-family:inherit;width:100%}
+.fmitem:last-child{border-bottom:0}
+.fmthumb{width:46px;height:32px;border-radius:7px;object-fit:cover;background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.08)}
+.fmthumb.ph{display:grid;place-items:center;font-size:9px;font-weight:900;color:#8b7442;letter-spacing:-.02em}
+.fmt{font-size:11px;font-weight:700;color:#e2e6ee;line-height:1.4;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.fmm{display:flex;gap:6px;align-items:center;margin-top:2px;font-size:9px;color:#78849a;font-weight:600}
+.fmb{font-size:8.5px;font-weight:900;letter-spacing:.03em;padding:1.5px 5px;border-radius:5px;
+  color:#e5d5a8;background:rgba(232,198,106,.12);border:1px solid rgba(232,198,106,.28);white-space:nowrap}
+.fmb.g{color:#cfd7e6;background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1)}
+.fmb.e{color:#ffd0c4;background:rgba(196,69,58,.16);border-color:rgba(226,110,90,.34)}
+.fmb.w{color:#cfe4ff;background:rgba(74,149,226,.16);border-color:rgba(74,149,226,.36)}
+
+/* 포럼 본문 팝업 */
+.fmod-bg{position:fixed;inset:0;z-index:120;background:rgba(3,5,10,.76);
+  opacity:0;pointer-events:none;transition:opacity .22s}
+.fmod-bg.on{opacity:1;pointer-events:auto}
+.fmod{position:fixed;z-index:121;left:50%;top:50%;transform:translate(-50%,-48%);
+  width:min(720px,calc(100% - 24px));max-height:min(86vh,900px);display:flex;flex-direction:column;
+  border-radius:20px;border:1px solid rgba(245,208,118,.26);
+  background:linear-gradient(180deg,rgba(16,23,38,.99),rgba(9,13,22,.99));
+  box-shadow:0 40px 100px -40px #000;opacity:0;pointer-events:none;
+  transition:opacity .22s,transform .22s}
+.fmod.on{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
+.fmod-hd{display:flex;gap:10px;align-items:flex-start;padding:14px 16px 10px;
+  border-bottom:1px solid rgba(255,255,255,.06)}
+.fmod-hd .fh{min-width:0;flex:1}
+.fmod-hd .fk{font-size:9px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:#a98b45}
+.fmod-hd h3{margin:4px 0 5px;font-size:14.5px;font-weight:900;color:#f3ecd9;line-height:1.35}
+.fmod-hd .fm{display:flex;gap:8px;flex-wrap:wrap;font-size:9.5px;color:#818b9e;font-weight:700}
+.fmod-x{flex:0 0 auto;width:28px;height:28px;border-radius:9px;cursor:pointer;
+  border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#dfe4ee;font-size:12px}
+.fmod-body{overflow:auto;padding:12px 16px 18px;-webkit-overflow-scrolling:touch}
+.fmod-body img{max-width:100%;height:auto;border-radius:10px;display:block;margin:8px 0;
+  border:1px solid rgba(255,255,255,.06)}
+.fmod-body p{font-size:12px;line-height:1.75;color:#c3cad8;margin:0 0 7px}
+.fmod-body b,.fmod-body strong{color:#f0e2b8}
+.fmod-body ul,.fmod-body ol{margin:6px 0 8px;padding-left:18px;font-size:12px;color:#c3cad8;line-height:1.7}
+.fmod-body .cut{color:#8b7442;font-size:10.5px}
+.fmod-ft{display:flex;gap:7px;padding:10px 16px 13px;border-top:1px solid rgba(255,255,255,.06);
+  flex-wrap:wrap}
+@media (max-width:520px){
+  .fmod{left:0;right:0;top:auto;bottom:0;transform:translateY(14px);width:100%;
+    max-height:88vh;border-radius:20px 20px 0 0}
+  .fmod.on{transform:translateY(0)}
+}
+
+/* ── ③ 영웅 상세 모달 탭 ───────────────────────────── */
+.hx{margin:12px 0 4px;border:1px solid rgba(232,198,106,.16);border-radius:14px;
+  background:rgba(255,255,255,.02);overflow:hidden}
+.hx-tabs{display:flex;gap:2px;padding:5px;background:rgba(0,0,0,.22);
+  overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.hx-tabs::-webkit-scrollbar{display:none}
+.hx-tab{flex:1 0 auto;border:0;background:transparent;color:#93a0b4;cursor:pointer;border-radius:9px;
+  font-family:inherit;font-size:11px;font-weight:800;padding:7px 10px;white-space:nowrap;
+  transition:background .16s,color .16s}
+.hx-tab[aria-selected="true"]{color:#241a07;background:linear-gradient(180deg,#f6e6bd,#d9bb74)}
+.hx-panel{padding:11px 12px 13px;min-height:64px}
+.hx-empty{font-size:11px;color:#818b9e;line-height:1.7}
+.hx-lbl{display:block;font-size:9px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;
+  color:#9c8348;margin:10px 0 6px}
+.hx-lbl:first-child{margin-top:0}
+.hx-tbl{width:100%;border-collapse:collapse;font-size:11px}
+.hx-tbl th,.hx-tbl td{padding:5px 6px;border-bottom:1px solid rgba(255,255,255,.05);text-align:right;
+  white-space:nowrap}
+.hx-tbl th{color:#8d97a9;font-weight:800;font-size:10px;text-align:right}
+.hx-tbl th:first-child,.hx-tbl td:first-child{text-align:left;color:#d8cfa9;font-weight:800}
+.hx-tbl td.v{color:#e7e2d3;font-variant-numeric:tabular-nums}
+.hx-tbl .up{color:#7ddcba}
+.hx-note{font-size:9.5px;color:#78849a;line-height:1.6;margin-top:8px}
+.hx-skill{display:grid;grid-template-columns:38px minmax(0,1fr);gap:9px;padding:8px 0;
+  border-bottom:1px solid rgba(255,255,255,.05)}
+.hx-skill:last-child{border-bottom:0}
+.hx-skill .skico{width:38px;height:38px;border-radius:10px}
+.hx-skill .nm{display:flex;gap:6px;align-items:center;font-size:11.5px;font-weight:800;color:#eae2cb}
+.hx-skill .cd{font-size:9px;font-weight:800;color:#8ea3c8;background:rgba(74,149,226,.12);
+  border:1px solid rgba(74,149,226,.3);border-radius:5px;padding:1px 5px}
+.hx-skill .ty{font-size:8.5px;font-weight:900;color:#a99058;border:1px solid rgba(232,198,106,.3);
+  border-radius:5px;padding:1px 5px}
+.hx-skill p{margin:3px 0 0;font-size:10.5px;line-height:1.6;color:#a9b2c3;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.hx-gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:7px}
+.hx-gal figure{margin:0;position:relative;border-radius:10px;overflow:hidden;
+  border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);aspect-ratio:1/1}
+.hx-gal img{width:100%;height:100%;object-fit:cover;display:block}
+.hx-gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:3px 4px;
+  font-size:8px;font-weight:800;color:#e6dcc4;text-align:center;
+  background:linear-gradient(0deg,rgba(4,7,12,.94),transparent);white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis}
+.hx-gal .ph{display:grid;place-items:center;width:100%;height:100%;font-size:16px;color:#5c6678}
+.hx-gal figcaption .tr{color:#f0dca6}
+
+/* ── ④ 반지 도감 · 펫 등급 ─────────────────────────── */
+.rg-filter{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:9px}
+.rg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.rg{display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;align-items:center;
+  padding:7px 8px;border-radius:10px;border:1px solid rgba(255,255,255,.06);
+  background:rgba(255,255,255,.02)}
+.rg.s6{border-color:rgba(232,198,106,.26);background:rgba(232,198,106,.04)}
+.iico.r2{background-image:url(images/items2.webp);background-size:1200% 900%;
+  width:28px;height:28px;border-radius:8px}
+.rg b{display:block;font-size:10.5px;font-weight:800;color:#e6dcc2;white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis}
+.rg span{display:block;font-size:9px;color:#8b95a8;line-height:1.45;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rg i{font-style:normal;font-size:8.5px;font-weight:900;color:#a99058;margin-left:3px}
+.pg-sec{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:12px 8px}
+.pet .gl{font-size:8.5px;font-weight:900;letter-spacing:.04em}
+.pet .gl.ep{color:#c9a6ff}
+.pet .gl.le{color:#f0dca6}
+.pet .gl.ra{color:#8fc4ef}
+.pet .gl.un{color:#96a0b3}
+
+/* ── ⑤ 쿠폰 탭 아코디언 ────────────────────────────── */
+.acc .shp{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:9px;align-items:center;
+  padding:7px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.acc .shp:last-child{border-bottom:0}
+.acc .shp img{width:44px;height:44px;border-radius:9px;object-fit:cover;background:rgba(255,255,255,.04)}
+.acc .shp b{font-size:11.5px;font-weight:800;color:#e9dfc7;display:block}
+.acc .shp span{font-size:10px;color:#98a2b4;line-height:1.5}
+.acc .shp .pr{font-size:12.5px;font-weight:900;color:#f4e3b5;white-space:nowrap;text-align:right}
+.acc .shp .pr small{display:block;font-size:8.5px;color:#78849a;font-weight:700}
+.rt-tbl{width:100%;border-collapse:collapse;font-size:11px;margin:2px 0 8px}
+.rt-tbl th,.rt-tbl td{padding:4px 6px;border-bottom:1px solid rgba(255,255,255,.05);
+  text-align:right;white-space:nowrap}
+.rt-tbl th{font-size:9.5px;color:#8d97a9;font-weight:800;text-align:right;background:rgba(0,0,0,.18)}
+.rt-tbl th:first-child,.rt-tbl td:first-child{text-align:left;color:#dfd7bf;font-weight:700}
+.rt-tbl td.p{color:#f0dca6;font-weight:900;font-variant-numeric:tabular-nums}
+.rt-tbl tr.hi td{background:rgba(232,198,106,.07)}
+.rt-tbl tr.hi td:first-child{color:#fff3cf}
+
+</style>
 </head>
 <body class="lock">
 <!-- ══════════ 벽력 길드 암호 잠금 게이트 ══════════ -->
@@ -2417,15 +2634,8 @@ input,textarea,select,option,[contenteditable=""],[contenteditable="true"],
   <!-- ══════════ HOME ══════════ -->
   <section class="view on" id="v-home" role="tabpanel" aria-label="홈">
     <!-- ══════ 히어로 · 시네마틱 배너 ══════ -->
-    <div class="hero" id="home-hero">
+        <div class="hero v7" id="home-hero">
       <div class="hero-beams" aria-hidden="true"><i></i><i></i><i></i></div>
-      <div class="hero-art-wrap" aria-hidden="true">
-        <div class="hero-halo"></div>
-        <div class="hero-art"></div>
-        <div class="hero-frame"></div>
-        <canvas class="hero-dust" id="hero-dust"></canvas>
-        <div class="hero-art-cap"><span>1.5th Anniversary</span><b>Re:BIRTH</b></div>
-      </div>
       <div class="hero-in">
         <div class="eyebrow">Guild Portal · Seven Knights Re:BIRTH</div>
         <h1 class="hero-title"><i class="v6-orn l" aria-hidden="true"></i><span class="shimmer">벽력</span><i class="v6-orn r" aria-hidden="true"></i></h1>
@@ -2435,6 +2645,32 @@ input,textarea,select,option,[contenteditable=""],[contenteditable="true"],
           <button class="btn solid" data-goto="guildwar">길드전 파훼덱 찾기</button>
           <button class="btn ghost" data-goto="arena">결투장 상위 100</button>
           <button class="btn ghost" data-goto="codex">영웅 도감</button>
+        </div>
+      </div>
+      <!-- v7 · 시네마 스크린: 공식 PV + PvP/PvE 공략을 무음 자동 재생, 끝나면 다음 영상 -->
+      <div class="cine" aria-label="세나 리버스 공식·공략 영상 시네마 스크린">
+        <div class="cine-stage" id="cine-stage">
+          <div class="hero-art-wrap" aria-hidden="true">
+            <div class="hero-halo"></div>
+            <div class="hero-art"></div>
+            <canvas class="hero-dust" id="hero-dust"></canvas>
+            <div class="hero-art-cap"><span>1.5th Anniversary</span><b>Re:BIRTH</b></div>
+          </div>
+          <div class="cine-yt" id="cine-yt"></div>
+          <div class="cine-fb" id="cine-fb">유튜브를 불러오지 못했습니다 · 1.5주년 일러스트로 표시</div>
+        </div>
+        <div class="cine-bar">
+          <div class="cine-modes" id="cine-modes" role="group" aria-label="재생 목록 선택"></div>
+          <div class="cine-now">
+            <span class="cine-tag" id="cine-tag">공식 PV</span>
+            <span class="cine-title" id="cine-title">시네마 준비 중…</span>
+            <span class="cine-idx" id="cine-idx"></span>
+          </div>
+          <div class="cine-btns">
+            <button class="cine-btn" id="cine-mute" aria-pressed="false" aria-label="소리 켜기" title="소리 켜기">🔇</button>
+            <button class="cine-btn" id="cine-play" aria-label="일시정지" title="일시정지">❚❚</button>
+            <button class="cine-btn" id="cine-next" aria-label="다음 영상" title="다음 영상">▶❘</button>
+          </div>
         </div>
       </div>
     </div>
@@ -2456,7 +2692,7 @@ input,textarea,select,option,[contenteditable=""],[contenteditable="true"],
           <div id="home-coupon"></div>
         </div>
         <div class="card dash-c">
-          <div class="dash-hd"><div class="t"><i aria-hidden="true"></i>최신 메타 · 공지</div><span class="dash-kicker">Meta</span></div>
+          <div class="dash-hd"><div class="t"><i aria-hidden="true"></i><span id="home-meta-hd">공식 포럼</span></div><span class="dash-kicker">Live</span></div>
           <div id="home-meta"></div>
         </div>
       </div>
@@ -2646,12 +2882,17 @@ input,textarea,select,option,[contenteditable=""],[contenteditable="true"],
       <div class="sec-hd"><h2>반지 · 세공</h2><span class="sub">인게임 6성 반지 아이콘</span></div>
       <div class="card flat" id="gem-guide"></div>
     </div>
+  
+    <div class="sec">
+      <div class="sec-hd"><h2>반지 도감</h2><span class="sub">전 별 101종 · 4성 32 · 5성 32 · 6성 37</span></div>
+      <div class="card flat" id="ring-dex"></div>
+    </div>
   </section>
 
   <!-- ══════════ PETS ══════════ -->
   <section class="view" id="v-pets" role="tabpanel" aria-label="펫 도감">
     <div class="sec">
-      <div class="sec-hd"><h2>펫 도감</h2><span class="sub">★6 30종 · 스킬 강화 3단계</span></div>
+      <div class="sec-hd"><h2>펫 도감</h2><span class="sub">전 등급 44종 · 스킬 강화 3단계</span></div>
       <div class="card flat" id="lib-pets"></div>
     </div>
     <div class="sec">
@@ -2659,15 +2900,23 @@ input,textarea,select,option,[contenteditable=""],[contenteditable="true"],
       <div class="card" id="pet-goals"></div>
     </div>
     <div class="sec">
-      <div class="sec-hd"><h2>전설 펫 18종</h2><span class="sub">도감 · 효과</span></div>
+      <div class="sec">
+      <div class="sec-hd"><h2 id="pets-legend-hd">전설 펫 15종</h2><span class="sub">도감 · 효과</span></div>
       <div class="card flat"><div class="pgrid" id="pets-legend"></div></div>
     </div>
     <div class="sec">
-      <div class="sec-hd"><h2>희귀 펫 12종</h2><span class="sub">도감 · 효과</span></div>
+      <div class="sec-hd"><h2 id="pets-epic-hd">에픽 펫 6종</h2><span class="sub">도감 · 효과</span></div>
+      <div class="card flat"><div class="pgrid" id="pets-epic"></div></div>
+    </div>
+    <div class="sec">
+      <div class="sec-hd"><h2 id="pets-rare-hd">희귀 펫 8종</h2><span class="sub">도감 · 효과</span></div>
       <div class="card flat"><div class="pgrid" id="pets-rare"></div></div>
     </div>
     <div class="sec">
-      <div class="sec-hd"><h2>운용 메모</h2><span class="sub">강화 · 잠재</span></div>
+      <div class="sec-hd"><h2 id="pets-common-hd">일반 펫 15종</h2><span class="sub">도감 · 효과</span></div>
+      <div class="card flat"><div class="pgrid" id="pets-common"></div></div>
+    </div>
+    <div class="sec-hd"><h2>운용 메모</h2><span class="sub">강화 · 잠재</span></div>
       <div class="card flat" id="pet-notes"></div>
     </div>
   </section>
@@ -2755,6 +3004,12 @@ input,textarea,select,option,[contenteditable=""],[contenteditable="true"],
       <div class="sec-hd"><h2>오프라인 행사</h2><span class="sub">성야의 연회</span></div>
       <div class="card" id="cp-festival"></div>
     </div>
+  
+    <div class="sec">
+      <div class="sec-hd"><h2>웹상점 · 소환 확률표</h2><span class="sub">공식 API · 게임 가이드</span></div>
+      <div class="card flat" id="shop-card"></div>
+      <div class="card flat" id="rates-card" style="margin-top:10px"></div>
+    </div>
   </section>
 
   <footer class="foot">
@@ -2786,6 +3041,22 @@ input,textarea,select,option,[contenteditable=""],[contenteditable="true"],
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="영웅 상세" aria-hidden="true">
   <div class="sheet-grip"><div class="grip"></div><button class="sheet-close" id="sheet-close" aria-label="닫기">✕</button></div>
   <div class="sheet-body" id="sheet-body"></div>
+</div>
+<div class="fmod-bg" id="fmod-bg"></div>
+<div class="fmod" id="fmod" role="dialog" aria-modal="true" aria-label="공식 포럼 글" aria-hidden="true">
+  <div class="fmod-hd">
+    <div class="fh">
+      <div class="fk" id="fmod-kind">공식 포럼</div>
+      <h3 id="fmod-title"></h3>
+      <div class="fm" id="fmod-meta"></div>
+    </div>
+    <button class="fmod-x" id="fmod-x" data-fmod-close aria-label="닫기">✕</button>
+  </div>
+  <div class="fmod-body" id="fmod-body"></div>
+  <div class="fmod-ft">
+    <a class="btn ghost tiny-btn" id="fmod-link" href="https://forum.netmarble.com/tskgb" target="_blank" rel="noopener">공식 포럼에서 보기</a>
+    <button class="btn ghost tiny-btn" data-fmod-close>닫기</button>
+  </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -6790,6 +7061,581 @@ init();
 try{ v6Init(); }catch(e){}
 try{ protectInit(); }catch(e){}
 protectConsole();
+</script>
+<!-- v7js -->
+<script id="v7js">
+/* ══════════════════════════════════════════════════════════════════
+   v7 · 2026-12-15  (히어로 시네마 · 공식 포럼 · 영웅 상세 탭 · 반지 101 · 웹상점/확률표)
+   기존 v4~v6 코드는 건드리지 않고, init() 이 끝난 뒤 여기서 얹는다.
+   ══════════════════════════════════════════════════════════════════ */
+(function(){
+'use strict';
+var DX=window.SENA||{};
+var YTD=DX.yt||{}, VIDS=YTD.videos||[];
+var el=function(id){ return document.getElementById(id); };
+var has=function(v){ return v!==undefined&&v!==null&&v!==''; };
+function clip(s,n){ s=String(s==null?'':s); return s.length>n?s.slice(0,n-1)+'…':s; }
+function kstText(ts){
+  var d=new Date(ts), now=Date.now(), diff=now-ts;
+  if(diff<0) diff=0;
+  if(diff<3600000) return Math.max(1,Math.round(diff/60000))+'분 전';
+  if(diff<86400000) return Math.round(diff/3600000)+'시간 전';
+  if(diff<7*86400000) return Math.round(diff/86400000)+'일 전';
+  var t=new Date(ts+9*3600000);
+  return (t.getUTCMonth()+1)+'/'+t.getUTCDate();
+}
+
+/* ─────────────────────────────────────────────────────────────
+   ① 히어로 시네마 — 공식 PV · PvP/PvE 공략 자동 연속 재생
+   ───────────────────────────────────────────────────────────── */
+var CINE={mode:'all',queue:[],i:0,player:null,ready:false,loading:false,apiFail:false,
+          fails:0,muted:true,want:true,inView:true,cbs:[],timer:0};
+
+function cineList(mode){
+  if(mode==='official') return VIDS.filter(function(v){ return v.cat==='official'; });
+  if(mode==='guide') return VIDS.filter(function(v){ return v.cat==='pvp'||v.cat==='pve'; });
+  return VIDS.slice();
+}
+function cineTagClass(cat){ return cat==='pvp'?'t-pvp':(cat==='pve'?'t-pve':''); }
+
+function cinePaint(){
+  var v=CINE.queue[CINE.i];
+  var tg=el('cine-tag'), tt=el('cine-title'), ix=el('cine-idx');
+  if(tg){ tg.textContent=v?v.tag:'영상'; tg.className='cine-tag '+cineTagClass(v?v.cat:''); }
+  if(tt) tt.textContent=v?clip(v.t,64):'영상을 불러오지 못했습니다';
+  if(tt) tt.title=v?v.t:'';
+  if(ix) ix.textContent=v?((CINE.i+1)+'/'+CINE.queue.length):'';
+  var mb=el('cine-mute');
+  if(mb){ mb.classList.toggle('on',!CINE.muted); mb.setAttribute('aria-pressed',String(!CINE.muted));
+    mb.title=CINE.muted?'소리 켜기':'소리 끄기';
+    mb.innerHTML=CINE.muted?'<svg viewBox="0 0 24 24"><path d="M4 9h3l4-3v12l-4-3H4z"/><path d="M16 8.5l5 7M21 8.5l-5 7" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>'
+                          :'<svg viewBox="0 0 24 24"><path d="M4 9h3l4-3v12l-4-3H4z"/><path d="M15 8.5a5 5 0 0 1 0 7M17.6 6a8.4 8.4 0 0 1 0 12" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>'; }
+  var pb=el('cine-play');
+  if(pb){ pb.textContent=CINE.want?'❚❚':'▶'; pb.title=CINE.want?'일시정지':'재생'; }
+  var mo=el('cine-modes');
+  if(mo){ Array.prototype.forEach.call(mo.querySelectorAll('[data-mode]'),function(b){
+    b.setAttribute('aria-pressed',String(b.getAttribute('data-mode')===CINE.mode)); }); }
+}
+
+function cineFlush(){
+  var c=CINE.cbs.slice(); CINE.cbs.length=0;
+  c.forEach(function(f){ try{ f(); }catch(e){} });
+}
+function cineAPI(cb){
+  if(window.YT&&window.YT.Player){ try{ cb(); }catch(e){} return; }
+  if(CINE.apiFail){ cb(); return; }
+  CINE.cbs.push(cb);
+  if(CINE.loading) return;
+  CINE.loading=true;
+  var s=document.createElement('script');
+  s.src='https://www.youtube.com/iframe_api';
+  s.async=true;
+  s.onerror=function(){ CINE.apiFail=true; CINE.loading=false; cineFlush(); };
+  document.head.appendChild(s);
+  window.onYouTubeIframeAPIReady=function(){ CINE.loading=false; cineFlush(); };
+  setTimeout(function(){ if(!(window.YT&&window.YT.Player)&&!CINE.apiFail){
+    CINE.apiFail=true; CINE.loading=false; cineFlush(); } },9000);
+}
+
+function cineFallback(msg){
+  var st=el('cine-stage'); if(st) st.classList.add('noyt');
+  var fb=el('cine-fb'); if(fb&&msg) fb.textContent=msg;
+  cinePaint();
+}
+
+function cineCreate(v){
+  var host=el('cine-yt'); if(!host) return;
+  if(CINE.player&&CINE.player.loadVideoById){
+    try{ CINE.player.loadVideoById(v.id); CINE.player.mute(); CINE.muted=true; cinePaint(); return; }catch(e){}
+  }
+  host.innerHTML='<div id="cine-frame"></div>';
+  try{
+    CINE.player=new window.YT.Player('cine-frame',{
+      videoId:v.id,
+      host:'https://www.youtube.com',
+      playerVars:{autoplay:1,mute:1,playsinline:1,controls:0,rel:0,modestbranding:1,
+                  iv_load_policy:3,disablekb:1,fs:0,origin:location.origin},
+      events:{
+        onReady:function(ev){
+          CINE.ready=true; CINE.fails=0;
+          try{ ev.target.mute(); }catch(e){}
+          if(CINE.want&&CINE.inView&&!document.hidden){ try{ ev.target.playVideo(); }catch(e){} }
+        },
+        onStateChange:function(ev){
+          if(!window.YT) return;
+          if(ev.data===window.YT.PlayerState.ENDED){ cineGo(1); }
+          else if(ev.data===window.YT.PlayerState.PLAYING){ CINE.fails=0; }
+        },
+        onError:function(){
+          CINE.fails++;
+          if(CINE.fails>Math.min(3,CINE.queue.length)){ CINE.apiFail=true; cineFallback('유튜브 재생이 막혀 있어 일러스트로 보여 드립니다'); return; }
+          cineGo(1);                       /* 임베드가 막힌 영상은 건너뛴다 */
+        }
+      }
+    });
+  }catch(e){ cineFallback('유튜브 플레이어를 만들지 못했습니다 · 일러스트로 보여 드립니다'); }
+}
+
+function cineGo(step){
+  if(!CINE.queue.length) return;
+  CINE.i=(CINE.i+step+CINE.queue.length)%CINE.queue.length;
+  var v=CINE.queue[CINE.i];
+  cinePaint();
+  if(CINE.apiFail){ cineFallback(); return; }
+  cineCreate(v);
+}
+
+function cinePlayPause(){
+  CINE.want=!CINE.want;
+  cinePaint();
+  if(!CINE.player) return;
+  try{
+    if(CINE.want&&CINE.inView&&!document.hidden) CINE.player.playVideo();
+    else CINE.player.pauseVideo();
+  }catch(e){}
+}
+function cineMuteToggle(){
+  if(!CINE.player){ CINE.muted=!CINE.muted; cinePaint(); return; }
+  try{
+    if(CINE.muted){ CINE.player.unMute(); CINE.player.setVolume(65); CINE.muted=false; }
+    else { CINE.player.mute(); CINE.muted=true; }
+  }catch(e){}
+  cinePaint();
+}
+function cineSync(){
+  var home=el('v-home');
+  var on=!!(home&&home.classList&&home.classList.contains('on'));
+  var ok=on&&!document.hidden&&CINE.inView;
+  if(!CINE.player||!CINE.player.playVideo) return;
+  try{
+    if(!ok){ CINE.player.pauseVideo(); }
+    else if(CINE.want){ CINE.player.playVideo(); }
+  }catch(e){}
+}
+function cineSetMode(m){
+  if(m===CINE.mode) return;
+  CINE.mode=m;
+  var cur=CINE.queue[CINE.i];
+  CINE.queue=cineList(m);
+  var at=0;
+  for(var k=0;k<CINE.queue.length;k++){ if(cur&&CINE.queue[k].id===cur.id){ at=k; break; } }
+  CINE.i=at;
+  cinePaint();
+  if(CINE.queue.length) cineGo(0);
+}
+
+function cineInit(){
+  var stage=el('cine-stage');
+  if(!stage||!VIDS.length) return;
+  CINE.queue=cineList('all');
+  CINE.i=0;
+  var mo=el('cine-modes');
+  if(mo){
+    mo.innerHTML='<button class="cine-mode" data-mode="all" aria-pressed="true">전체</button>'+
+      '<button class="cine-mode" data-mode="official" aria-pressed="false">공식</button>'+
+      '<button class="cine-mode" data-mode="guide" aria-pressed="false">공략</button>';
+    mo.addEventListener('click',function(e){
+      var b=e.target.closest?e.target.closest('[data-mode]'):null;
+      if(b) cineSetMode(b.getAttribute('data-mode'));
+    });
+  }
+  var nb=el('cine-next'); if(nb) nb.addEventListener('click',function(){ cineGo(1); });
+  var mb=el('cine-mute'); if(mb) mb.addEventListener('click',cineMuteToggle);
+  var pb=el('cine-play'); if(pb) pb.addEventListener('click',cinePlayPause);
+
+  /* 탭·스크롤·화면 꺼짐에서 멈춘다(모바일 데이터·발열 보호) */
+  try{
+    if(window.IntersectionObserver){
+      new IntersectionObserver(function(es){
+        es.forEach(function(e){ CINE.inView=e.isIntersecting; });
+        cineSync();
+      },{threshold:0.08}).observe(stage);
+    }
+  }catch(e){}
+  try{
+    document.addEventListener('visibilitychange',cineSync);
+    window.addEventListener('scroll',function(){
+      if(CINE.timer) return;
+      CINE.timer=setTimeout(function(){ CINE.timer=0; cineSync(); },260);
+    },{passive:true});
+  }catch(e){}
+  cinePaint();
+  /* 홈이 아닌 탭에서 열면 그때 처음 불러온다 */
+  var boot=function(){
+    if(!CINE.apiFail) cineAPI(function(){ cineCreate(CINE.queue[CINE.i]); });
+  };
+  var home=el('v-home');
+  if(home&&home.classList&&home.classList.contains('on')){
+    if('requestIdleCallback' in window){ try{ requestIdleCallback(boot,{timeout:2500}); }catch(e){ setTimeout(boot,900); } }
+    else setTimeout(boot,700);
+  }else{
+    document.addEventListener('click',function once(e){
+      var t=e.target.closest?e.target.closest('[data-view="home"]'):null;
+      if(t){ document.removeEventListener('click',once); setTimeout(boot,120); }
+    });
+  }
+  setTimeout(function(){ if(!CINE.ready&&!CINE.player&&!CINE.apiFail){
+    CINE.apiFail=true; cineFallback('유튜브를 불러오지 못했습니다 · 1.5주년 일러스트로 표시'); } },11000);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   ② 홈 · 공식 포럼 실시간 소식 카드
+   ───────────────────────────────────────────────────────────── */
+function fmBadgeClass(bn){
+  if(!bn) return 'fmb g';
+  if(bn.indexOf('공지')>=0) return 'fmb g';
+  if(bn.indexOf('이벤트')>=0) return 'fmb e';
+  if(bn.indexOf('월페이퍼')>=0) return 'fmb w';
+  return 'fmb';
+}
+function fmTimeAgo(ts){ return kstText(ts||0); }
+
+function renderForumCard(){
+  var box=el('home-meta'); if(!box) return;
+  var F=DX.forum||{}, feed=(F.feed||[]).slice(0,6);
+  if(!feed.length){
+    box.innerHTML='<div class="tiny muted">공식 포럼 자료를 아직 받지 못했습니다. 매일 09:00 갱신합니다.</div>';
+    return;
+  }
+  var hd=el('home-meta-hd');
+  if(hd) hd.textContent='공식 포럼';
+  box.innerHTML='<div class="fmfeed">'+feed.map(function(f){
+    var th=f.th||'';
+    return '<button class="fmitem" data-forum="'+esc(f.id)+'">'+
+      (th? '<img class="fmthumb" src="'+esc(th)+'" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">'
+         : '<span class="fmthumb ph">'+(f.bn==='월페이퍼'?'WALL':'NEW')+'</span>')+
+      '<span style="min-width:0">'+
+        '<span class="fmt">'+esc(f.t)+'</span>'+
+        '<span class="fmm"><span class="'+fmBadgeClass(f.bn)+'">'+esc(f.bn)+'</span>'+
+          '<span>'+esc(fmTimeAgo(f.ts))+'</span>'+(f.h?'<span>본문</span>':'')+'</span>'+
+      '</span></button>';
+  }).join('')+'</div>'+
+  '<div class="tiny muted" style="margin-top:8px">forum.netmarble.com · '+esc(F.checked||'')+' 갱신</div>';
+}
+
+function openForum(id){
+  var F=DX.forum||{}, feed=F.feed||[], f=null;
+  for(var k=0;k<feed.length;k++){ if(String(feed[k].id)===String(id)){ f=feed[k]; break; } }
+  if(!f) return;
+  var body=(F.bodies||{})[String(id)]||'';
+  var imgs=[];
+  (f.lo||[]).forEach(function(p){ if(p) imgs.push(p); });
+  if(!imgs.length){ (f.im||[]).forEach(function(x){ if(x.t) imgs.push(x.t); }); }
+  var imgHTML=imgs.length?'<div style="display:grid;gap:6px;margin-top:10px">'+imgs.slice(0,4).map(function(u){
+      return '<img src="'+esc(u)+'" alt="" loading="lazy">'; }).join('')+'</div>':'';
+  var bid=el('fmod'), bg=el('fmod-bg');
+  el('fmod-title').textContent=f.t;
+  el('fmod-kind').textContent=f.bn+' · '+(F.base||'');
+  el('fmod-meta').innerHTML='<span>'+esc(f.by||'')+'</span><span>'+esc(kstText(f.ts))+'</span>'+
+    '<span>조회 '+Number(f.v||0).toLocaleString()+'</span>'+(f.c?'<span>댓글 '+f.c+'</span>':'');
+  el('fmod-body').innerHTML=(body||('<p>'+(f.sum||'')+'</p>'+'<p class="cut">본문 전체는 공식 포럼에서 볼 수 있습니다.</p>'))+imgHTML;
+  var link=el('fmod-link');
+  if(link){ link.href=(F.base||'https://forum.netmarble.com/tskgb')+'/view/'+(f.bh||20); }
+  if(bg) bg.classList.add('on');
+  if(bid){ bid.classList.add('on'); bid.setAttribute('aria-hidden','false'); }
+  document.body.classList.add('lock');
+  try{ el('fmod-body').scrollTop=0; }catch(e){}
+}
+function closeForum(){
+  var bid=el('fmod'), bg=el('fmod-bg');
+  if(bid){ bid.classList.remove('on'); bid.setAttribute('aria-hidden','true'); }
+  if(bg) bg.classList.remove('on');
+  document.body.classList.remove('lock');
+}
+function wireForum(){
+  document.addEventListener('click',function(e){
+    var t=e.target.closest?e.target.closest('[data-forum]'):null;
+    if(t){ openForum(t.getAttribute('data-forum')); return; }
+    if(e.target.closest&&e.target.closest('[data-fmod-close]')) closeForum();
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&el('fmod')&&el('fmod').classList.contains('on')) closeForum();
+  });
+}
+
+/* ─────────────────────────────────────────────────────────────
+   ③ 영웅 상세 — 초월 · 성장 · 스킬 · 코스튬 탭
+   ───────────────────────────────────────────────────────────── */
+var HX_TABS=[['tr','초월 1~6'],['lv','레벨 성장'],['sk','스킬'],['cos','코스튬']];
+var HXN=(DX.heroX||{}), HXSTAT=DX.heroXStats||[];
+
+function hxStatLabels(rows){
+  var use=[];
+  for(var i=0;i<HXSTAT.length;i++){
+    for(var r=0;r<rows.length;r++){ if(rows[r][i]){ use.push(i); break; } }
+  }
+  return use;
+}
+function hxTr(name,pan){
+  var X=HXN[name]||{}, rows=X.tr||[];
+  if(!rows.length){
+    pan.innerHTML='<div class="hx-empty">이 영웅의 초월 보너스 자료가 없습니다. 6성부터 초월할 수 있는 영웅이 아니거나 공개 자료가 아직 없습니다.</div>';
+    return;
+  }
+  var cols=hxStatLabels(rows), cum=[];
+  for(var i=0;i<rows.length;i++){
+    if(!cum[i]) cum[i]=[];
+    for(var c=0;c<7;c++){ cum[i][c]=(i?(cum[i-1][c]||0):0)+(rows[i][c]||0); }
+  }
+  var head='<tr><th>초월</th>'+cols.map(function(c){ return '<th>'+esc(HXSTAT[c])+'</th>'; }).join('')+'</tr>';
+  var body=rows.map(function(r,i){
+    return '<tr><td>'+(i+1)+'단계</td>'+cols.map(function(c){
+      var v=r[c]||0;
+      return '<td class="v">'+(v?'+'+v+'%':'—')+'</td>'; }).join('')+'</tr>';
+  }).join('');
+  var cumBody=rows.map(function(r,i){
+    return '<tr><td>'+(i+1)+'단계</td>'+cols.map(function(c){
+      var v=Math.round((cum[i][c]||0)*10)/10;
+      return '<td class="v up">'+v+'%</td>'; }).join('')+'</tr>';
+  }).join('');
+  pan.innerHTML='<span class="hx-lbl">단계별 증가분</span>'+
+    '<table class="hx-tbl"><thead>'+head+'</thead><tbody>'+body+'</tbody></table>'+
+    '<span class="hx-lbl">누적 (그 단계까지 합)</span>'+
+    '<table class="hx-tbl"><thead>'+head+'</thead><tbody>'+cumBody+'</tbody></table>'+
+    (X.trAcc?'<div class="hx-note">효과 적중은 단계별 %로 따로 붙습니다(최대 '+X.trAcc+'%).</div>':'')+
+    '<div class="hx-note">초월은 6성 영웅부터. 표는 각 단계에서 오르는 값과 그 단계까지의 합입니다.</div>';
+}
+function hxLv(name,pan){
+  var X=HXN[name]||{}, g=X.lv;
+  if(!g){
+    pan.innerHTML='<div class="hx-empty">레벨 성장 수치 자료가 없습니다(위키에 성장표가 없는 영웅).</div>';
+    return;
+  }
+  var lbl=g.k==='마법'?'마법 공격력':'물리 공격력';
+  var row=function(k,v,cls){
+    return '<tr><td>'+k+'</td>'+(v||[0,0,0]).map(function(n,i){
+      return '<td class="v'+(cls&&i===0?' '+cls:'')+'">'+Number(n||0).toLocaleString()+'</td>'; }).join('')+'</tr>';
+  };
+  var enh=(g.e||[]).map(function(v,i){ return row('강화 +'+i,v); }).join('');
+  var cost=(g.c||[]).map(function(c,i){
+    return '<tr><td>+'+(i+0)+' → +'+(i+1)+'</td><td class="v" colspan="3">'+Number(c||0).toLocaleString()+'</td></tr>'; }).join('');
+  pan.innerHTML='<table class="hx-tbl"><thead><tr><th></th><th>'+esc(lbl)+'</th><th>방어력</th><th>생명력</th></tr></thead><tbody>'+
+    row('레벨 1',g['1'])+row('레벨 30',g['30'],'up')+row('레벨업 +1',g.up)+row('강화 +1',g.eu)+enh+
+    '</tbody></table>'+
+    (cost?'<span class="hx-lbl">강화 코스트</span><table class="hx-tbl"><tbody>'+cost+'</tbody></table>':'')+
+    '<div class="hx-note">'+esc(lbl)+' 기준 성장표입니다(위키 成長データ). 강화는 +0~+5까지.</div>';
+}
+function hxSk(name,pan){
+  var h=(DX.heroes||{})[name]||{}, list=h.skills||[];
+  var X=HXN[name]||{}, cd=X.cd||{};
+  if(!list.length){
+    pan.innerHTML='<div class="hx-empty">이 영웅의 스킬 문장 자료가 없습니다.</div>';
+    return;
+  }
+  pan.innerHTML=list.map(function(s){
+    var ic=s.ic?'<span class="skico" style="background-size:'+((DX.skills||{}).cols||24)*100+'% '+((DX.skills||{}).rows||23)*100+'%;background-position:'+
+      (s.ic[0]*100/(((DX.skills||{}).cols||24)-1)).toFixed(2)+'% '+(s.ic[1]*100/(((DX.skills||{}).rows||23)-1)).toFixed(2)+'%"></span>':''+
+      '';
+    return '<div class="hx-skill">'+(ic||'<span class="skico"></span>')+
+      '<div><div class="nm"><span class="ty">'+esc(s.type||'스킬')+'</span>'+esc(s.name||'')+
+      (cd[s.name]?'<span class="cd">쿨 '+cd[s.name]+'초</span>':'')+'</div>'+
+      '<p>'+esc(s.desc||'')+'</p></div></div>';
+  }).join('')+'<div class="hx-note">문장은 세나리뷰 클라 자료·카제나 공략, 쿨타임은 세나리뷰 클라 값입니다. 위키(negi-lab) 스킬 511종과 ID로 대조했습니다.</div>';
+}
+function hxCos(name,pan){
+  var X=HXN[name]||{}, cos=X.cos||[], art=X.art||[];
+  if(!cos.length&&!art.length){
+    pan.innerHTML='<div class="hx-empty">공개된 코스튬·원본 스킨 이미지가 없습니다.</div>';
+    return;
+  }
+  var cell=function(u,cap,sub,tr){
+    return '<figure><img src="'+esc(u)+'" alt="'+esc(cap)+'" loading="lazy" '+
+      'onerror="this.style.display=\'none\';this.parentNode.insertAdjacentHTML(\'afterbegin\',\'<span class=&quot;ph&quot;>이미지 없음</span>\')">'+
+      '<figcaption>'+esc(cap)+(tr?' <span class="tr">초월'+tr+'</span>':'')+'</figcaption></figure>';
+  };
+  var html='';
+  if(cos.length){
+    html+='<span class="hx-lbl">공식 코스튬 '+cos.length+'종</span><div class="hx-gal">'+
+      cos.map(function(c){
+        var cap=c.o||'코스튬'+(c.n?' · '+c.n:'');
+        return cell(c.u,cap,'',c.t>0?c.t:''); }).join('')+'</div>';
+  }
+  if(art.length){
+    html+='<span class="hx-lbl">원본 · 원작 스킨 '+art.length+'종</span><div class="hx-gal">'+
+      art.map(function(a){
+        return cell(a.u,(a.s||'스킨')+(a.v?' '+a.v:''),'', ''); }).join('')+'</div>';
+  }
+  html+='<div class="hx-note">이미지는 negi-lab 위키의 인게임 리소스이며, 이 탭을 열 때만 불러옵니다(지연 로딩).</div>';
+  pan.innerHTML=html;
+}
+
+function hxShow(root,name,key){
+  var pan=root.querySelector('.hx-panel');
+  Array.prototype.forEach.call(root.querySelectorAll('.hx-tab'),function(b){
+    b.setAttribute('aria-selected',String(b.getAttribute('data-hx')===key));
+  });
+  if(!pan) return;
+  if(key==='tr') hxTr(name,pan);
+  else if(key==='lv') hxLv(name,pan);
+  else if(key==='sk') hxSk(name,pan);
+  else hxCos(name,pan);
+}
+function hxMount(name){
+  var body=el('sheet-body'); if(!body) return;
+  var old=body.querySelector('.hx'); if(old&&old.parentNode) old.parentNode.removeChild(old);
+  var box=document.createElement('div');
+  box.className='hx';
+  box.innerHTML='<div class="hx-tabs" role="tablist" aria-label="영웅 상세 탭">'+
+    HX_TABS.map(function(t,i){
+      return '<button class="hx-tab" role="tab" data-hx="'+t[0]+'" aria-selected="'+(i===0)+'">'+esc(t[1])+'</button>';
+    }).join('')+'</div><div class="hx-panel" role="tabpanel"></div>';
+  var hd=body.querySelector('.hdetail-hd');
+  if(hd&&hd.nextSibling) body.insertBefore(box,hd.nextSibling);
+  else body.insertBefore(box,body.firstChild);
+  box.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('[data-hx]'):null;
+    if(b) hxShow(box,name,b.getAttribute('data-hx'));
+  });
+  hxShow(box,name,'tr');
+}
+
+/* openHero 는 그대로 두고, 탭 블록만 뒤에 붙인다 */
+var _openHero=window.openHero;
+if(typeof _openHero==='function'){
+  window.openHero=function(name){
+    var r=_openHero.apply(this,arguments);
+    try{ hxMount(name); }catch(e){}
+    return r;
+  };
+}
+
+/* ─────────────────────────────────────────────────────────────
+   ④ 반지 도감 101종 · 펫 등급 4단
+   ───────────────────────────────────────────────────────────── */
+var RG_STATE={star:0};
+function ringIco(id,cls){
+  var M=((DX.items2||{}).ring||{})[id];
+  if(!M) return '';
+  var cols=(DX.items2||{}).cols||12, rows=(DX.items2||{}).rows||9;
+  var x=(M[0]*100/(cols-1)).toFixed(2), y=(M[1]*100/(rows-1)).toFixed(2);
+  return '<span class="iico r2 '+(cls||'')+'" style="background-position:'+x+'% '+y+'%"></span>';
+}
+function renderRings(){
+  var box=el('ring-dex'); if(!box) return;
+  var all=DX.ringsAll||[];
+  if(!all.length){ box.innerHTML='<div class="tiny muted">반지 자료를 받지 못했습니다.</div>'; return; }
+  var stars=[0,6,5,4];
+  var list=all.filter(function(r){ return RG_STATE.star? r.s===RG_STATE.star : true; });
+  box.innerHTML='<div class="rg-filter">'+stars.map(function(s){
+      return '<button class="fchip" data-rg="'+s+'" aria-pressed="'+(RG_STATE.star===s)+'">'+
+        (s===0?'전체 '+all.length+'종':s+'성 '+all.filter(function(r){return r.s===s;}).length+'종')+'</button>';
+    }).join('')+'</div>'+
+    '<div class="rg-grid">'+list.map(function(r){
+      return '<div class="rg s'+r.s+'">'+ringIco(r.id)+
+        '<div><b>'+esc(r.n)+'<i>'+r.s+'성</i></b><span>'+esc(r.d||'')+'</span></div></div>';
+    }).join('')+'</div>'+
+    '<div class="tiny muted" style="margin-top:9px">'+
+      '기본 옵션은 공격력 '+all[0].a+'% 처럼 반지마다 다릅니다. 4성 32 · 5성 32 · 6성 37(기념 반지 포함) = '+all.length+'종.</div>';
+  Array.prototype.forEach.call(box.querySelectorAll('[data-rg]'),function(b){
+    b.addEventListener('click',function(){
+      RG_STATE.star=Number(b.getAttribute('data-rg')); renderRings();
+    });
+  });
+}
+
+function renderPetsV7(){
+  var P=DX.pets||[];
+  var groups=[['전설','pets-legend','le','legendary'],['에픽','pets-epic','ep','epic'],
+              ['희귀','pets-rare','ra','rare'],['일반','pets-common','un','uncommon']];
+  groups.forEach(function(g){
+    var box=el(g[1]); if(!box) return;
+    var list=P.filter(function(p){ return p.grade===g[0]; });
+    box.innerHTML=list.map(function(p){
+      return '<div class="pet '+(p.grade==='전설'?'leg':'')+'"><span class="petart" role="img" aria-label="'+esc(p.name)+'" style="--c:'+p.col+';--r:'+p.row+'"></span>'+
+        '<b>'+esc(p.name)+'</b><span class="gl '+g[2]+'">'+esc(p.grade)+(p.g6?' · 공'+Number(p.g6.attack).toLocaleString():'')+'</span>'+
+        '<span>'+esc(p.effect||'')+'</span></div>';
+    }).join('')||'<div class="tiny muted">해당 등급 펫이 없습니다.</div>';
+    var hd=el(g[1]+'-hd'); if(hd) hd.textContent=g[0]+' 펫 '+list.length+'종';
+  });
+}
+
+/* ─────────────────────────────────────────────────────────────
+   ⑤ 쿠폰 탭 아래 — 웹상점 · 확률표 (아코디언)
+   ───────────────────────────────────────────────────────────── */
+function renderShopRates(){
+  var sb=el('shop-card');
+  var S=DX.shop||{}, prods=S.products||[], evs=S.events||[];
+  if(sb){
+    if(!prods.length&&!evs.length){
+      sb.innerHTML='<div class="tiny muted">웹상점·확률표 자료를 아직 받지 못했습니다.</div>';
+    }else{
+      sb.innerHTML=
+        '<details class="acc" open><summary>웹상점 패키지 '+prods.length+'종 · KRW 실판매가<span class="chev">›</span></summary>'+
+        '<div class="acc-body">'+prods.map(function(p){
+          return '<div class="shp">'+(p.img?'<img src="'+esc(p.img)+'" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">':'<span></span>')+
+            '<div><b>'+esc(p.n)+'</b><span>'+esc(p.c||'')+'</span></div>'+
+            '<div class="pr">'+esc(p.p)+(p.max?'<small>1인 '+p.max+'개 제한</small>':'')+'</div></div>';
+        }).join('')+
+        '<p style="margin-top:8px">sku: '+prods.map(function(p){ return esc(p.code); }).join(' · ')+'</p></div></details>'+
+        '<details class="acc"><summary>웹상점 출석·이벤트 '+evs.length+'건<span class="chev">›</span></summary>'+
+        '<div class="acc-body">'+evs.map(function(e){
+          return '<div class="shp"><span></span><div><b>'+esc(e.n)+'</b><span>'+esc(e.cy)+(e.rh!=null?' · 매일 '+e.rh+'시 초기화':'')+
+            ' · '+esc(e.start)+' ~ '+esc(e.end)+'</span></div><div class="pr">보상 '+e.rewards+'</div></div>';
+        }).join('')+'</div></details>'+
+        '<div class="tiny muted" style="margin-top:8px">넷마블 웹상점 API('+esc(S.checked||'')+') 기준. 구매는 웹상점에서 직접 합니다.</div>';
+    }
+  }
+  var rb=el('rates-card');
+  var R=DX.rates||{}, pages=R.pages||[];
+  if(rb){
+    if(!pages.length){
+      rb.innerHTML='<div class="tiny muted">확률표 자료를 아직 받지 못했습니다.</div>';
+    }else{
+      rb.innerHTML=pages.map(function(p,i){
+        var main=(p.sec||[])[0]||{rows:[]};
+        var rest=(p.sec||[]).slice(1,3);
+        var hi=function(name){ return /기드온|바엘|쥬다스|하연|카르마|여포|이브/.test(name); };
+        var tbl=function(sec){
+          return '<span class="hx-lbl">'+esc(sec.h)+' <span style="color:#78849a;font-weight:700">'+sec.n+'줄</span></span>'+
+            '<table class="rt-tbl"><thead><tr><th>명칭</th><th>확률</th></tr></thead><tbody>'+
+            sec.rows.map(function(r){
+              return '<tr'+(hi(r[0])?' class="hi"':'')+'><td>'+esc(r[0])+'</td><td class="p">'+esc(r[1])+'</td></tr>';
+            }).join('')+'</tbody></table>';
+        };
+        return '<details class="acc"'+(i===0?' open':'')+'><summary>'+esc(p.t)+
+          ' <span class="tiny muted" style="font-weight:700">표 '+p.sum+'줄</span><span class="chev">›</span></summary>'+
+          '<div class="acc-body">'+tbl(main)+rest.map(tbl).join('')+
+          '<p><a href="'+esc(p.url)+'" target="_blank" rel="noopener" style="color:#e8c66a">공식 가이드에서 전체 확률 보기</a></p></div></details>';
+      }).join('')+
+      '<div class="tiny muted" style="margin-top:8px">'+esc(R.note||'')+'</div>';
+    }
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   ⑥ 히어로 상단 수치 · 부팅
+   ───────────────────────────────────────────────────────────── */
+function heroNumsV7(){
+  var hn=el('hero-nums'); if(!hn) return;
+  var rings=(DX.ringsAll||[]).length||(((DX.items||{}).ring)?Object.keys(DX.items.ring).length:0);
+  var pets=(DX.pets||[]).length, sets=(((DX.gearSets||{}).sets)||[]).length;
+  hn.innerHTML='<div><b>'+Object.keys(DX.heroes||{}).length+'</b><span>영웅 도감</span></div>'+
+    '<div><b>'+pets+'</b><span>펫</span></div>'+
+    '<div><b>'+sets+'</b><span>장비 세트</span></div>'+
+    '<div><b>'+rings+'</b><span>반지</span></div>'+
+    '<span class="meta">스냅샷 '+esc(DX.built||'')+' 기준 · 시네마 '+(VIDS.length||0)+'편</span>';
+}
+
+function v7Init(){
+  try{ heroNumsV7(); }catch(e){}
+  try{ renderForumCard(); }catch(e){}
+  try{ renderRings(); }catch(e){}
+  try{ renderPetsV7(); }catch(e){}
+  try{ renderShopRates(); }catch(e){}
+  try{ wireForum(); }catch(e){}
+  try{ cineInit(); }catch(e){}
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',v7Init);
+else v7Init();
+
+/* 다른 스크립트·검증에서 부를 수 있게 */
+window.cineGo=cineGo; window.cineSetMode=cineSetMode;
+window.openForum=openForum; window.closeForum=closeForum;
+window.renderForumCard=renderForumCard; window.renderRings=renderRings;
+window.renderPetsV7=renderPetsV7; window.renderShopRates=renderShopRates;
+window.hxMount=hxMount; window.hxShow=hxShow;
+})();
+
 </script>
 </body>
 </html>
