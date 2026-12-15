@@ -3,16 +3,16 @@
 <style>html,body{margin:0;background:#05070c;overflow:hidden}
 #f{display:block;border:0;width:390px;height:844px;background:#05070c}</style></head>
 <body>
-<iframe id="f" src="/senar-portal/preview/" title="portal preview"></iframe>
+<iframe id="f" title="portal preview"></iframe>
 <script>
 try{
   var f=document.getElementById('f'), q=location.search;
-  var g=function(k){ var m=new RegExp('[?&]'+k+'=(\\d+|[\\w-]+)').exec(q); return m?m[1]:null; };
+  var g=function(k){ var m=new RegExp('[?&]'+k+'=([\\w-]+)').exec(q); return m?m[1]:null; };
   if(g('w')) f.style.width=g('w')+'px';
   if(g('h')) f.style.height=g('h')+'px';
   var tab=g('t'), y=g('y');
-  if(tab) f.src='/senar-portal/preview/#'+tab;
-  if(y) f.addEventListener('load',function(){ setTimeout(function(){ try{ f.contentWindow.scrollTo(0,+y); }catch(e){} }, 700); });
+  f.src='/senar-portal/preview/?cb='+Date.now()+(tab?'#'+tab:'');
+  if(y) f.addEventListener('load',function(){ setTimeout(function(){ try{ f.contentWindow.scrollTo(0,+y); }catch(e){} }, 900); });
 }catch(e){}
 </script>
 </body></html>
