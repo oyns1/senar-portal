@@ -1600,6 +1600,16 @@ h3{font-size:13.5px;font-weight:800;color:#f0e4c4}
 .gwcard>summary{padding:13px}
 .finder{background:linear-gradient(165deg,rgba(34,30,18,.9),rgba(9,13,22,.96));border-color:rgba(245,208,118,.28)}
 .finder .ft{font-family:var(--disp);font-weight:700;font-size:15px;color:#f7e9c6}
+@media (min-width:1000px){
+  .finder{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);column-gap:22px;align-items:start}
+  .finder>.fhd{grid-column:1/-1}
+  .finder>.fslots{grid-column:1;grid-row:2/span 3;max-width:700px;align-self:start}
+  .finder>.quickbar{grid-column:2;grid-row:2;margin-top:2px}
+  .finder>.ctarow{grid-column:2;grid-row:3;margin-top:14px}
+  .finder>.ctarow .cta{flex:1 1 auto;min-width:0}
+  .finder>.fhint{grid-column:2;grid-row:4;margin-top:2px}
+  .finder>#gw-result{grid-column:1/-1;grid-row:5}
+}
 .fslot{border-radius:15px;transition:border-color .2s,background .2s,transform .2s}
 .fslot:hover{transform:translateY(-1px)}
 .cta{border-radius:14px;font-size:13.5px;padding:13px 18px;
