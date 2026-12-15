@@ -415,10 +415,11 @@ h3{font-size:13.5px;font-weight:800;letter-spacing:-.02em}
   color:#7d8798;background:rgba(255,255,255,.05);border:1px solid transparent;border-radius:50%;
   transition:color .16s,background .16s,border-color .16s}
 .cp-chip .x:hover{color:#f0b8a8;background:rgba(196,69,58,.16);border-color:rgba(196,69,58,.34)}
-.cp-chip.armed{border-color:rgba(196,69,58,.5);background:rgba(196,69,58,.12)}
+.cp-chip.armed{border-color:rgba(196,69,58,.55);background:rgba(196,69,58,.13)}
 .cp-chip.armed .lb,.cp-chip.armed .nm{color:#f2c9c0}
-.cp-chip.armed .x{width:auto;border-radius:8px;padding:0 6px;font-size:9.5px;
-  color:#ffe0d8;background:rgba(196,69,58,.3);border-color:rgba(196,69,58,.55)}
+.cp-chip.armed .x{color:#ffe0d8;background:rgba(196,69,58,.32);border-color:rgba(196,69,58,.6);
+  animation:cpdelpulse 1.1s ease-in-out infinite}
+@keyframes cpdelpulse{0%,100%{box-shadow:0 0 0 0 rgba(196,69,58,.55)}70%{box-shadow:0 0 0 5px rgba(196,69,58,0)}}
 .cp-add{display:inline-flex;align-items:center;gap:3px;flex:0 0 auto;padding:4px 11px;border-radius:999px;
   border:1px dashed rgba(232,198,106,.36);background:none;color:#c9a961;
   font-family:'Pretendard',sans-serif;font-size:10.5px;font-weight:800;cursor:pointer;
@@ -3626,8 +3627,9 @@ function cpChipHTML(it,active,armed){
     ' title="'+esc(lb+' · '+it.uid)+'">'+
     '<b class="lb">'+esc(lb)+'</b>'+
     '<span class="nm">('+esc(cpShortUid(it.uid))+')</span>'+
-    '<button class="x" type="button" data-cp-del="'+esc(it.uid)+'" aria-label="'+esc(lb+' 계정 삭제')+'"'+
-      ' title="'+esc(armed?'한 번 더 누르면 삭제':'목록에서 삭제')+'">'+(armed?'삭제':'\u00d7')+'</button>'+
+    '<button class="x" type="button" data-cp-del="'+esc(it.uid)+'"'+
+      ' aria-label="'+esc(armed?lb+' 계정을 목록에서 지우기 (한 번 더)':lb+' 계정 삭제')+'"'+
+      ' title="'+esc(armed?'한 번 더 누르면 삭제':'목록에서 삭제')+'">\u00d7</button>'+
     '</span>';
 }
 function cpRenderUids(){
@@ -3717,8 +3719,9 @@ function cpUidDel(uid){
   if(!u) return;
   if(cpDelArmed!==u){
     cpDelArmed=u; cpRenderUids();
+    toast('한 번 더 누르면 목록에서 지워요 · 쿠폰 기록은 남습니다');
     if(cpDelTimer) clearTimeout(cpDelTimer);
-    cpDelTimer=setTimeout(function(){ cpDelArmed=''; cpDelTimer=null; cpRenderUids(); },4000);
+    cpDelTimer=setTimeout(function(){ cpDelArmed=''; cpDelTimer=null; cpRenderUids(); },5000);
     return;
   }
   if(cpDelTimer) clearTimeout(cpDelTimer);
