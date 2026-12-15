@@ -2578,6 +2578,23 @@ input,textarea,select,option,[contenteditable=""],[contenteditable="true"],
   background:linear-gradient(150deg,#f7e6b6,#d9b15c);border-radius:9px;padding:7px 12px;text-decoration:none}
 .gate-btn[disabled]{filter:grayscale(.34) brightness(.86);cursor:default}
 .gate-err{text-align:center;word-break:keep-all}
+
+/* ── ⏳ 승인 대기 화면 ──────────────────────────────────────── */
+.gate-pend{margin-top:14px;padding:15px 15px 14px;border-radius:13px;text-align:center;
+  background:linear-gradient(165deg,rgba(232,198,106,.13),rgba(232,198,106,.04));
+  border:1px solid rgba(232,198,106,.34)}
+.gate-pend-ico{font-size:26px;line-height:1;filter:drop-shadow(0 4px 10px rgba(0,0,0,.5))}
+.gate-pend-t{display:block;margin-top:9px;font-size:13.5px;font-weight:800;color:#f6e7bd;
+  letter-spacing:-.01em;word-break:keep-all}
+.gate-pend-s{display:block;margin-top:6px;font-size:11px;line-height:1.6;font-weight:600;
+  color:#b6bdcb;word-break:keep-all}
+.gate-pend-who{margin-top:11px;padding-top:10px;border-top:1px solid rgba(232,198,106,.16)}
+.gate-pend-who b{display:block;font-size:12.5px;font-weight:800;color:#f2e4c2}
+.gate-pend-who span{display:block;margin-top:3px;font-size:10.5px;font-weight:600;color:#8f99ac;
+  word-break:break-all}
+#gp-pending{text-align:center}
+#gp-pending .gate-form{margin-top:12px}
+#gate-pout{display:block;margin:11px auto 0}
 @media (max-height:700px){
   .gate-hero{height:92px}
   .gate-card{padding:14px 18px 18px}
@@ -2619,7 +2636,8 @@ input,textarea,select,option,[contenteditable=""],[contenteditable="true"],
 .tab.tab-admin:hover{border-color:rgba(245,208,118,.3);background:rgba(245,208,118,.08)}
 .tab.hid{display:none}
 .admkpis{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
-@media (min-width:820px){.admkpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:700px){.admkpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1000px){.admkpis{grid-template-columns:repeat(5,minmax(0,1fr))}}
 .admkpi{position:relative;min-width:0;padding:13px 15px;border-radius:14px;
   background:linear-gradient(160deg,rgba(24,32,50,.86),rgba(8,12,20,.94));
   border:1px solid rgba(232,198,106,.18);
@@ -2633,6 +2651,17 @@ input,textarea,select,option,[contenteditable=""],[contenteditable="true"],
 .admkpi.gold{border-color:rgba(245,208,118,.32)}
 .admkpi.g .v{color:#8ce8bc}
 .admkpi.r .v{color:#ff9b8f}
+.admkpi.w{border-color:rgba(245,208,118,.46);background:linear-gradient(160deg,rgba(48,38,16,.9),rgba(12,10,6,.95))}
+.admkpi.w .v{color:#ffd98a}
+
+/* ⏳ 가입 승인 대기 섹션 */
+.sec.hid{display:none!important}
+.admpend{background:linear-gradient(100deg,rgba(245,208,118,.10),rgba(245,208,118,0) 62%);
+  border-radius:10px;padding-left:9px;padding-right:9px}
+.admbadge.wait{color:#ffd98a;border-color:rgba(245,208,118,.5);background:rgba(245,208,118,.13)}
+.admb.go{color:#0d1a12;border-color:#8ce8bc;
+  background:linear-gradient(150deg,#b6f2d3,#5fc79a);font-weight:900}
+.admb.go:hover{color:#0d1a12;border-color:#b6f2d3;background:linear-gradient(150deg,#d3fbe6,#75d9a9)}
 .admhead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:0 0 7px;
   border-bottom:1px solid rgba(245,208,118,.14);font-size:9.5px;font-weight:800;
   letter-spacing:.06em;color:#7f8a9e;text-transform:uppercase}
@@ -2721,7 +2750,7 @@ input,textarea,select,option,[contenteditable=""],[contenteditable="true"],
                  placeholder="비밀번호 확인" aria-label="비밀번호 확인">
           <button id="gate-signup" class="gate-btn" type="button">길드원 가입</button>
         </div>
-        <p class="gate-hint">가입하면 인증 메일이 갑니다 · <b>링크를 누르면 바로 입장</b>돼요.</p>
+        <p class="gate-hint">가입 신청 후 <b>제작자(서든어택) 승인</b>을 받으면 입장할 수 있어요.</p>
       </div>
 
       <!-- 메일 인증 대기 -->
@@ -2732,7 +2761,7 @@ input,textarea,select,option,[contenteditable=""],[contenteditable="true"],
                  autocomplete="one-time-code" placeholder="인증 코드 6자리" aria-label="인증 코드 6자리">
           <button id="gate-otp-go" class="gate-btn" type="button">코드로 인증하기</button>
         </div>
-        <p class="gate-hint">메일에 <b>6자리 코드</b>가 함께 적혀 있으면 위에 넣어 주세요.</p>
+        <p class="gate-hint">메일에 <b>6자리 코드</b>가 적혀 있으면 위에 넣어 주세요. 인증을 마쳐도 <b>제작자 승인</b> 뒤에 입장됩니다.</p>
         <button class="gate-mini" id="gate-resend" type="button">인증 메일 다시 받기</button>
       </div>
 
@@ -2756,6 +2785,23 @@ input,textarea,select,option,[contenteditable=""],[contenteditable="true"],
           <button id="gate-npw-go" class="gate-btn" type="button">비밀번호 저장</button>
         </div>
         <p class="gate-hint">저장하면 바로 포털로 들어갑니다.</p>
+      </div>
+
+      <!-- ⏳ 관리자 승인 대기 -->
+      <div class="gate-panel" id="gp-pending">
+        <div class="gate-pend">
+          <div class="gate-pend-ico" aria-hidden="true">⏳</div>
+          <b class="gate-pend-t" id="gate-pend-t">관리자 승인 대기 중입니다</b>
+          <span class="gate-pend-s" id="gate-pend-s">제작자(서든어택) 승인 후 입장할 수 있어요.</span>
+          <div class="gate-pend-who">
+            <b id="gate-pnick">—</b>
+            <span id="gate-pmail">—</span>
+          </div>
+        </div>
+        <div class="gate-form">
+          <button id="gate-recheck" class="gate-btn" type="button">승인 상태 다시 확인</button>
+        </div>
+        <button class="gate-mini" id="gate-pout" type="button">로그아웃</button>
       </div>
 
       <div class="gate-warn" id="gate-warn">
@@ -3264,6 +3310,10 @@ input,textarea,select,option,[contenteditable=""],[contenteditable="true"],
       <div class="sec-hd"><h2>👑 제작자 관리 콘솔</h2><span class="sub" id="adm-sub">관리자 전용</span></div>
       <div class="admkpis" id="adm-kpi"></div>
     </div>
+    <div class="sec hid" id="adm-pending-sec">
+      <div class="sec-hd"><h2>⏳ 가입 승인 대기</h2><span class="sub" id="adm-pend-sub">—</span></div>
+      <div class="card" id="adm-pending"></div>
+    </div>
     <div class="sec">
       <div class="sec-hd"><h2>실시간 접속 중</h2><span class="sub" id="adm-online-sub">—</span></div>
       <div class="card" id="adm-online"></div>
@@ -3271,7 +3321,7 @@ input,textarea,select,option,[contenteditable=""],[contenteditable="true"],
     <div class="sec">
       <div class="sec-hd"><h2>길드원 관리</h2><span class="sub" id="adm-mem-sub"></span></div>
       <div class="card" id="adm-members"></div>
-      <p class="tiny muted" style="margin-top:9px;line-height:1.6">차단하면 그 길드원은 로그인해도 들어올 수 없습니다(계정은 남습니다). 관리자 지정은 👑 한 번 더 누르면 확정됩니다.</p>
+      <p class="tiny muted" style="margin-top:9px;line-height:1.6">⏳ 신청한 길드원은 <b>[✅ 승인]</b> 한 번으로 바로 입장합니다(승인 전에는 포털 본문을 볼 수 없습니다). 차단하면 로그인해도 들어올 수 없고 계정은 남습니다. 관리자 지정은 👑 한 번 더 누르면 확정됩니다.</p>
     </div>
   </section>
   <!-- /v8:adminview -->
@@ -7857,13 +7907,20 @@ var SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZ
 var SITE = 'https://oyns1.github.io/senar-portal/';
 var OTP_MAX = 6;
 
-var PANELS = ['login', 'signup', 'recover', 'verify', 'newpass'];
+var PANELS = ['login', 'signup', 'recover', 'verify', 'newpass', 'pending'];
 var SUBTEXT = {
   login: '길드원 계정으로 들어와 주세요',
   signup: '인게임 닉네임으로 길드원 가입',
   recover: '가입한 이메일로 재설정 링크를 보냅니다',
   verify: '메일 인증을 기다리는 중입니다',
-  newpass: '새로 쓸 비밀번호를 정해 주세요'
+  newpass: '새로 쓸 비밀번호를 정해 주세요',
+  pending: '제작자 승인을 기다리는 중입니다'
+};
+/* 승인 대기 화면에서 이유별로 보여 줄 줄 */
+var PENDWHY = {
+  pending: '제작자(서든어택) 승인 후 입장할 수 있어요.',
+  missing: '가입 신청 정보를 아직 찾지 못했습니다 · 잠시 뒤 다시 확인해 주세요.',
+  error: '가입 정보를 확인하지 못했습니다 · 연결을 확인하고 다시 시도해 주세요.'
 };
 var TABNAME = {
   home: '홈', guildwar: '길드전', arena: '결투장', codex: '영웅 도감',
@@ -7875,8 +7932,8 @@ var V = {
   onlineN: 0, onlineList: [], presence: {},
   members: [], memErr: '', memAt: 0,
   lastRpc: 0, lastTrack: 0, tick: 0, memT: 0,
-  pending: '', degraded: false, busy: false, armed: '', armAt: 0,
-  channel: null, memFeed: null, sdkWait: 0, booted: false, synced: 0
+  pending: '', degraded: false, busy: false, armed: '', armAt: 0, pendWhy: 'pending',
+  channel: null, memFeed: null, selfFeed: null, sdkWait: 0, booted: false, synced: 0
 };
 
 /* ── 작은 도우미 ─────────────────────────────────────────────── */
@@ -7990,7 +8047,7 @@ function showPanel(name){
     if(p){ if(PANELS[i] === name) addCls(p, 'on'); else remCls(p, 'on'); }
   }
   var tabs = byId('gate-tabs');
-  if(tabs){ if(name === 'verify' || name === 'newpass') addCls(tabs, 'off'); else remCls(tabs, 'off'); }
+  if(tabs){ if(name === 'verify' || name === 'newpass' || name === 'pending') addCls(tabs, 'off'); else remCls(tabs, 'off'); }
   try{
     var all = document.querySelectorAll('.gate-tab');
     for(i = 0; i < all.length; i++){
@@ -8024,7 +8081,7 @@ function authErrText(err){
 }
 function busy(on, label){
   V.busy = !!on;
-  var ids = ['gate-login', 'gate-signup', 'gate-otp-go', 'gate-recover', 'gate-npw-go'], i;
+  var ids = ['gate-login', 'gate-signup', 'gate-otp-go', 'gate-recover', 'gate-npw-go', 'gate-recheck', 'gate-pout'], i;
   for(i = 0; i < ids.length; i++){
     var b = byId(ids[i]); if(!b) continue;
     try{
@@ -8124,14 +8181,15 @@ function enterWithSession(session){
   V.loading = true;
   loadMember(0);
 }
-function fallbackMember(){
+/* 길드원 행을 읽지 못했을 때 — 승인제이므로 승인된 것으로 넘겨짚지 않는다 */
+function fallbackMember(why){
   var u = V.user || {}, meta = u.user_metadata || {};
   var mail = u.email || '';
   var nick = String(meta.nickname || meta.name || mail.split('@')[0] || '길드원').slice(0, 14);
   V.degraded = true;
   return {
-    id: u.id, email: mail, nickname: nick, role: 'member', status: 'active',
-    current_tab: 'home', last_seen_at: null, created_at: null
+    id: u.id, email: mail, nickname: nick, role: 'member', status: 'pending',
+    current_tab: 'home', last_seen_at: null, created_at: null, __why: why || 'error'
   };
 }
 function loadMember(tries){
@@ -8139,26 +8197,116 @@ function loadMember(tries){
   var uid = V.user.id, p = null;
   try{
     p = V.sb.from('guild_members').select('*').eq('id', uid).limit(1);
-  }catch(e){ applyMember(fallbackMember()); return; }
-  if(!p || typeof p.then !== 'function'){ applyMember(fallbackMember()); return; }
+  }catch(e){ applyMember(fallbackMember('error')); return; }
+  if(!p || typeof p.then !== 'function'){ applyMember(fallbackMember('error')); return; }
   p.then(function(res){
     if(!V.user || V.user.id !== uid) return;
     var rows = (res && res.data) || [];
     if(rows.length){ applyMember(rows[0]); return; }
     if(tries < 2){ later(function(){ loadMember(tries + 1); }, 800); return; }
-    applyMember(fallbackMember());
+    applyMember(fallbackMember('missing'));
   }, function(){
+    if(!V.user || V.user.id !== uid) return;
     if(tries < 2){ later(function(){ loadMember(tries + 1); }, 800); return; }
-    applyMember(fallbackMember());
+    applyMember(fallbackMember('error'));
   });
+}
+function statusOf(row){
+  return String((row && row.status) || 'active');
 }
 function applyMember(row){
   V.loading = false;
-  V.me = row || fallbackMember();
-  if(String(V.me.status || 'active') === 'blocked'){ kickBlocked(); return; }
+  V.me = row || fallbackMember('error');
+  var st = statusOf(V.me);
+  if(st === 'blocked'){ kickBlocked(); return; }
+  if(st !== 'active'){ kickPending(V.me.__why || 'pending'); return; }
   enterPortal();
 }
+/* ⏳ 승인 대기 — 세션은 그대로 두고 본문만 막는다(관리자가 승인하면 자동 입장) */
+function kickPending(why){
+  stopPresence();
+  closeMemberFeed();
+  V.members = [];
+  V.pendWhy = why || 'pending';
+  openGate('pending');
+  txt('gate-pnick', (V.me && V.me.nickname) || '길드원');
+  txt('gate-pmail', (V.me && V.me.email) || '');
+  var s = byId('gate-pend-s');
+  if(s){ try{ s.textContent = PENDWHY[V.pendWhy] || PENDWHY.pending; }catch(e){} }
+  var t = byId('gate-pend-t');
+  if(t){ try{ t.textContent = V.pendWhy === 'pending' ? '관리자 승인 대기 중입니다' : '가입 정보를 확인하는 중입니다'; }catch(e){} }
+  gateErr('');
+  gateNote('');
+  startSelfFeed();
+}
+/* 본인 행이 active 로 바뀌면 자동 입장 — 관리자가 [✅ 승인] 을 누른 순간 */
+function startSelfFeed(){
+  if(!V.sb || !V.user || V.selfFeed) return;
+  var uid = V.user.id, ch = null;
+  try{
+    ch = V.sb.channel('byeok-me-' + uid);
+    ch.on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'guild_members',
+      filter: 'id=eq.' + uid }, function(payload){
+      var row = payload && payload['new'] ? payload['new'] : null;
+      if(!row || !V.user || String(V.user.id) !== String(uid)) return;
+      var st = statusOf(row);
+      if(st === 'active'){
+        closeSelfFeed();
+        V.me = row; V.degraded = false;
+        safeToast('승인되었습니다 · 입장합니다');
+        enterPortal();
+      } else if(st === 'blocked'){
+        closeSelfFeed();
+        V.me = row;
+        kickBlocked();
+      }
+    });
+    ch.subscribe();
+  }catch(e){ ch = null; }
+  V.selfFeed = ch;
+}
+function closeSelfFeed(){
+  var ch = V.selfFeed; V.selfFeed = null;
+  if(!ch || !V.sb) return;
+  try{ V.sb.removeChannel(ch); }catch(e){}
+}
+/* [승인 상태 다시 확인] — 지금 한 번 다시 읽어 본다 */
+function recheckMember(){
+  if(!V.sb || !V.user){ openGate('login'); return; }
+  if(V.busy) return;
+  var uid = V.user.id, p = null;
+  try{ p = V.sb.from('guild_members').select('*').eq('id', uid).limit(1); }catch(e){ p = null; }
+  if(!p || typeof p.then !== 'function'){ safeToast('연결을 확인해 주세요'); return; }
+  busy(true, '확인 중…');
+  p.then(function(res){
+    busy(false);
+    if(!V.user || String(V.user.id) !== String(uid)) return;
+    var rows = (res && res.data) || [];
+    if(!rows.length){
+      V.me = fallbackMember('missing');
+      kickPending('missing');
+      gateNote('아직 가입 정보가 없습니다 · 잠시 뒤 다시 확인해 주세요.');
+      return;
+    }
+    var row = rows[0], st = statusOf(row);
+    if(st === 'active'){
+      closeSelfFeed(); V.me = row; V.degraded = false;
+      safeToast('승인되었습니다 · 입장합니다');
+      enterPortal();
+      return;
+    }
+    if(st === 'blocked'){ V.me = row; kickBlocked(); return; }
+    V.me = row;
+    kickPending('pending');
+    gateNote('아직 승인 대기 중입니다 · 제작자 승인을 기다려 주세요.');
+  }, function(){
+    busy(false);
+    kickPending('error');
+    gateNote('확인하지 못했습니다 · 잠시 뒤 다시 시도해 주세요.');
+  });
+}
 function kickBlocked(){
+  closeSelfFeed();
   var em = (V.me && V.me.email) || '';
   V.user = null; V.me = null; V.members = [];
   V.kickMsg = '이 길드에서 차단된 계정입니다' + (em ? ' (' + em + ')' : '') + ' · 제작자에게 문의해 주세요.';
@@ -8169,6 +8317,7 @@ function kickBlocked(){
 }
 function enterPortal(){
   if(!V.me) return;
+  closeSelfFeed();
   try{ gateClose(); }catch(e){}
   paintAcct();
   syncAdminTab();
@@ -8182,6 +8331,7 @@ function enterPortal(){
 function leavePortal(silent){
   stopPresence();
   closeMemberFeed();
+  closeSelfFeed();
   V.user = null; V.me = null; V.members = []; V.memErr = ''; V.onlineN = 0; V.onlineList = [];
   V.presence = {}; V.armed = ''; V.recovering = false; V.loading = false;
   clearAcct();
@@ -8347,9 +8497,11 @@ function renderAdmin(){
   if(!adminOn()) return;
   var kpi = byId('adm-kpi');
   var members = V.members || [];
-  var i, blocked = 0, day = 0;
+  var i, blocked = 0, day = 0, pend = 0, pendingRows = [];
   for(i = 0; i < members.length; i++){
-    if(String(members[i].status) === 'blocked') blocked++;
+    var st = String(members[i].status || 'active');
+    if(st === 'blocked') blocked++;
+    else if(st !== 'active'){ pend++; pendingRows.push(members[i]); }
     var t = Date.parse(members[i].last_seen_at || '');
     if(t && Date.now() - t < 86400000) day++;
   }
@@ -8361,10 +8513,14 @@ function renderAdmin(){
         '<div class="d">지금 이 순간 온라인</div></div>' +
       '<div class="admkpi"><div class="k">최근 24시간</div><div class="v">' + day + '<small>명</small></div>' +
         '<div class="d">마지막 접속 24시간 이내</div></div>' +
+      '<div class="admkpi' + (pend ? ' w' : '') + '"><div class="k">⏳ 승인 대기</div><div class="v">' + pend + '<small>명</small></div>' +
+        '<div class="d">' + (pend ? '아래에서 [✅ 승인] 을 누르면 바로 입장' : '대기 중인 신청 없음') + '</div></div>' +
       '<div class="admkpi' + (blocked ? ' r' : '') + '"><div class="k">차단 계정</div><div class="v">' + blocked + '<small>명</small></div>' +
         '<div class="d">' + (blocked ? '해제하면 바로 들어올 수 있어요' : '차단된 계정 없음') + '</div></div>';
   }
   txt('adm-sub', '제작자 전용 · ' + (V.me ? V.me.nickname : ''));
+  /* ⏳ 가입 승인 대기 — 있을 때만 맨 위에 크게 */
+  renderPending(pendingRows);
   /* 실시간 접속 목록 */
   var box = byId('adm-online');
   if(box){
@@ -8400,7 +8556,8 @@ function renderAdmin(){
       mb.innerHTML = '<div class="admhead"><span>길드원</span><span>관리</span></div>' + members.map(function(m){
         var isMe = V.user && String(m.id) === String(V.user.id);
         var isAdm = String(m.role) === 'admin';
-        var isBlk = String(m.status) === 'blocked';
+        var stt = String(m.status || 'active');
+        var isBlk = stt === 'blocked', isPend = stt !== 'active' && !isBlk;
         var onl = false;
         for(var j = 0; j < V.onlineList.length; j++){ if(String(V.onlineList[j].id) === String(m.id)){ onl = true; break; } }
         var armKey = 'status:' + m.id + ':blocked';
@@ -8413,15 +8570,16 @@ function renderAdmin(){
             '<span class="admem">' + escV(m.email || '') + '</span>' +
             '<div class="admmeta">' +
               '<span class="admbadge ' + (isAdm ? 'adm' : 'mem') + '">' + (isAdm ? '👑 관리자' : '길드원') + '</span>' +
-              '<span class="admbadge ' + (isBlk ? 'blk' : 'ok') + '">' + (isBlk ? '차단' : '정상') + '</span>' +
+              '<span class="admbadge ' + (isBlk ? 'blk' : isPend ? 'wait' : 'ok') + '">' +
+                (isBlk ? '차단' : isPend ? '⏳ 승인 대기' : '정상') + '</span>' +
               (onl ? '<span class="admbadge onl">🟢 접속</span>' : '') +
               '<span class="admwhen">' + escV('접속 ' + timeText(m.last_seen_at)) + '</span>' +
             '</div>' +
           '</div>' +
           '<div class="admbtns">' +
-            '<button class="admb ' + (isBlk ? 'gold' : 'warn') + (armedStatus ? ' armed' : '') + '" type="button" ' +
+            '<button class="admb ' + (isPend ? 'go' : isBlk ? 'gold' : 'warn') + (armedStatus ? ' armed' : '') + '" type="button" ' +
               'data-adm="status" data-id="' + escV(m.id) + '" data-v="' + (isBlk ? 'active' : 'blocked') + '">' +
-              (isBlk ? '차단 해제' : (armedStatus ? '정말 차단?' : '차단')) + '</button>' +
+              (isBlk ? '차단 해제' : isPend ? '✅ 승인' : (armedStatus ? '정말 차단?' : '차단')) + '</button>' +
             '<button class="admb ' + (isAdm ? '' : 'gold') + (armedRole ? ' armed' : '') + '" type="button" ' +
               'data-adm="role" data-id="' + escV(m.id) + '" data-v="' + (isAdm ? 'member' : 'admin') + '">' +
               (isAdm ? (armedRole ? '정말 해제?' : '👑 해제') : (armedRole ? '정말 지정?' : '👑 지정')) + '</button>' +
@@ -8433,10 +8591,43 @@ function renderAdmin(){
   }
   wireAdminList();
 }
+/* ⏳ 승인 대기 섹션 — 0명이면 통째로 숨김 */
+function renderPending(rows){
+  var sec = byId('adm-pending-sec'), box = byId('adm-pending');
+  if(!sec || !box) return;
+  if(!rows.length){
+    addCls(sec, 'hid');
+    box.innerHTML = '';
+    txt('adm-pend-sub', '');
+    return;
+  }
+  remCls(sec, 'hid');
+  rows = rows.slice().sort(function(a, b){
+    return String(a.created_at || '').localeCompare(String(b.created_at || ''));
+  });
+  box.innerHTML = rows.map(function(m){
+    var armKey = 'status:' + m.id + ':blocked';
+    var armed = V.armed === armKey;
+    return '<div class="admrow admpend">' +
+      '<div class="admwho">' +
+        '<div class="admnm"><b>' + escV(m.nickname || '이름 없음') + '</b>' +
+          '<span class="admbadge wait">⏳ 승인 대기</span></div>' +
+        '<span class="admem">' + escV(m.email || '') + '</span>' +
+        '<div class="admmeta"><span class="admwhen">' + escV('신청 ' + timeText(m.created_at)) + '</span></div>' +
+      '</div>' +
+      '<div class="admbtns">' +
+        '<button class="admb go" type="button" data-adm="status" data-id="' + escV(m.id) + '" data-v="active">✅ 승인</button>' +
+        '<button class="admb warn' + (armed ? ' armed' : '') + '" type="button" data-adm="status" data-id="' + escV(m.id) + '" data-v="blocked">' +
+          (armed ? '정말 거절?' : '거절/차단') + '</button>' +
+      '</div></div>';
+  }).join('');
+  txt('adm-pend-sub', rows.length + '명 신청 · 승인하면 바로 입장합니다');
+}
 function clearAdmin(){
-  var ids = ['adm-kpi', 'adm-online', 'adm-members'], i;
+  var ids = ['adm-kpi', 'adm-online', 'adm-members', 'adm-pending'], i;
   for(i = 0; i < ids.length; i++){ var e = byId(ids[i]); if(e){ try{ e.innerHTML = ''; }catch(x){} } }
-  txt('adm-sub', ''); txt('adm-online-sub', ''); txt('adm-mem-sub', '');
+  var sec = byId('adm-pending-sec'); if(sec) addCls(sec, 'hid');
+  txt('adm-sub', ''); txt('adm-online-sub', ''); txt('adm-mem-sub', ''); txt('adm-pend-sub', '');
 }
 function refreshAdmin(force){
   if(!adminOn() || !V.sb) return;
@@ -8463,14 +8654,19 @@ function refreshAdmin(force){
   });
 }
 function wireAdminList(){
-  var box = byId('adm-members'); if(!box) return;
-  once(box, 'click', 'adm', function(ev){
-    var b = null;
-    try{ b = ev && ev.target && ev.target.closest ? ev.target.closest('[data-adm]') : null; }catch(e){ b = null; }
-    if(!b) return;
-    if(ev && ev.preventDefault) ev.preventDefault();
-    onAdminAction(b.getAttribute('data-adm'), b.getAttribute('data-id'), b.getAttribute('data-v') || '', b);
-  });
+  var boxes = ['adm-members', 'adm-pending'], k;
+  for(k = 0; k < boxes.length; k++){
+    (function(bid){
+      var box = byId(bid); if(!box) return;
+      once(box, 'click', 'adm', function(ev){
+        var b = null;
+        try{ b = ev && ev.target && ev.target.closest ? ev.target.closest('[data-adm]') : null; }catch(e){ b = null; }
+        if(!b) return;
+        if(ev && ev.preventDefault) ev.preventDefault();
+        onAdminAction(b.getAttribute('data-adm'), b.getAttribute('data-id'), b.getAttribute('data-v') || '', b);
+      });
+    })(boxes[k]);
+  }
 }
 function onAdminAction(kind, id, v, btn){
   if(!adminOn() || !V.sb) return;
@@ -8496,7 +8692,9 @@ function runAdminAction(kind, id, v, m){
   var p = null, msg = '';
   if(kind === 'status'){
     try{ p = V.sb.rpc('admin_set_member_status', { target_id: id, new_status: v }); }catch(e){ p = null; }
-    msg = v === 'blocked' ? '차단했습니다 · ' + (m.nickname || '') : '차단을 풀었습니다 · ' + (m.nickname || '');
+    msg = v === 'blocked' ? '차단했습니다 · ' + (m.nickname || '')
+        : (String(m.status || '') === 'pending' ? '✅ 승인했습니다 · ' + (m.nickname || '') + ' 님이 입장할 수 있어요'
+                                                 : '차단을 풀었습니다 · ' + (m.nickname || ''));
   } else if(kind === 'role'){
     try{ p = V.sb.rpc('admin_set_member_role', { target_id: id, new_role: v }); }catch(e){ p = null; }
     msg = v === 'admin' ? '👑 관리자로 지정했습니다' : '관리자에서 해제했습니다';
@@ -8655,6 +8853,8 @@ function wireGate(){
   onClick(byId('gate-otp-go'), doOtp);
   onClick(byId('gate-resend'), doResend);
   onClick(byId('gate-npw-go'), doNewPass);
+  onClick(byId('gate-recheck'), recheckMember);
+  onClick(byId('gate-pout'), doLogout);
   onClick(byId('acct-out'), doLogout);
   onEnter(['gate-email', 'gate-pw'], doLogin);
   onEnter(['gate-nick', 'gate-semail', 'gate-spw', 'gate-spw2'], doSignup);
@@ -8696,6 +8896,7 @@ window.SENA_AUTH = {
   logout: doLogout, refreshAdmin: refreshAdmin, enterWith: enterWithSession,
   admin: onAdminAction, isAdmin: adminOn, panelNow: function(){ return V.panel; },
   errText: authErrText, track: trackPresence, syncPresence: syncPresence,
+  recheck: recheckMember, pending: kickPending,
   sandbox: sandboxNotice, url: SB_URL, site: SITE
 };
 
