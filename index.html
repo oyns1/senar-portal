@@ -2048,6 +2048,10 @@ h3{color:#f4e8ca}
   .ch-crest{right:34px;width:170px;height:170px}
   .ch-s{font-size:12px}
 }
+@media (max-width:759px){
+  .ch-crest{width:96px;height:96px;right:-6px;opacity:.5;color:rgba(255,230,170,.12)}
+  .ch-in{padding-right:96px}
+}
 
 /* ══════════ 10. 3열 대시보드 · 라이브 카드 ══════════ */
 .dash{gap:13px}
@@ -2157,6 +2161,16 @@ h3{color:#f4e8ca}
   .hero-halo{filter:blur(20px)}
   .hero-beams i{filter:blur(7px)}
   .hero-frame{inset:8px}
+}
+/* 태블로 폭까지: 일러스트 위 글씨 가독성을 위해 아래쪽을 진하게 깔아 준다 */
+@media (max-width:759px){
+  .hero-art-wrap::after{background:
+    linear-gradient(0deg,rgba(3,5,11,.985) 0%,rgba(3,5,11,.94) 30%,rgba(3,5,11,.72) 52%,rgba(3,5,11,.28) 74%,rgba(3,5,11,.12) 100%)}
+  .hero-art{filter:saturate(1.06) contrast(1.02) brightness(.88);background-position:56% 16%}
+  .hero-in{padding-bottom:34px}
+  .hero-art-cap{left:auto;right:16px;top:14px;bottom:auto;z-index:6}
+  .hero-art-cap span{font-size:8px}
+  .hero-art-cap b{font-size:9.5px}
 }
 @media (prefers-reduced-motion:reduce){
   .bgfx .aur,.bgfx .cinbeam,.hero-halo,.hero-art,.hero-beams i,.hero .shimmer,.bar>i::after,
