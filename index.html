@@ -352,6 +352,28 @@ h3{font-size:13.5px;font-weight:800;letter-spacing:-.02em}
 .cp-uid input::placeholder{color:#66718a;font-size:11px;letter-spacing:.01em;font-family:'Pretendard',sans-serif}
 .cp-uid .sv{font-size:9.5px;font-weight:800;color:#5cc9a7;opacity:0;transition:opacity .2s;white-space:nowrap}
 .cp-uid .sv.on{opacity:1}
+/* 계정 확인 상태 줄 — 인게임 닉네임 */
+.cp-name{display:flex;flex-wrap:wrap;align-items:center;gap:5px 7px;margin-top:8px;min-width:0}
+.cp-name:empty{display:none}
+.cpn-tag{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;
+  font-size:10.5px;font-weight:800;letter-spacing:.01em;white-space:nowrap;
+  border:1px solid transparent;line-height:1.5}
+.cpn-tag.load{color:#cbd3e2;background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.1)}
+.cpn-tag.load::after{content:'';width:8px;height:8px;border-radius:50%;
+  border:1.5px solid rgba(232,198,106,.42);border-top-color:#f2dfae;animation:cpnspin .8s linear infinite}
+@keyframes cpnspin{to{transform:rotate(360deg)}}
+.cpn-tag.ok{color:#f6e7b8;background:linear-gradient(180deg,rgba(232,198,106,.2),rgba(232,198,106,.06));
+  border-color:rgba(232,198,106,.5);box-shadow:inset 0 0 0 1px rgba(232,198,106,.12),0 2px 10px rgba(232,198,106,.1)}
+.cpn-tag.bad{color:#f3c3b8;background:rgba(196,69,58,.14);border-color:rgba(196,69,58,.4)}
+.cpn-tag.dim{color:#a9b3c4;background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.1)}
+.cpn-val{font-size:12.5px;font-weight:900;color:#fff3d0;letter-spacing:-.01em;
+  max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cpn-msg{font-size:10.5px;color:#9aa4b6;min-width:0;line-height:1.5;overflow-wrap:anywhere}
+.cpn-tm{font-size:10px;color:#8a7c55;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cpn-re{padding:2px 8px;border-radius:999px;border:1px solid rgba(232,198,106,.3);background:none;
+  color:#c9a961;font-family:'Pretendard',sans-serif;font-size:10px;font-weight:800;cursor:pointer;
+  white-space:nowrap;transition:color .16s,border-color .16s,background .16s}
+.cpn-re:hover{color:#f6e7b8;border-color:rgba(232,198,106,.6);background:rgba(232,198,106,.08)}
 .cp-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
 .cp-actions .btn{justify-content:center}
 @media (max-width:679px){.cp-actions .btn{flex:1 1 auto}}
@@ -410,6 +432,9 @@ h3{font-size:13.5px;font-weight:800;letter-spacing:-.02em}
   box-shadow:inset 0 0 0 1px rgba(232,198,106,.16),0 2px 10px rgba(232,198,106,.1)}
 .cp-chip.active .lb{color:#f9edcb}
 .cp-chip.active .nm{color:#dcc98f}
+.cp-chip .nk{font-size:10.5px;font-weight:800;color:#9fd8c2;max-width:76px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cp-chip.active .nk{color:#a9f0d3}
 .cp-chip .x{width:18px;height:18px;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
   padding:0;font-family:'Pretendard',sans-serif;font-size:11px;font-weight:800;line-height:1;cursor:pointer;
   color:#7d8798;background:rgba(255,255,255,.05);border:1px solid transparent;border-radius:50%;
@@ -436,6 +461,7 @@ h3{font-size:13.5px;font-weight:800;letter-spacing:-.02em}
 .cp-edit .btn{padding:5px 10px;font-size:10.5px;border-radius:8px}
 @media (max-width:420px){
   .cp-chip .lb{max-width:70px}
+  .cp-chip .nk{max-width:58px}
   .cp-edit input{flex:1 1 100%}
 }
 
@@ -1909,6 +1935,7 @@ function showView(v,push){
   $$('.tab').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.view===v)));
   try{ sessionStorage.setItem('sena.tab',v); }catch(e){}
   if(push!==false){ try{ history.replaceState(null,'','#'+v); }catch(e){} }
+  if(v==='coupon'&&typeof cpAutoNick==='function') cpAutoNick();
   window.scrollTo(0,0);
 }
 $$('.tab').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
@@ -3529,6 +3556,7 @@ function renderCoupon(){
   cpRenderKnownSub();
   cpRenderTally();
   cpHintDefault();
+  cpAutoNick();
   $('#cp-nocode').innerHTML=(C.noCode||[]).map(n=>'<div class="ev"><div class="ev-hd"><b>'+esc(n.name)+'</b><span class="tag">'+esc(n.cond)+'</span></div>'+
     '<div class="ev-desc">'+esc(n.note)+'</div></div>').join('');
   $('#cp-how').innerHTML='<div class="between" style="margin-bottom:8px"><b class="small" style="color:#f0dca6">입력 순서</b>'+
@@ -3569,6 +3597,187 @@ const CP_USED_ERR={24001:1,24004:1};
 const CP_DEAD_ERR={24003:1};
 let cpBusy=false,cpStop=false,cpResetArmed=false,cpSvTimer=null,cpShownUid='';
 let cpEditOpen=false,cpEditUid='',cpEditLabel='',cpDelArmed='',cpDelTimer=null;
+
+/* ── 인게임 닉네임 조회 (중계 Worker GET ?pid=) ────────────
+   senar_uid_names = { [uid]: {nick, checkedAt} } — 확인된 닉네임만 저장한다.
+   없는 회원번호·네트워크 오류는 이번 화면에서만 기억하고 캐시하지 않는다. */
+const CP_NAMES_KEY='senar_uid_names';
+const CP_NICK_DEBOUNCE=450;
+const CP_NICK_TIMEOUT=9000;
+let cpNickTimer=null,cpNickSeq=0,cpNickBusyUid='';
+let cpNickStates={};
+
+function cpLoadNames(){
+  let o=null;
+  try{ o=JSON.parse(localStorage.getItem(CP_NAMES_KEY)||'{}'); }catch(e){ o=null; }
+  return (o&&typeof o==='object'&&!Array.isArray(o))?o:{};
+}
+function cpSaveNames(o){ try{ localStorage.setItem(CP_NAMES_KEY,JSON.stringify(o)); }catch(e){} }
+function cpNickClean(v){ return String(v==null?'':v).replace(/\s+/g,' ').trim().slice(0,32); }
+function cpNickCached(uid){
+  const u=cpClean(uid);
+  if(!u) return null;
+  const it=cpLoadNames()[u];
+  if(!it||typeof it!=='object') return null;
+  const nick=cpNickClean(it.nick);
+  if(!nick) return null;
+  return {nick:nick,checkedAt:String(it.checkedAt||'')};
+}
+function cpNickRemember(uid,nick){
+  const u=cpClean(uid), n=cpNickClean(nick);
+  if(!u||!n) return;
+  const o=cpLoadNames();
+  o[u]={nick:n,checkedAt:new Date().toISOString()};
+  cpSaveNames(o);
+}
+function cpNickState(uid){
+  const u=cpClean(uid);
+  if(!u) return null;
+  return cpNickStates[u]||null;
+}
+function cpNickSet(uid,phase,msg,nick){
+  const u=cpClean(uid);
+  if(!u) return;
+  cpNickStates[u]={phase:String(phase||''),msg:String(msg||'').slice(0,90),
+    nick:String(nick||'').slice(0,32),at:Date.now()};
+}
+function cpNickFor(uid){
+  const st=cpNickState(uid);
+  if(st&&st.phase==='ok'&&st.nick) return st.nick;
+  const c=cpNickCached(uid);
+  return c?c.nick:'';
+}
+function cpNickAsLabel(nick){
+  const n=cpNickClean(nick);
+  if(!n) return '';
+  return n.length>12?n.slice(0,12):n;
+}
+/* 응답 해석 — 성공(배열 안 cid 있는 항목) / 캐릭터 없음 / 회원번호 오류 / 응답 이상 */
+function cpNickRead(raw){
+  let p=raw;
+  if(!p||typeof p!=='object') return {phase:'error',msg:''};
+  if(p.data&&typeof p.data==='object'&&p.data.success!==undefined) p=p.data;
+  const code=Number(p.errorCode||0);
+  const msg=String(p.errorMessage||p.message||'').trim();
+  if(p.success!==true){
+    if(CP_UID_ERR[code]||code===21002||/(회원번호|계정|캐릭터|프로필)/.test(msg))
+      return {phase:'missing',msg:msg||('회원번호 오류 '+code)};
+    return {phase:'error',msg:msg};
+  }
+  const rd=p.resultData;
+  const arr=Array.isArray(rd)?rd:((rd&&typeof rd==='object')?[rd]:[]);
+  for(let i=0;i<arr.length;i++){
+    const e=arr[i];
+    if(!e||typeof e!=='object'||e.cid==null||e.cid==='') continue;
+    const nick=cpNickClean(e.nickName);
+    if(!nick) continue;
+    return {phase:'ok',nick:nick,msg:''};
+  }
+  return {phase:'missing',msg:'캐릭터 없음'};
+}
+function cpNickFetch(uid,cb){
+  if(typeof fetch!=='function'){ cb({phase:'error',msg:''}); return; }
+  let settled=false;
+  const timer=setTimeout(function(){ done({phase:'error',msg:'응답 시간 초과'}); },CP_NICK_TIMEOUT);
+  function done(out){ if(settled) return; settled=true; clearTimeout(timer); cb(out); }
+  let p=null;
+  try{
+    p=fetch(CP_WORKER+'?pid='+encodeURIComponent(String(uid)),{method:'GET',mode:'cors',cache:'no-store'});
+  }catch(e){ done({phase:'error',msg:''}); return; }
+  if(!p||typeof p.then!=='function'){ done({phase:'error',msg:''}); return; }
+  p.then(function(res){
+    if(!res) return {status:0,text:''};
+    if(typeof res.text==='function') return res.text().then(function(t){ return {status:res.status||0,text:String(t==null?'':t)}; });
+    if(typeof res.json==='function') return res.json().then(function(j){ return {status:res.status||0,json:j}; });
+    return {status:res.status||0,text:''};
+  }).then(function(r){
+    if(!r){ done({phase:'error',msg:''}); return; }
+    let raw=r.json||null;
+    if(!raw){ try{ raw=JSON.parse(r.text); }catch(e){ raw=null; } }
+    if(!raw){ done({phase:'error',msg:r.status?('HTTP '+r.status):''}); return; }
+    if(r.status&&r.status>=400){ done({phase:'error',msg:'HTTP '+r.status}); return; }
+    done(cpNickRead(raw));
+  },function(){ done({phase:'error',msg:''}); });
+}
+function cpNickRun(uid,force){
+  const u=cpClean(uid);
+  if(!u||u.length<6){ cpRenderNick(); return false; }
+  if(cpBusy) return false;
+  if(cpNickBusyUid===u) return false;
+  if(!force&&cpNickCached(u)){ cpRenderNick(); return false; }
+  cpNickBusyUid=u;
+  const seq=++cpNickSeq;
+  cpNickSet(u,'loading');
+  if(u===cpUid()) cpRenderNick();
+  cpNickFetch(u,function(out){
+    if(seq===cpNickSeq) cpNickBusyUid='';
+    if(out.phase==='ok') cpNickRemember(u,out.nick);
+    /* 레이스: 응답이 오는 사이 UID가 바뀌었거나 더 새 조회가 시작됐으면 표시하지 않는다 */
+    if(u!==cpUid()){
+      if(seq===cpNickSeq) cpNickSet(u,'idle');
+      return;
+    }
+    if(seq!==cpNickSeq) return;
+    cpNickSet(u,out.phase,out.msg,out.nick);
+    cpRenderNick();
+    cpRenderUids();
+    if(out.phase==='ok'){
+      const h=$('#cp-hint');
+      if(h&&String(h.className||'').indexOf('err')>=0) cpHintDefault();
+    }
+  });
+  return true;
+}
+function cpNickSchedule(){
+  if(cpNickTimer) clearTimeout(cpNickTimer);
+  cpNickTimer=setTimeout(function(){
+    cpNickTimer=null;
+    const u=cpUid();
+    if(!u||u.length<6) return;
+    cpNickRun(u,false);
+  },CP_NICK_DEBOUNCE);
+}
+function cpAutoNick(){
+  const u=cpUid();
+  if(!u||u.length<6) return;
+  if(cpNickCached(u)){ cpRenderNick(); return; }
+  cpNickRun(u,false);
+}
+/* 계정 확인 상태 줄 HTML — 조회 중 / 확인 / 없는 회원번호 / 확인 실패 */
+function cpNickReBtn(label){
+  return '<button class="cpn-re" type="button" id="cp-name-re"'+
+    ' aria-label="인게임 닉네임 다시 확인">'+esc(label||'🔍 다시 확인')+'</button>';
+}
+function cpNickHTML(){
+  const uid=cpUid();
+  if(!uid||uid.length<6) return '';
+  const st=cpNickState(uid), c=cpNickCached(uid);
+  const phase=st?st.phase:'';
+  if(phase==='loading') return '<span class="cpn-tag load">🔍 닉네임 확인 중…</span>';
+  if(phase==='ok'||(!phase&&c)){
+    const nick=(st&&st.phase==='ok'&&st.nick)?st.nick:(c?c.nick:'');
+    const tm=(st&&st.phase==='ok'&&st.at)?cpTime(new Date(st.at).toISOString()):(c?cpTime(c.checkedAt):'');
+    return '<span class="cpn-tag ok">✅ 인게임 닉네임</span>'+
+      '<b class="cpn-val">'+esc(nick)+'</b>'+
+      (tm?'<span class="cpn-tm">'+esc(tm)+' 확인</span>':'')+cpNickReBtn();
+  }
+  if(phase==='missing')
+    return '<span class="cpn-tag bad">❌ 회원번호를 확인해 주세요</span>'+
+      (st&&st.msg?'<span class="cpn-msg">'+esc(st.msg)+'</span>':'')+cpNickReBtn();
+  if(phase==='error'){
+    /* 미니앱·미리보기 처럼 중계 서버가 막힌 환경에서는 is.gd/byeok9 안내만 남긴다 */
+    if(cpHostWarn()) return '';
+    return '<span class="cpn-tag dim">닉네임 확인 실패</span>'+
+      (st&&st.msg?'<span class="cpn-msg">'+esc(st.msg)+'</span>':'')+cpNickReBtn('다시 확인');
+  }
+  return '';
+}
+function cpRenderNick(){
+  const el=$('#cp-name');
+  if(!el) return;
+  const html=cpNickHTML();
+  if(el.innerHTML!==html) el.innerHTML=html;
+}
 
 function cpClean(v){ return String(v==null?'':v).replace(/[^0-9A-Za-z]/g,''); }
 function cpLoadUid(){ let v=''; try{ v=localStorage.getItem(CP_UID_KEY)||''; }catch(e){ v=''; } return cpClean(v); }
@@ -3622,11 +3831,14 @@ function cpFreeLabel(list){
 }
 function cpChipHTML(it,active,armed){
   const lb=it.label||'계정';
+  const nk=cpNickFor(it.uid);
+  const showNk=!!(nk&&nk!==lb);
   return '<span class="cp-chip'+(active?' active':'')+(armed?' armed':'')+'" data-cp-uid="'+esc(it.uid)+'"'+
     ' role="button" tabindex="0" aria-pressed="'+(active?'true':'false')+'"'+
-    ' aria-label="'+esc(lb+' 계정으로 전환 ('+cpShortUid(it.uid)+')')+'"'+
-    ' title="'+esc(lb+' · '+it.uid)+'">'+
+    ' aria-label="'+esc(lb+(showNk?' · '+nk:'')+' 계정으로 전환 ('+cpShortUid(it.uid)+')')+'"'+
+    ' title="'+esc(lb+' · '+it.uid+(showNk?' · '+nk:''))+'">'+
     '<b class="lb">'+esc(lb)+'</b>'+
+    (showNk?'<span class="nk">'+esc(nk)+'</span>':'')+
     '<span class="nm">('+esc(cpShortUid(it.uid))+')</span>'+
     '<button class="x" type="button" data-cp-del="'+esc(it.uid)+'"'+
       ' aria-label="'+esc(armed?lb+' 계정을 목록에서 지우기 (한 번 더)':lb+' 계정 삭제')+'"'+
@@ -3670,7 +3882,7 @@ function cpUidOpenEdit(){
   }
   const list=cpLoadUids();
   cpEditOpen=true; cpEditUid=uid;
-  cpEditLabel=cpFindLabel(list,uid)||cpNextLabel(list);
+  cpEditLabel=cpFindLabel(list,uid)||cpNickAsLabel(cpNickFor(uid))||cpNextLabel(list);
   cpRenderUidEdit();
   const inp=$('#cp-uids-label');
   if(inp&&inp.focus){ try{ inp.focus(); }catch(e){} if(inp.select){ try{ inp.select(); }catch(e){} } }
@@ -3695,7 +3907,7 @@ function cpUidSaveEdit(){
   cpStoreUids(list);
   cpEditOpen=false; cpEditUid=''; cpEditLabel='';
   cpSaveUid(uid); cpShownUid=uid;
-  cpRenderUidEdit(); cpRenderUids();
+  cpRenderUidEdit(); cpRenderUids(); cpRenderNick();
   const sv=$('#cp-sv');
   if(sv){ sv.classList.add('on'); clearTimeout(cpSvTimer); cpSvTimer=setTimeout(function(){ sv.classList.remove('on'); },1400); }
   toast(at>=0?('별명을 \''+label+'\'로 바꿨어요'):(label+' 계정을 저장했어요'));
@@ -3712,6 +3924,7 @@ function cpUidSwitch(uid){
   const sm=$('#cp-sum'); if(sm) sm.innerHTML='';
   const pg=$('#cp-prog'); if(pg) pg.innerHTML='';
   cpRenderUids(); cpRenderKnown(); cpRenderTally(); cpHintDefault();
+  cpRenderNick(); cpNickRun(u,false);
   const lb=cpFindLabel(cpLoadUids(),u);
   toast(lb?(lb+' 계정으로 바꿨어요'):'계정을 바꿨어요');
 }
@@ -3797,6 +4010,7 @@ function cpStatusHTML(C){
         '<button class="btn ghost tiny-btn" id="cp-reset" type="button" hidden>기록 지우기</button>'+
       '</div>'+
     '</div>'+
+    '<div class="cp-name" id="cp-name" aria-live="polite">'+cpNickHTML()+'</div>'+
     '<div class="cp-uids" id="cp-uids"></div>'+
     '<div id="cp-uids-edit"></div>'+
     '<div class="cp-hint" id="cp-hint"></div>'+
@@ -4001,6 +4215,13 @@ function cpRunBatch(){
   }
   if(!/^[0-9]{6,20}$/.test(uid)) cpHint('warn','회원번호는 보통 숫자입니다. 숫자가 맞는지 한 번 확인해 주세요.');
   else cpHintDefault();
+  /* 직전 닉네임 조회에서 없는 회원번호로 확인됐으면 쿠폰을 쏘지 않고 먼저 확인시킨다 */
+  const ns=cpNickState(uid);
+  if(ns&&ns.phase==='missing'){
+    cpHint('err','회원번호를 확인해 주세요. 중계 서버에서 이 회원번호의 캐릭터를 찾지 못했어요. 쿠폰은 보내지 않았어요 — 닉네임을 다시 확인하는 중이니 결과를 보고 한 번 더 눌러 주세요.');
+    cpNickRun(uid,true);
+    return;
+  }
   cpShownUid=uid;
   const T=cpTargets(uid);
   if(!T.list.length){
@@ -4090,6 +4311,14 @@ function wireCoupon(){
   document.addEventListener('click',function(e){
     const t=e.target;
     if(!t||typeof t.closest!=='function') return;
+    const nr=t.closest('#cp-name-re');
+    if(nr){
+      if(cpBusy){ toast('일괄 등록 중이에요. 끝난 뒤에 다시 확인해 주세요.'); return; }
+      const nu=cpUid();
+      if(!nu){ cpHint('err','회원번호(UID)를 먼저 입력해 주세요.'); return; }
+      cpNickRun(nu,true);
+      return;
+    }
     const ap=t.closest('[data-cp-apply]');
     if(ap){ cpApplyOne(String(ap.dataset.cpApply||''),ap); return; }
     const cx=t.closest('[data-cp-del]');
@@ -4117,6 +4346,8 @@ function wireCoupon(){
     const clean=cpClean(t.value);
     if(clean!==t.value) t.value=clean;
     cpSaveUid(clean);
+    cpRenderNick();
+    cpNickSchedule();
     if(clean!==cpShownUid){
       cpShownUid=clean;
       cpSetProgress('');
