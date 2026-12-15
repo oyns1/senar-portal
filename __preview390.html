@@ -17,7 +17,7 @@
   var H=(location.hash||'').replace('#','');
   try{ sessionStorage.setItem('sena.portal.unlocked','v1'); sessionStorage.setItem('sena.tab',H||'home'); }catch(e){}
   document.addEventListener('DOMContentLoaded',function(){
-    var f=document.getElementById('m390'); if(f) f.src='index.html'+(H?'#'+H:'');
+    var f=document.getElementById('m390'); if(f) f.src='index.html?p='+Date.now()+(H?'#'+H:'');
   });
 </script>
 <div class="row">
