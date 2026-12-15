@@ -338,11 +338,83 @@ h3{font-size:13.5px;font-weight:800;letter-spacing:-.02em}
   display:flex;align-items:center;justify-content:center;font-size:9.5px;font-weight:800;color:#f0dca6;
   border:1px solid rgba(232,198,106,.4);background:rgba(232,198,106,.08)}
 .code{font-family:'Barlow Condensed',monospace;letter-spacing:.06em}
-.code-row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05);flex-wrap:wrap}
-.code-row .st{font-size:10px;font-weight:800;padding:2px 6px;border-radius:5px}
-.code-row .st.dead{color:#e5a99f;background:rgba(196,69,58,.14)}
-.code-row .st.unknown{color:#d9c79a;background:rgba(232,198,106,.1)}
-.code-row .rw{font-size:11px;color:#a9b2c3;flex:1 1 140px;min-width:0}
+/* ── 쿠폰 · 회원번호(UID) 일괄 자동 등록 ───────────────── */
+.cp-lead{font-size:11.5px;color:#b6bfd0;line-height:1.62}
+.cp-remote{display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:680px){.cp-remote{grid-template-columns:minmax(0,250px) minmax(0,1fr);align-items:center}}
+.cp-uid{display:flex;align-items:center;gap:8px;min-width:0;background:rgba(0,0,0,.34);
+  border:1px solid rgba(232,198,106,.26);border-radius:11px;padding:8px 11px;
+  transition:border-color .16s,box-shadow .16s}
+.cp-uid:focus-within{border-color:rgba(232,198,106,.6);box-shadow:0 0 0 3px rgba(232,198,106,.09)}
+.cp-uid .lb{font-size:9.5px;font-weight:800;letter-spacing:.1em;color:#9a8552;white-space:nowrap}
+.cp-uid input{flex:1 1 auto;min-width:0;background:none;border:0;outline:0;color:var(--text);
+  font-family:'Barlow Condensed','Pretendard',sans-serif;font-size:14px;letter-spacing:.07em;padding:0}
+.cp-uid input::placeholder{color:#66718a;font-size:11px;letter-spacing:.01em;font-family:'Pretendard',sans-serif}
+.cp-uid .sv{font-size:9.5px;font-weight:800;color:#5cc9a7;opacity:0;transition:opacity .2s;white-space:nowrap}
+.cp-uid .sv.on{opacity:1}
+.cp-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+.cp-actions .btn{justify-content:center}
+@media (max-width:679px){.cp-actions .btn{flex:1 1 auto}}
+.btn[hidden]{display:none}
+.cp-hint{font-size:11px;line-height:1.58;margin-top:9px;padding:8px 11px;border-radius:10px;
+  border:1px solid transparent}
+.cp-hint:empty{display:none}
+.cp-hint b{color:#f2dfae;font-weight:800}
+.cp-hint.info{color:#bcc8da;background:rgba(255,255,255,.035);border-color:rgba(255,255,255,.085)}
+.cp-hint.warn{color:#e9d9ab;background:rgba(232,198,106,.08);border-color:rgba(232,198,106,.28)}
+.cp-hint.err{color:#ecb6ac;background:rgba(196,69,58,.11);border-color:rgba(196,69,58,.32)}
+.cp-prog{margin-top:10px}
+.cp-prog:empty{display:none}
+.cp-prog-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.cp-prog-hd .tx{font-size:11px;font-weight:800;color:#f0dca6;white-space:nowrap}
+.cp-prog-hd .code{font-size:11px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cp-bar{height:5px;border-radius:999px;background:rgba(255,255,255,.07);margin-top:6px;overflow:hidden}
+.cp-bar i{display:block;height:100%;border-radius:999px;
+  background:linear-gradient(90deg,#c9a44e,#f6e7b8);box-shadow:0 0 10px rgba(232,198,106,.5);
+  transition:width .22s ease}
+.cp-bar i.run{animation:cpbar 1.1s ease-in-out infinite}
+@keyframes cpbar{0%,100%{opacity:.55}50%{opacity:1}}
+.cp-sum{margin-top:10px;padding:9px 11px;border-radius:11px;
+  border:1px solid rgba(92,201,167,.26);background:rgba(92,201,167,.06)}
+.cp-sum:empty{display:none}
+.cp-sum-row{display:flex;flex-wrap:wrap;gap:5px 13px;align-items:baseline}
+.cp-sum .i{font-size:11.5px;font-weight:800;color:#cfe9de;white-space:nowrap}
+.cp-sum .i b{font-family:'Barlow Condensed','Pretendard',sans-serif;font-size:15px;font-weight:900;
+  margin-left:2px;letter-spacing:.02em}
+.cp-sum .i.done{color:#a9f0d3}
+.cp-sum .i.used{color:#bcd4fb}
+.cp-sum .i.dead{color:#efb4a9}
+.cp-sum .i.need{color:#e2d1a2}
+.cp-sum-tx{font-size:10.5px;color:#8f9dae;font-weight:600;margin-top:5px;line-height:1.55}
+.cp-sum-tx b{color:#cfd8e6}
+.cp-tally{font-size:10.5px;color:#818b9e;margin-top:9px;display:flex;flex-wrap:wrap;
+  gap:4px 10px;align-items:center;line-height:1.5}
+.cp-tally .k{color:#9a8552;font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:9.5px}
+.cp-tally:empty{display:none}
+
+/* 알려진 코드 한 줄 */
+.cprow{padding:9px 0;border-bottom:1px solid rgba(255,255,255,.055);min-width:0}
+.cprow:last-of-type{border-bottom:0}
+.cprow-hd{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+.cpcode{font-size:13px;font-weight:700;color:#f2e7ca;letter-spacing:.05em;
+  overflow-wrap:anywhere;min-width:0}
+.cpst{font-size:10px;font-weight:800;padding:2px 7px;border-radius:6px;white-space:nowrap;
+  border:1px solid transparent;line-height:1.5}
+.cpst.ok{color:#a9e8cd;background:rgba(92,201,167,.13);border-color:rgba(92,201,167,.34)}
+.cpst.done{color:#bdf4dc;background:rgba(92,201,167,.18);border-color:rgba(92,201,167,.46)}
+.cpst.used{color:#cbdcff;background:rgba(90,140,220,.16);border-color:rgba(110,160,235,.36)}
+.cpst.dead{color:#e8ada2;background:rgba(196,69,58,.15);border-color:rgba(196,69,58,.34)}
+.cpst.need{color:#e4d4a6;background:rgba(232,198,106,.1);border-color:rgba(232,198,106,.26)}
+.cprow-btns{margin-left:auto;display:flex;gap:5px;flex-wrap:wrap}
+.cprow-btns .btn{padding:4px 9px;font-size:10.5px;border-radius:8px}
+.cprow-rw{font-size:11.5px;color:#a9b2c3;line-height:1.58;margin-top:4px;overflow-wrap:anywhere}
+.cprow-res{font-size:10.5px;font-weight:800;margin-top:4px;line-height:1.5;overflow-wrap:anywhere}
+.cprow-res.done{color:#8fe0c0}
+.cprow-res.used{color:#a9c4f0}
+.cprow-res.dead{color:#e09b90}
+.cprow-res.need{color:#dcc78f}
+.cprow-tm{font-weight:600;color:#6f7a90;margin-left:5px;font-family:'Barlow Condensed',sans-serif;
+  letter-spacing:.04em}
 
 /* ── guild war ──────────────────────────────────────── */
 .phases{display:grid;gap:6px;margin-top:11px}
@@ -1492,7 +1564,7 @@ h3{font-size:13.5px;font-weight:800;letter-spacing:-.02em}
       <div class="card gold" id="cp-status"></div>
     </div>
     <div class="sec">
-      <div class="sec-hd"><h2>알려진 코드</h2><span class="sub">눌러서 복사 · 만료 주의</span></div>
+      <div class="sec-hd"><h2>알려진 코드</h2><span class="sub" id="cp-known-sub">눌러서 복사 · 만료 주의</span></div>
       <div class="card" id="cp-known"></div>
     </div>
     <div class="sec">
@@ -3403,15 +3475,11 @@ function renderPve(){
 function renderCoupon(){
   const C=D.coupons||{}, E=D.events||{};
   $('#cp-sub').textContent=C.checked?(C.reviewed? C.checked+' 확인 · '+C.reviewed+' 재확인':C.checked+' 확인'):'';
-  $('#cp-status').innerHTML='<div class="between" style="flex-wrap:wrap;gap:10px"><div>'+
-    '<div style="font-size:15px;font-weight:900;color:#f6e5b7">'+esc(C.status||'')+'</div>'+
-    '<div class="tiny muted" style="margin-top:6px;max-width:520px">'+esc(C.statusNote||'')+'</div></div>'+
-    '<a class="btn solid tiny-btn" href="'+esc(C.official||'')+'" target="_blank" rel="noopener">쿠폰 입력 페이지</a></div>'+
-    '<div class="hr"></div><div class="tiny muted">정리 페이지 확인 '+esc(C.checked||'')+' · 재확인 '+esc(C.reviewed||C.checked||'')+' · 출처: 카제나 쿠폰 정리 + 커뮤니티 정리 + 넷마블 쿠폰 페이지</div>';
-  $('#cp-known').innerHTML=(C.known||[]).map(k=>'<div class="code-row"><button class="btn tiny-btn" data-copy="'+esc(k.code)+'">복사</button>'+
-    '<span class="code">'+esc(k.code)+'</span><span class="st '+(k.state.indexOf('만료')>=0?'dead':'unknown')+'">'+esc(k.state)+'</span>'+
-    '<span class="rw">'+esc(k.reward)+'</span></div>').join('')+
-    '<div class="tiny muted" style="margin-top:10px">오래된 목록의 코드는 이미 만료됐을 가능성이 큽니다. 입력 전 공식 공지의 유효기간을 확인하세요.</div>';
+  $('#cp-status').innerHTML=cpStatusHTML(C);
+  $('#cp-known').innerHTML=cpKnownHTML(C);
+  cpRenderKnownSub();
+  cpRenderTally();
+  cpHintDefault();
   $('#cp-nocode').innerHTML=(C.noCode||[]).map(n=>'<div class="ev"><div class="ev-hd"><b>'+esc(n.name)+'</b><span class="tag">'+esc(n.cond)+'</span></div>'+
     '<div class="ev-desc">'+esc(n.note)+'</div></div>').join('');
   $('#cp-how').innerHTML='<div class="between" style="margin-bottom:8px"><b class="small" style="color:#f0dca6">입력 순서</b>'+
@@ -3439,6 +3507,410 @@ function renderCoupon(){
     '<div class="ev-meta" style="margin-top:7px"><span>'+esc(F.time||'')+'</span><span>'+esc(F.place||'')+'</span></div>'+
     '<div class="ev-desc" style="margin-top:7px">'+esc(F.live||'')+'</div>'+
     '<div class="tiny muted" style="margin-top:7px">'+esc(F.note||'')+'</div>';
+}
+
+/* ── 쿠폰 · 회원번호(UID) 일괄 자동 등록 ───────────────── */
+const CP_WORKER='https://odd-union-5feb.p41612343.workers.dev';
+const CP_UID_KEY='senar_uid';
+const CP_LOG_PREFIX='senar_cp_log_';
+const CP_GAP=250;
+const CP_UID_ERR={11001:1,11002:1,11003:1,11005:1,11006:1,21001:1,21002:1,21003:1,22003:1};
+const CP_USED_ERR={24001:1,24004:1};
+const CP_DEAD_ERR={24003:1};
+let cpBusy=false,cpStop=false,cpResetArmed=false,cpSvTimer=null;
+
+function cpClean(v){ return String(v==null?'':v).replace(/[^0-9A-Za-z]/g,''); }
+function cpLoadUid(){ let v=''; try{ v=localStorage.getItem(CP_UID_KEY)||''; }catch(e){ v=''; } return cpClean(v); }
+function cpSaveUid(v){ try{ localStorage.setItem(CP_UID_KEY,v); }catch(e){} }
+function cpUid(){
+  const el=$('#cp-uid');
+  const raw=(el&&el.value!=null&&el.value!=='')?el.value:cpLoadUid();
+  return cpClean(raw);
+}
+function cpLogKey(uid){ return CP_LOG_PREFIX+(uid||'none'); }
+function cpLog(uid){
+  let o=null;
+  try{ o=JSON.parse(localStorage.getItem(cpLogKey(uid))||'{}'); }catch(e){ o=null; }
+  return (o&&typeof o==='object')?o:{};
+}
+function cpSaveLog(uid,log){ try{ localStorage.setItem(cpLogKey(uid),JSON.stringify(log)); }catch(e){} }
+function cpRecord(uid,code,kind,msg,reward){
+  if(!uid||!code) return;
+  const log=cpLog(uid);
+  log[code]={s:kind,t:new Date().toISOString(),m:String(msg||'').slice(0,120),r:String(reward||'').slice(0,160)};
+  cpSaveLog(uid,log);
+}
+function cpTally(uid){
+  const log=cpLog(uid),t={done:0,used:0,dead:0,need:0};
+  Object.keys(log).forEach(function(k){ const s=log[k]&&log[k].s; if(t[s]!==undefined) t[s]++; });
+  t.all=t.done+t.used+t.dead+t.need; return t;
+}
+function cpTime(iso){
+  const d=new Date(iso);
+  if(!d||isNaN(d.getTime())) return '';
+  const k=new Date(d.getTime()+9*3600000);
+  const p=function(n){ return (n<10?'0':'')+n; };
+  return (k.getUTCMonth()+1)+'/'+k.getUTCDate()+' '+p(k.getUTCHours())+':'+p(k.getUTCMinutes());
+}
+function cpStateOf(k,log){
+  const code=String(k.code||''),rec=log[code]||null,ds=String(k.state||'');
+  if(rec&&rec.s==='done') return {k:'done',label:'지급 완료'};
+  if(rec&&rec.s==='used') return {k:'used',label:'이미 사용'};
+  if(rec&&rec.s==='dead') return {k:'dead',label:'만료'};
+  const m=ds.match(/만료\s*\(?([^)]*)\)?/);
+  if(m) return {k:'dead',label:('만료'+(m[1]?(' '+m[1]):'')).trim()};
+  if(ds.indexOf('사용 가능')>=0) return {k:'ok',label:'사용 가능'};
+  return {k:'need',label:'확인 필요'};
+}
+function cpTargets(uid){
+  const C=D.coupons||{},log=cpLog(uid),list=[],skip=[];
+  (C.known||[]).forEach(function(k){
+    const code=String(k.code||'').trim();
+    if(!code) return;
+    const st=cpStateOf(k,log);
+    if(st.k==='done'||st.k==='used'||st.k==='dead'){ skip.push({code:code,why:st.label}); return; }
+    list.push({code:code,reward:k.reward||''});
+  });
+  return {list:list,skip:skip};
+}
+
+/* ── 화면 ─────────────────────────────────────────────── */
+function cpStatusHTML(C){
+  const uid=cpLoadUid();
+  return '<div style="min-width:0">'+
+    '<div style="font-size:15px;font-weight:900;color:#f6e5b7">'+esc(C.status||'')+'</div>'+
+    '<div class="cp-lead" style="max-width:600px;margin-top:6px">'+esc(C.statusNote||'')+'</div>'+
+    '<div class="cp-lead" style="max-width:600px;color:#9db3a7;margin-top:5px">회원번호를 넣고 한 번 누르면 확인이 필요한 코드를 0.25초 간격으로 차례로 넣어 봅니다. 이미 쓴 코드·만료된 코드는 자동으로 걸러 이 기기에 기록하고, 다음에는 건너뜁니다.</div>'+
+    '</div>'+
+    '<div class="hr"></div>'+
+    '<div class="cp-remote">'+
+      '<label class="cp-uid" for="cp-uid"><span class="lb">회원번호</span>'+
+        '<input id="cp-uid" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" enterkeyhint="done" placeholder="넷마블 회원번호(UID)" value="'+esc(uid)+'" aria-label="회원번호(UID)">'+
+        '<span class="sv" id="cp-sv">저장됨</span></label>'+
+      '<div class="cp-actions">'+
+        '<button class="btn solid tiny-btn" id="cp-bulk" type="button">⚡ 사용 가능 쿠폰 일괄 등록</button>'+
+        '<a class="btn ghost tiny-btn" href="'+esc(C.official||'')+'" target="_blank" rel="noopener">쿠폰 입력 페이지</a>'+
+        '<button class="btn ghost tiny-btn" id="cp-reset" type="button" hidden>기록 지우기</button>'+
+      '</div>'+
+    '</div>'+
+    '<div class="cp-hint" id="cp-hint"></div>'+
+    '<div class="cp-prog" id="cp-prog"></div>'+
+    '<div class="cp-sum" id="cp-sum"></div>'+
+    '<div class="cp-tally" id="cp-tally"></div>'+
+    '<div class="hr"></div><div class="tiny muted">정리 페이지 확인 '+esc(C.checked||'')+' · 재확인 '+esc(C.reviewed||C.checked||'')+' · 출처: 카제나 쿠폰 정리 + 커뮤니티 정리 + 넷마블 쿠폰 페이지</div>';
+}
+function cpKindText(k){
+  return k==='done'?'✅ 우편함 지급 완료':k==='used'?'🔁 이미 사용한 쿠폰':k==='dead'?'⛔ 만료된 쿠폰':'확인 필요';
+}
+function cpRowHTML(k,log){
+  const code=String(k.code||''),st=cpStateOf(k,log),rec=log[code]||null;
+  const rw=k.reward||(rec&&rec.r)||'';
+  let res='';
+  if(rec&&rec.s==='done') res='<div class="cprow-res done">✅ 우편함 지급 완료'+(rec.r?' · '+esc(rec.r):'')+(rec.m?' · '+esc(rec.m):'')+'<span class="cprow-tm">'+esc(cpTime(rec.t))+'</span></div>';
+  else if(rec&&rec.s==='used') res='<div class="cprow-res used">🔁 이미 사용한 쿠폰'+(rec.m?' · '+esc(rec.m):'')+'<span class="cprow-tm">'+esc(cpTime(rec.t))+'</span></div>';
+  else if(rec&&rec.s==='dead') res='<div class="cprow-res dead">⛔ 만료된 쿠폰'+(rec.m?' · '+esc(rec.m):'')+'<span class="cprow-tm">'+esc(cpTime(rec.t))+'</span></div>';
+  else if(rec&&rec.s==='need') res='<div class="cprow-res need">확인 필요'+(rec.m?' · '+esc(rec.m):'')+'<span class="cprow-tm">'+esc(cpTime(rec.t))+'</span></div>';
+  return '<div class="cprow">'+
+    '<div class="cprow-hd"><span class="code cpcode">'+esc(code)+'</span>'+
+    '<span class="cpst '+st.k+'">'+esc(st.label)+'</span>'+
+    '<span class="cprow-btns">'+
+      '<button class="btn tiny-btn" type="button" data-cp-apply="'+esc(code)+'">바로 적용</button>'+
+      '<button class="btn ghost tiny-btn" type="button" data-copy="'+esc(code)+'">복사</button>'+
+    '</span></div>'+
+    (rw?'<div class="cprow-rw">'+esc(rw)+'</div>':'')+
+    res+'</div>';
+}
+function cpKnownHTML(C){
+  const log=cpLog(cpUid());
+  return (C.known||[]).map(function(k){ return cpRowHTML(k,log); }).join('')+
+    '<div class="tiny muted" style="margin-top:10px">오래된 목록의 코드는 이미 만료됐을 가능성이 큽니다. [바로 적용]은 지금 바로 결과를 알려 주고, [복사]는 공식 페이지에 직접 넣을 때 씁니다.</div>';
+}
+function cpRenderKnown(){
+  const el=$('#cp-known');
+  if(!el) return;
+  el.innerHTML=cpKnownHTML(D.coupons||{});
+  cpRenderKnownSub();
+}
+function cpRenderKnownSub(){
+  const el=$('#cp-known-sub');
+  if(!el) return;
+  const T=cpTargets(cpUid());
+  el.textContent='대상 '+T.list.length+'개 · 건너뜀 '+T.skip.length+'개';
+}
+function cpRenderTally(){
+  const uid=cpUid(),t=cpTally(uid),el=$('#cp-tally'),rs=$('#cp-reset');
+  if(rs) rs.hidden=!(t.all>0);
+  if(!el) return;
+  if(!t.all){
+    el.innerHTML='<span>'+esc(uid?'이 회원번호로 저장된 적용 기록이 아직 없어요.':'회원번호를 넣으면 이 기기에 저장됩니다.')+'</span>';
+    return;
+  }
+  el.innerHTML='<span class="k">이 UID 기록</span>'+
+    (t.done?'<span>✅ 지급 완료 '+t.done+'</span>':'')+
+    (t.used?'<span>🔁 이미 사용 '+t.used+'</span>':'')+
+    (t.dead?'<span>⛔ 만료 '+t.dead+'</span>':'')+
+    (t.need?'<span>· 확인 필요 '+t.need+'</span>':'');
+}
+function cpHint(kind,msg){
+  const el=$('#cp-hint');
+  if(!el) return;
+  if(!msg){ el.className='cp-hint'; el.innerHTML=''; return; }
+  el.className='cp-hint '+kind;
+  el.innerHTML=msg;
+}
+function cpHostWarn(){
+  let host='';
+  try{ host=String(location.hostname||''); }catch(e){ host=''; }
+  return !!(host&&host!=='oyns1.github.io');
+}
+function cpHintDefault(){
+  if(cpHostWarn()){
+    cpHint('info','지금 화면(미니앱·미리보기)에서는 중계 서버 연결이 막혀 있어요. <b>is.gd/byeok9</b> 로 열면 자동 등록이 바로 됩니다. 여기서는 [복사]로 공식 쿠폰 페이지에 넣어 주세요.');
+    return;
+  }
+  cpHint('');
+}
+function cpNetHint(){
+  cpHint('warn','중계 서버에 연결하지 못했어요. 외부 링크(<b>is.gd/byeok9</b>)에서 사용하시거나, 복사 버튼으로 공식 쿠폰 페이지에 입력해 주세요.');
+}
+function cpSetProgress(i,n,code){
+  const el=$('#cp-prog');
+  if(!el) return;
+  if(!n||!code){ el.innerHTML=''; return; }
+  const pct=Math.max(0,Math.min(100,Math.round((i-1)/n*100)));
+  el.innerHTML='<div class="cp-prog-hd"><span class="tx">'+i+'/'+n+' 확인 중…</span>'+
+    '<span class="code tiny muted">'+esc(code)+'</span></div>'+
+    '<div class="cp-bar"><i class="run" style="width:'+pct+'%"></i></div>';
+}
+function cpSummaryDone(c,tried,skipped,none,reason){
+  const el=$('#cp-sum');
+  if(!el) return;
+  const items=[];
+  if(!none){
+    items.push('<span class="i done">'+(c.done?'✅':'·')+' 지급 완료 <b>'+c.done+'</b></span>');
+    items.push('<span class="i used">'+(c.used?'🔁':'·')+' 중복 <b>'+c.used+'</b></span>');
+    items.push('<span class="i dead">'+(c.dead?'⛔':'·')+' 만료 <b>'+c.dead+'</b></span>');
+    if(c.need) items.push('<span class="i need">확인 필요 <b>'+c.need+'</b></span>');
+  }
+  let tail;
+  if(none) tail='새로 확인할 코드가 없어요 — 이미 반영됐거나 만료된 코드뿐입니다.';
+  else if(reason==='uid') tail='회원번호를 확인하고 다시 눌러 주세요.';
+  else if(reason==='net') tail='연결이 막혀 일부만 확인했습니다.';
+  else if(reason==='stop') tail='중지했습니다. 남은 코드는 다음에 이어서 확인합니다.';
+  else tail='모두 확인했습니다.';
+  el.innerHTML=(items.length?'<div class="cp-sum-row">'+items.join('')+'</div>':'')+
+    '<div class="cp-sum-tx">'+(tried?('<b>'+tried+'</b>개 확인 · '):'')+
+    (skipped?('이미 반영/만료 <b>'+skipped+'</b>개 건너뜀 · '):'')+esc(tail)+'</div>';
+}
+function cpSummaryOne(out,code){
+  const el=$('#cp-sum');
+  if(!el) return;
+  el.innerHTML='<div class="cp-sum-row"><span class="i '+(out.kind==='need'?'need':out.kind)+'">'+
+    esc(cpKindText(out.kind))+(out.reward?' · '+esc(out.reward):'')+'</span></div>'+
+    '<div class="cp-sum-tx"><span class="code">'+esc(code)+'</span> 한 건만 적용했습니다.'+
+    (out.msg?' · '+esc(out.msg):'')+'</div>';
+}
+
+/* ── 중계 서버 호출 · 응답 판별 ───────────────────────── */
+function cpRewardText(p){
+  const nm=function(x){
+    if(!x) return '';
+    if(typeof x==='string') return x;
+    return String(x.name||x.itemName||x.productName||x.rewardName||x.groupName||x.title||'');
+  };
+  const one=function(x){
+    if(!x) return '';
+    if(typeof x==='string') return x;
+    const n=nm(x);
+    if(!n) return '';
+    const q=x.quantity||x.qty||x.count||'';
+    return n+(q?(' '+q+'개'):'');
+  };
+  const rd=p&&p.resultData;
+  let out=[];
+  if(Array.isArray(rd)) out=rd.map(one);
+  else if(rd&&typeof rd==='object'){
+    if(Array.isArray(rd.items)) out=rd.items.map(one);
+    else if(nm(rd)) out=[one(rd)];
+  }
+  return out.filter(function(x){ return !!x; }).slice(0,4).join(', ');
+}
+function cpInterpret(raw){
+  let p=raw;
+  if(!p||typeof p!=='object') return {kind:'net'};
+  if(p.data&&typeof p.data==='object'&&p.data.success!==undefined) p=p.data;
+  const code=Number(p.errorCode||0);
+  const msg=String(p.errorMessage||p.message||'').trim();
+  if(p.success===true||(p.success===undefined&&p.ok===true&&!code)) return {kind:'done',msg:msg,reward:cpRewardText(p)};
+  if(CP_UID_ERR[code]||/(회원번호|계정|캐릭터|프로필|로그인|아이디)/.test(msg)) return {kind:'uid',msg:msg||('회원번호 오류 '+code)};
+  if(CP_USED_ERR[code]||/(이미|중복|사용한|사용 완료|already|used|exceed|초과)/i.test(msg)) return {kind:'used',msg:msg||('기사용 '+code)};
+  if(CP_DEAD_ERR[code]||/(만료|기간|종료|expired)/i.test(msg)) return {kind:'dead',msg:msg||('만료 '+code)};
+  return {kind:'need',msg:(msg||'확인 필요')+(code?(' ('+code+')'):'')};
+}
+function cpPost(uid,code,cb){
+  if(typeof fetch!=='function'){ cb({kind:'net'}); return; }
+  let settled=false;
+  const timer=setTimeout(function(){ done({kind:'net',timeout:true}); },15000);
+  function done(out){
+    if(settled) return;
+    settled=true;
+    clearTimeout(timer);
+    cb(out);
+  }
+  let p=null;
+  try{
+    p=fetch(CP_WORKER,{method:'POST',mode:'cors',cache:'no-store',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({pid:String(uid),couponCode:String(code)})});
+  }catch(e){ done({kind:'net'}); return; }
+  if(!p||typeof p.then!=='function'){ done({kind:'net'}); return; }
+  p.then(function(res){
+    if(!res) return {status:0,text:''};
+    if(typeof res.text==='function') return res.text().then(function(t){ return {status:res.status||0,text:String(t==null?'':t)}; });
+    if(typeof res.json==='function') return res.json().then(function(j){ return {status:res.status||0,json:j}; });
+    return {status:res.status||0,text:''};
+  }).then(function(r){
+    if(!r){ done({kind:'net'}); return; }
+    let raw=r.json||null;
+    if(!raw){ try{ raw=JSON.parse(r.text); }catch(e){ raw=null; } }
+    if(!raw){ done({kind:'net',status:r.status}); return; }
+    if(r.status&&r.status>=400){ done({kind:'net',status:r.status}); return; }
+    done(cpInterpret(raw));
+  },function(){ done({kind:'net'}); });
+}
+
+/* ── 일괄 등록 · 개별 적용 ───────────────────────────── */
+function cpSetBulkLabel(busy){
+  const b=$('#cp-bulk');
+  if(!b) return;
+  b.textContent=busy?'■ 중지':'⚡ 사용 가능 쿠폰 일괄 등록';
+}
+function cpRunBatch(){
+  if(cpBusy) return;
+  const uid=cpUid();
+  if(!uid){
+    cpHint('err','회원번호(UID)를 먼저 입력해 주세요. 넷마블 계정의 회원번호입니다.');
+    const el=$('#cp-uid'); if(el&&el.focus) el.focus();
+    return;
+  }
+  if(!/^[0-9]{6,20}$/.test(uid)) cpHint('warn','회원번호는 보통 숫자입니다. 숫자가 맞는지 한 번 확인해 주세요.');
+  else cpHintDefault();
+  const T=cpTargets(uid);
+  if(!T.list.length){
+    cpSetProgress('');
+    cpSummaryDone({done:0,used:0,dead:0,need:0},0,T.skip.length,true,'');
+    return;
+  }
+  cpBusy=true; cpStop=false;
+  cpSetBulkLabel(true);
+  const counts={done:0,used:0,dead:0,need:0};
+  let i=0;
+  function finish(reason){
+    cpBusy=false;
+    cpSetBulkLabel(false);
+    cpSetProgress('');
+    cpSummaryDone(counts,i,T.skip.length,false,reason||'');
+    cpRenderKnown();
+    cpRenderTally();
+    if(reason==='net') cpNetHint();
+    if(reason==='uid'){ const el=$('#cp-uid'); if(el&&el.focus) el.focus(); }
+  }
+  function step(){
+    if(cpStop){ finish('stop'); return; }
+    if(i>=T.list.length){ finish(''); return; }
+    const code=T.list[i].code, rw=T.list[i].reward;
+    cpSetProgress(i+1,T.list.length,code);
+    cpPost(uid,code,function(out){
+      if(out.kind==='uid'){ cpHint('err','회원번호를 확인해 주세요. '+(out.msg||'')); finish('uid'); return; }
+      if(out.kind==='net'){ finish('net'); return; }
+      const kind=out.kind==='done'?'done':(out.kind==='used'?'used':(out.kind==='dead'?'dead':'need'));
+      counts[kind]++;
+      cpRecord(uid,code,kind,out.msg,out.reward||rw||'');
+      i++;
+      if(i<T.list.length) setTimeout(step,CP_GAP); else finish('');
+    });
+  }
+  step();
+}
+function cpApplyOne(code,btn){
+  if(!code) return;
+  if(cpBusy){ toast('일괄 등록 중이에요. 끝난 뒤에 하나씩 눌러 주세요.'); return; }
+  const uid=cpUid();
+  if(!uid){
+    cpHint('err','회원번호(UID)를 먼저 입력해 주세요. 넷마블 계정의 회원번호입니다.');
+    const el=$('#cp-uid'); if(el&&el.focus) el.focus();
+    return;
+  }
+  if(!/^[0-9]{6,20}$/.test(uid)) cpHint('warn','회원번호는 보통 숫자입니다. 숫자가 맞는지 한 번 확인해 주세요.');
+  else cpHintDefault();
+  let rw='';
+  ((D.coupons||{}).known||[]).forEach(function(k){ if(String(k.code)===String(code)) rw=k.reward||''; });
+  if(btn){ btn.disabled=true; btn.textContent='확인 중…'; }
+  cpPost(uid,code,function(out){
+    if(btn){ btn.disabled=false; btn.textContent='바로 적용'; }
+    if(out.kind==='net'){ cpNetHint(); toast('연결 실패 · 복사해서 공식 페이지에 넣어 주세요'); return; }
+    if(out.kind==='uid'){
+      cpHint('err','회원번호를 확인해 주세요. '+(out.msg||''));
+      const el=$('#cp-uid'); if(el&&el.focus) el.focus();
+      return;
+    }
+    cpRecord(uid,code,out.kind,out.msg,out.reward||rw||'');
+    cpRenderKnown();
+    cpRenderTally();
+    cpSummaryOne(out,code);
+    toast(cpKindText(out.kind)+(out.kind==='need'&&out.msg?(' · '+out.msg):''));
+  });
+}
+function cpReset(btn){
+  const uid=cpUid();
+  if(!uid){ cpHint('err','회원번호(UID)를 먼저 입력해 주세요.'); return; }
+  if(!cpResetArmed){
+    cpResetArmed=true;
+    if(btn) btn.textContent='정말 지우기?';
+    setTimeout(function(){ cpResetArmed=false; if(btn) btn.textContent='기록 지우기'; },4000);
+    return;
+  }
+  cpResetArmed=false;
+  if(btn) btn.textContent='기록 지우기';
+  try{ localStorage.removeItem(cpLogKey(uid)); }catch(e){}
+  cpRenderKnown(); cpRenderTally(); cpSetProgress('');
+  const el=$('#cp-sum');
+  if(el) el.innerHTML='<div class="cp-sum-tx">이 회원번호의 적용 기록을 지웠습니다. 다음 일괄 등록 때 다시 확인합니다.</div>';
+  toast('기록을 지웠어요');
+}
+function wireCoupon(){
+  document.addEventListener('click',function(e){
+    const t=e.target;
+    if(!t||typeof t.closest!=='function') return;
+    const ap=t.closest('[data-cp-apply]');
+    if(ap){ cpApplyOne(String(ap.dataset.cpApply||''),ap); return; }
+    const bulk=t.closest('#cp-bulk');
+    if(bulk){
+      if(cpBusy){ cpStop=true; bulk.textContent='중지하는 중…'; }
+      else cpRunBatch();
+      return;
+    }
+    const rs=t.closest('#cp-reset');
+    if(rs){ cpReset(rs); return; }
+  });
+  document.addEventListener('input',function(e){
+    const t=e.target;
+    if(!t||t.id!=='cp-uid') return;
+    const clean=cpClean(t.value);
+    if(clean!==t.value) t.value=clean;
+    cpSaveUid(clean);
+    const sv=$('#cp-sv');
+    if(sv){ sv.classList.add('on'); clearTimeout(cpSvTimer); cpSvTimer=setTimeout(function(){ sv.classList.remove('on'); },1400); }
+    cpRenderKnown();
+    cpRenderTally();
+  });
+  document.addEventListener('change',function(e){
+    const t=e.target;
+    if(!t||t.id!=='cp-uid') return;
+    cpRenderKnown();
+    cpRenderTally();
+    cpHintDefault();
+  });
 }
 
 /* ═══════════ 영웅 상세 ═══════════ */
@@ -4218,6 +4690,7 @@ function init(){
   renderPets();
   renderPve();
   renderCoupon();
+  wireCoupon();
   loadDeck(); renderBuilder();
   const meta=D.meta||{};
   $('#foot-meta').textContent='스냅샷 '+Object.keys(meta.snapshots||{}).map(k=>k+' '+meta.snapshots[k]).join(' · ')+' · 페이지 '+D.built+' 생성';
