@@ -14,12 +14,16 @@
 </head>
 <body>
 <script>
-  try{ sessionStorage.setItem('sena.portal.unlocked','v1'); sessionStorage.setItem('sena.tab','home'); }catch(e){}
+  var H=(location.hash||'').replace('#','');
+  try{ sessionStorage.setItem('sena.portal.unlocked','v1'); sessionStorage.setItem('sena.tab',H||'home'); }catch(e){}
+  document.addEventListener('DOMContentLoaded',function(){
+    var f=document.getElementById('m390'); if(f) f.src='index.html'+(H?'#'+H:'');
+  });
 </script>
 <div class="row">
   <div>
     <div class="cap">390 × 844</div>
-    <div class="dev"><iframe src="index.html" width="390" height="844" id="m390" allow="autoplay; encrypted-media; picture-in-picture" scrolling="no"></iframe></div>
+    <div class="dev"><iframe src="about:blank" width="390" height="844" id="m390" allow="autoplay; encrypted-media; picture-in-picture" scrolling="no"></iframe></div>
   </div>
 </div>
 </body>
