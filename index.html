@@ -69,6 +69,9 @@ body{
   color:var(--text);background:var(--bg);min-height:100vh;
   padding-bottom:calc(52px + env(safe-area-inset-bottom));
   -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  /* 한글은 단어 단위로 끊는다 — 좁은 칸에서 한 글자씩 세로로 쌓이는 것을 막는다(? 2026-12-16).
+     띄어쓰기 없는 긴 문자열(쿠폰 코드 등)은 넘칠 수 있으므로 비상 줄바꿈을 함께 둔다. */
+  word-break:keep-all;overflow-wrap:break-word;
 }
 body.lock{overflow:hidden}
 ::selection{background:rgba(232,198,106,.3);color:#fff}
@@ -548,16 +551,36 @@ h3{font-size:13.5px;font-weight:800;letter-spacing:-.02em}
 .gwcard[open]{border-color:rgba(232,198,106,.28)}
 .gwcard>summary{list-style:none;cursor:pointer;padding:12px;display:block}
 .gwcard>summary::-webkit-details-marker{display:none}
-.gw-top{display:flex;align-items:center;gap:10px}
+/* 카드 머리 — 초상화 + 제목이 한 줄, 배지는 폰에서 자기 줄로 내려간다.
+   flex-wrap 이 없으면 배지 폭에 제목이 밀려 한 글자씩 세로로 쌓인다(2026-12-16 수정). */
+.gw-top{display:flex;align-items:center;gap:9px;flex-wrap:wrap;min-width:0}
 .gw-face{display:flex;gap:3px;flex:0 0 auto}
 .gw-face .pf{width:34px;height:34px;border-radius:11px}
 .gw-face .pf>i{border-radius:9px}
-.gw-nm{display:block;font-size:12.5px;font-weight:800;letter-spacing:-.02em;color:#f1e6c9}
-.gw-meta{display:block;font-size:10.5px;color:#818b9e;margin-top:2px}
+.gw-txt{flex:1 1 132px;min-width:0}
+.gw-nm{display:block;font-size:12.5px;font-weight:800;letter-spacing:-.02em;color:#f1e6c9;
+  line-height:1.34;word-break:keep-all;overflow-wrap:anywhere}
+.gw-meta{display:block;font-size:10.5px;color:#818b9e;margin-top:2px;
+  line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
+.gw-badges{display:flex;flex-wrap:wrap;align-items:center;gap:5px;
+  flex:1 1 100%;min-width:0;max-width:100%}
+.gw-badges:empty{display:none}
+.gw-badges .hitbadge{margin-left:0}
+@media (max-width:619.9px){.gw-badges{justify-content:flex-start}}
+@media (min-width:620px){.gw-badges{flex:0 1 auto;margin-left:auto;justify-content:flex-end;order:1}
+  .gw-top .chev{order:2}}
 .hitbadge{margin-left:auto;font-size:10px;font-weight:900;padding:3px 7px;border-radius:7px;
-  color:#12161f;background:linear-gradient(150deg,#f1dca4,#d3a94f);white-space:nowrap}
+  color:#12161f;background:linear-gradient(150deg,#f1dca4,#d3a94f);white-space:nowrap;max-width:100%}
 .hitbadge.h0{color:#9aa4b6;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
-.chev{color:#6f7a90;font-size:15px;transition:transform .2s;margin-left:2px}
+/* 신뢰도 배지 — 금색 바탕에 밝은 글씨로 겹쳐 읽히지 않던 것을 배지별 어두운 바탕+밝은 글씨로 분리 */
+.hitbadge.conf{margin-left:0;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);
+  color:#dfe6f2;white-space:normal;word-break:keep-all;line-height:1.35}
+.hitbadge.conf.c-ok{color:#a9ecd2;background:rgba(92,201,167,.16);border-color:rgba(92,201,167,.5)}
+.hitbadge.conf.c-mid{color:#f4e3b3;background:rgba(240,208,90,.15);border-color:rgba(240,208,90,.45)}
+.hitbadge.conf.c-yt{color:#b8cdfb;background:rgba(107,146,224,.2);border-color:rgba(107,146,224,.55)}
+.hitbadge.conf.c-none{color:#b3bccd;background:rgba(150,160,180,.14);border-color:rgba(150,160,180,.38)}
+.hitbadge.conf.c-pet{color:#a9ecd2;background:rgba(92,201,167,.16);border-color:rgba(92,201,167,.5)}
+.chev{color:#6f7a90;font-size:15px;transition:transform .2s;margin-left:auto;flex:0 0 auto}
 .gwcard[open] .chev{transform:rotate(90deg);color:#e8c66a}
 .gwbody{padding:0 12px 14px;border-top:1px solid rgba(255,255,255,.055);margin-top:2px}
 .rdbtns{display:flex;gap:5px;flex-wrap:wrap;margin-top:4px}
@@ -636,7 +659,8 @@ h3{font-size:13.5px;font-weight:800;letter-spacing:-.02em}
 .skst .pf>i{border-radius:7px}
 .skst .who{display:flex;flex-direction:column;line-height:1.25;min-width:0}
 .skst .hname{font-size:10.5px;font-weight:800;color:#e9dfc7;white-space:nowrap}
-.skst .sname{font-size:9.5px;color:#8b95a8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:96px}
+.skst .sname{font-size:9.5px;color:#8b95a8;line-height:1.3;white-space:normal;
+  overflow-wrap:break-word}
 .slotb{display:inline-flex;align-items:center;gap:2px;font-size:9px;font-weight:800;padding:1px 4px;
   border-radius:5px;border:1px solid rgba(255,255,255,.1);color:#c7cede;white-space:nowrap}
 .slotb svg{width:8px;height:8px}
@@ -648,8 +672,11 @@ h3{font-size:13.5px;font-weight:800;letter-spacing:-.02em}
 /* ── tables ─────────────────────────────────────────── */
 .stab{width:100%;border-collapse:collapse;font-size:11px}
 .stab th{text-align:left;font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
-  color:#7d8698;padding:5px 4px;border-bottom:1px solid rgba(255,255,255,.08)}
-.stab td{padding:6px 4px;border-bottom:1px solid rgba(255,255,255,.045);vertical-align:middle;color:#b9c0cf}
+  color:#7d8698;padding:5px 4px;border-bottom:1px solid rgba(255,255,255,.08);
+  word-break:keep-all;overflow-wrap:break-word}
+.stab td{padding:6px 4px;border-bottom:1px solid rgba(255,255,255,.045);vertical-align:middle;color:#b9c0cf;
+  min-width:52px;word-break:keep-all;overflow-wrap:break-word}
+.stab td:last-child{min-width:74px}
 .stab tr:last-child td{border-bottom:0}
 .stab td.w{color:#8ce0bd;font-weight:800;font-family:'Barlow Condensed',sans-serif}
 .stab td.num{font-family:'Barlow Condensed',sans-serif;color:#c9d2e2}
@@ -741,7 +768,8 @@ h3{font-size:13.5px;font-weight:800;letter-spacing:-.02em}
 .hcard .pf.full{transition:box-shadow .18s}
 .hcard:hover .pf.full{box-shadow:0 10px 24px -12px rgba(232,198,106,.55)}
 .hcard .nm{font-size:11.5px;font-weight:700;color:#e6ddc6;text-align:center;letter-spacing:-.02em;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+  overflow:hidden;word-break:keep-all}
 .hcard .sub{font-size:9.5px;color:#7883a0;text-align:center;font-weight:600;white-space:nowrap;
   overflow:hidden;text-overflow:ellipsis}
 
@@ -1068,8 +1096,8 @@ h3{font-size:13.5px;font-weight:800;letter-spacing:-.02em}
 .gwu .pf>i{border-radius:9px}
 .gwu .who{min-width:0;flex:1}
 .gwu .nrow{display:flex;align-items:baseline;gap:5px;min-width:0}
-.gwu .nm{flex:1;min-width:0;font-size:10.5px;font-weight:800;color:#ece3d0;white-space:nowrap;
-  overflow:hidden;text-overflow:ellipsis;letter-spacing:-.01em}
+.gwu .nm{flex:1;min-width:0;font-size:10.5px;font-weight:800;color:#ece3d0;
+  white-space:normal;line-height:1.3;word-break:keep-all;overflow-wrap:break-word;letter-spacing:-.01em}
 .gwu .hpn{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:800;color:#a9b2c3;flex:0 0 auto}
 .gwu .pos{display:block;font-size:8.5px;font-weight:700;color:#7f8899;letter-spacing:.02em;margin-top:1px}
 .gwu .rw{font-weight:900;letter-spacing:.02em}
@@ -5246,16 +5274,18 @@ function confBadge(c){
   const k=c&&c.conf; if(!k) return '';
   const d=(c&&c.defense)||{};
   const evidence=(isDefenseCard(c)&&d.battles)? ' · '+d.battles+'판'+(d.hold!=null?' · 방어율 '+Number(d.hold).toFixed(1)+'%':''):'';
-  const st= k==='확실'? 'border-color:rgba(92,201,167,.55);color:#a9ecd2'
-        : k==='유튜브'? 'border-color:rgba(107,146,224,.6);color:#a9c2f0'
-        : k==='표본 없음'? 'border-color:rgba(150,160,180,.4);color:#a9b2c3'
-        : 'border-color:rgba(240,208,90,.5);color:#f0dca6';
+  /* 배지 바탕·글자색은 CSS 클래스(.hitbadge.conf.c-*)가 정한다 — 인라인 color 만 덮어쓰면
+     금색 바탕 위에 밝은 글씨가 겹쳐 읽히지 않는다(2026-12-16 수정). */
+  const cls= k==='확실'? 'c-ok'
+        : k==='유튜브'? 'c-yt'
+        : k==='표본 없음'? 'c-none'
+        : 'c-mid';
   const tip= k==='확실'? '실전 20판 이상 기록 또는 세나리뷰 카운터 문장으로 확인된 파훼덱'
         : k==='유튜브'? '유튜브에서 확인된 조합 — 우리 실전 표본은 아직 없음'
         : k==='표본 없음'? '실전 표본이 없거나 5판 미만 — 확정 파훼덱이 아닙니다'
         : '실전 10~19판 표본으로 확인된 파훼덱';
-  return '<span class="hitbadge" style="'+st+'" title="'+esc(tip)+'">'+esc(k)+''+
-    (evidence?'<span style="opacity:.8;font-weight:800;margin-left:4px">'+esc(evidence)+'</span>':'')+'</span>';
+  return '<span class="hitbadge conf '+cls+'" title="'+esc(tip)+'">'+esc(k)+''+
+    (evidence?'<span style="opacity:.85;font-weight:800;margin-left:4px">'+esc(evidence)+'</span>':'')+'</span>';
 }
 function cutTable(rows){
   if(!rows||!rows.length) return '';
@@ -5275,7 +5305,7 @@ function gwCard(c,i){
   const petSel=gwState.pet||'';
   const pm=petSel&&isDefenseCard(c)? petMatch(c,petSel) : 'none';
   let hitBadge=gwState.heroes.length&&isDefenseCard(c)? '<span class="hitbadge'+(hit?'':' h0')+'">'+hit+'/'+gwState.heroes.length+' 일치</span>':'';
-  if(pm==='match') hitBadge+='<span class="hitbadge" style="border-color:rgba(92,201,167,.55);color:#a9ecd2">+ 펫 일치</span>';
+  if(pm==='match') hitBadge+='<span class="hitbadge conf c-pet">+ 펫 일치</span>';
   else if(pm==='diff') hitBadge+='<span class="hitbadge h0">펫 다름 ('+esc(petOfCard(c))+')</span>';
   hitBadge+=confBadge(c);
   const rd=[1,2,3].map(r=>'<button class="rdb" data-round="'+r+'" data-cid="'+esc(c.id)+'" aria-pressed="'+inRound(r,c.id)+'">'+r+'R 담기</button>').join('');
@@ -5285,6 +5315,14 @@ function gwCard(c,i){
   if(hold) meta.push('방어율 '+hold);
   if(d.type) meta.push(d.type);
   if(d.pet) meta.push('펫 '+d.pet);
+  /* 라벨이 덱 영웅 이름을 그대로 반복하면(“기드온·카르마·아일린 (유튜브 신메타 · 12/13)”) 떼어 낸다. */
+  const labRaw=String(c.label||'').replace(/\s+/g,' ').trim();
+  const labBracket=labRaw.indexOf('(');
+  const labHead=labBracket>0? labRaw.slice(0,labBracket).trim() : labRaw;
+  const labTail=labBracket>0? labRaw.slice(labBracket).trim() : '';
+  const dupKey=(d.heroes||[]).join('·').replace(/[\s·]/g,'');
+  const lab=((labHead.replace(/[\s·]/g,'')===dupKey)? '' : labHead)+(labTail? (labHead.replace(/[\s·]/g,'')===dupKey? '' : ' ') + labTail : '');
+  const metaLine=[meta.join(' · '), lab].filter(x=>x&&String(x).trim()).join(' · ');
   const sNote=(c.sampleNote)?'<div class="tiny" style="color:#e8c98a;margin:7px 0 2px;line-height:1.5">⚑ '+esc(c.sampleNote)+'</div>':'';
   const tips=sNote+((c.tips&&c.tips.length)?'<span class="lbl">파훼 핵심</span><ul class="note-list">'+c.tips.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>':'');
 
@@ -5294,7 +5332,7 @@ function gwCard(c,i){
     return '<details class="gwcard"'+(i===0?' open':'')+'>'+
       '<summary><div class="gw-top">'+
         '<span class="gw-face">'+(a.heroes||[]).slice(0,3).map(n=>faceHTML(n,'xs',{role:false,el:false})).join('')+'</span>'+
-        '<span style="min-width:0"><span class="gw-nm">'+esc((a.heroes||[]).join(' · '))+'</span>'+
+        '<span class="gw-txt"><span class="gw-nm">'+esc((a.heroes||[]).join(' · '))+'</span>'+
           '<span class="gw-meta">'+esc(c.label||'공격 조합')+(a.formationType?' · '+esc(a.formationType):'')+(a.real?' · '+esc(a.real):'')+'</span></span>'+
         '<span class="chev">›</span></div></summary>'+
       '<div class="gwbody">'+
@@ -5314,9 +5352,10 @@ function gwCard(c,i){
   return '<details class="gwcard"'+(i===0?' open':'')+'>'+
     '<summary><div class="gw-top">'+
       '<span class="gw-face">'+(d.heroes||[]).map(n=>faceHTML(n,'xs',{role:false,el:false})).join('')+'</span>'+
-      '<span style="min-width:0"><span class="gw-nm">'+esc((d.heroes||[]).join(' · '))+'</span>'+
-        '<span class="gw-meta">'+esc(meta.join(' · '))+(c.label?' · '+esc(c.label):'')+'</span></span>'+
-      hitBadge+'<span class="chev">›</span></div>'+
+      '<span class="gw-txt"><span class="gw-nm">'+esc((d.heroes||[]).join(' · '))+'</span>'+
+        '<span class="gw-meta">'+esc(metaLine)+'</span></span>'+
+      '<span class="chev">›</span>'+
+      (hitBadge?'<span class="gw-badges">'+hitBadge+'</span>':'')+'</div>'+
       ((a.heroes&&a.heroes.length)?'<div class="gw-meta" style="margin-top:7px">파훼덱 → <b style="color:#8ce0bd">'+esc(a.heroes.join(' · '))+'</b>'+
         (a.ev?' <span class="tiny" style="color:#7883a0">'+a.ev.g+'판 '+gwPct(a.ev.r)+'</span>':'')+'</div>':'')+
     '</summary>'+
