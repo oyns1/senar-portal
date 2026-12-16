@@ -2869,11 +2869,135 @@ input,textarea,select,option,[contenteditable=""],[contenteditable="true"],
   .bg-srcrow .tt{white-space:normal}
 }
 </style>
+<style id="intro-css">
+/* ══════════════════════════════════════════════════════════════
+   BYEOK CINEMA — 인트로 오버레이 · 게이트 배경 루프 · 앰비언트 번개/불씨 VFX
+   ══════════════════════════════════════════════════════════════ */
+/* ── 로그인 게이트: 초슬림 글래스 + 천둥 성채 루프 영상이 훤히 보이는 배경 ── */
+#auth-gate{background:
+  radial-gradient(900px 560px at 50% -10%,rgba(214,168,74,.10),transparent 62%),
+  linear-gradient(180deg,rgba(3,5,10,.30) 0%,rgba(3,5,10,.05) 28%,rgba(3,5,10,.10) 62%,rgba(2,4,8,.58) 100%)}
+#auth-gate::before{opacity:.22}
+#auth-gate::after{display:none}
+.gate-glow{display:none}
+.gate-bgvid{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;
+  z-index:0;opacity:1;pointer-events:none;-webkit-user-select:none;user-select:none;
+  filter:saturate(1.12) contrast(1.05) brightness(1.08)}
+.gate-bgscrim{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(3,5,10,.24) 0%,rgba(3,5,10,.02) 22%,rgba(3,5,10,.04) 62%,rgba(2,4,8,.48) 100%)}
+/* 카드: 불투명 검정 박스·두꺼운 테두리·모서리 장식 제거 → 초슬림 투명 유리 */
+.gate-card{background:rgba(6,10,18,.16);border:1px solid rgba(240,210,140,.11);
+  -webkit-backdrop-filter:blur(2.5px) saturate(1.04);backdrop-filter:blur(2.5px) saturate(1.04);
+  box-shadow:0 26px 60px -46px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.09)}
+.gate-card::before,.gate-card::after{display:none}
+.gate-hero{display:none}
+.gate-crest{margin:0 auto 10px;background:rgba(6,10,18,.30);
+  box-shadow:0 0 0 4px rgba(5,8,14,.22),0 0 26px -8px rgba(232,198,106,.55),inset 0 0 14px rgba(232,198,106,.14)}
+.gate-logo{filter:drop-shadow(0 2px 8px rgba(0,0,0,.85)) drop-shadow(0 4px 14px rgba(232,198,106,.3))}
+.gate-kicker{color:#e2c98f;text-shadow:0 1px 6px rgba(0,0,0,.9)}
+.gate-rule{background:linear-gradient(90deg,transparent,rgba(255,231,174,.78),transparent)}
+.gate-title{filter:drop-shadow(0 2px 5px rgba(0,0,0,.95)) drop-shadow(0 0 20px rgba(255,205,110,.5))}
+.gate-latin{color:#f3dca6;text-shadow:0 1px 6px rgba(0,0,0,.92),0 0 12px rgba(0,0,0,.7)}
+.gate-sub{color:#eef2fa;text-shadow:0 1px 6px rgba(0,0,0,.95),0 0 14px rgba(0,0,0,.7);font-weight:600}
+.gate-tabs{background:rgba(4,8,16,.38);border-color:rgba(232,198,106,.24);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.gate-tab{color:#d7dfed;text-shadow:0 1px 6px rgba(0,0,0,.9)}
+.gate-tab.on{text-shadow:none}
+.gate-input{background:rgba(4,8,18,.58);border-color:rgba(232,198,106,.46);color:#fff3d6;
+  -webkit-backdrop-filter:blur(9px) saturate(1.08);backdrop-filter:blur(9px) saturate(1.08);
+  box-shadow:0 10px 26px -20px #000,inset 0 1px 0 rgba(255,255,255,.08)}
+.gate-input::placeholder{color:#b9c3d4}
+.gate-input:focus{background:rgba(4,8,18,.72);border-color:rgba(246,214,132,.85);
+  box-shadow:0 0 0 3px rgba(232,198,106,.16),0 0 22px -8px rgba(232,198,106,.8)}
+.gate-btn{box-shadow:0 14px 30px -14px rgba(0,0,0,.75),0 0 26px -8px rgba(232,198,106,.7),inset 0 1px 0 rgba(255,255,255,.55)}
+.gate-hint{color:#c3ccdb;text-shadow:0 1px 6px rgba(0,0,0,.9)}
+.gate-hint b{color:#ffe2a2}
+.gate-note{text-shadow:0 1px 6px rgba(0,0,0,.9)}
+.gate-err{text-shadow:0 1px 6px rgba(0,0,0,.9)}
+.gate-vmail{background:rgba(4,8,18,.44);border-color:rgba(232,198,106,.30);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.gate-pend{background:linear-gradient(165deg,rgba(8,12,22,.44),rgba(6,10,18,.30));
+  border-color:rgba(232,198,106,.30);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.gate-pend-s{color:#d7dfed}
+.gate-pend-who span{color:#b9c3d4}
+.gate-mini{color:#e6d2a0;text-shadow:0 1px 6px rgba(0,0,0,.9)}
+.gate-foot{color:#aab4c6;text-shadow:0 1px 6px rgba(0,0,0,.9);border-top-color:rgba(255,255,255,.12)}
+@media (max-width:640px){
+  .gate-bgvid{object-position:50% 40%}
+  .gate-bgscrim{background:linear-gradient(180deg,rgba(3,5,10,.24) 0%,rgba(3,5,10,.02) 22%,rgba(3,5,10,.04) 62%,rgba(2,4,8,.50) 100%)}
+  .gate-card{background:rgba(6,10,18,.16);
+    -webkit-backdrop-filter:blur(2.5px) saturate(1.04);backdrop-filter:blur(2.5px) saturate(1.04)}
+}
+@media (prefers-reduced-motion:reduce){.gate-bgvid{display:none}}
+
+/* ── 벽력 시네마 인트로 (로그인 직후 1회 · CSS 60fps 크로스페이드) ── */
+.bintro{position:fixed;inset:0;z-index:8000;display:flex;align-items:center;justify-content:center;
+  background:
+    radial-gradient(680px 900px at 50% 46%,rgba(46,110,220,.30),rgba(8,14,28,0) 68%),
+    radial-gradient(560px 460px at 50% 62%,rgba(232,198,106,.15),rgba(0,0,0,0) 70%),
+    #05070e;
+  opacity:0;visibility:hidden;pointer-events:none;overflow:hidden;
+  transition:opacity .8s cubic-bezier(.22,1,.36,1),visibility 0s linear .8s}
+.bintro.on{opacity:1;visibility:visible;pointer-events:auto;
+  transition:opacity .34s cubic-bezier(.22,1,.36,1),visibility 0s}
+.bintro.on.out{opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity .8s cubic-bezier(.22,1,.36,1),visibility 0s linear .8s}
+.bintro-stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.bintro-vid{height:100%;width:auto;max-width:100%;object-fit:contain;display:block;background:#05070e;
+  filter:drop-shadow(0 0 70px rgba(64,124,255,.30));
+  transform:scale(1);transform-origin:50% 50%;will-change:transform,opacity;
+  transition:transform .85s cubic-bezier(.22,1,.36,1),opacity .8s cubic-bezier(.22,1,.36,1),filter .85s ease}
+.bintro.on.out .bintro-vid{transform:scale(1.075);opacity:0;filter:blur(2px) drop-shadow(0 0 90px rgba(80,150,255,.42))}
+.bintro-vig{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,0) 56%,rgba(3,5,10,.52) 100%)}
+.bintro-skip{position:absolute;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:3;
+  display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;
+  font-family:inherit;font-size:11.5px;font-weight:800;letter-spacing:.06em;color:#e9dfc4;cursor:pointer;
+  background:rgba(8,12,22,.66);border:1px solid rgba(232,198,106,.38);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  box-shadow:0 10px 26px -14px #000,inset 0 1px 0 rgba(255,255,255,.08);
+  transition:color .2s,border-color .2s,background .2s}
+.bintro-skip:hover{color:#fff3d2;border-color:rgba(232,198,106,.72);background:rgba(16,22,38,.78)}
+.bintro-skip:active{transform:scale(.97)}
+@media (max-width:760px){
+  .bintro-vid{width:100%;height:100%;max-width:none;object-fit:cover}
+  .bintro-skip{right:16px;bottom:calc(18px + env(safe-area-inset-bottom));padding:7px 14px;font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){
+  .bintro,.bintro.on,.bintro.on.out,.bintro-vid{transition:none!important}
+}
+
+/* ── 앰비언트 번개 · 금가루/불씨 여백 VFX (콘텐츠 뒤 z-index:0) ── */
+.byeok-vfx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;
+  mix-blend-mode:screen;opacity:.92}
+@media (max-width:640px){.byeok-vfx{opacity:.76}}
+@media (prefers-reduced-motion:reduce){.byeok-vfx{display:none}}
+
+/* ── 인트로 다시 보기 (푸터 · 아주 작게) ── */
+.foot-badges{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:11px}
+.foot-badges .foot-credit{margin-top:0}
+.intro-replay{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:999px;
+  font-family:inherit;font-size:10.5px;font-weight:800;letter-spacing:.01em;color:#c9b985;cursor:pointer;
+  background:linear-gradient(180deg,rgba(120,170,255,.10),rgba(120,170,255,.03));
+  border:1px solid rgba(140,185,255,.24);line-height:1.55;
+  transition:color .2s,border-color .2s,background .2s}
+.intro-replay b{color:#9ec8ff;font-size:11px}
+.intro-replay:hover{color:#f2e2b6;border-color:rgba(232,198,106,.5);
+  background:linear-gradient(180deg,rgba(232,198,106,.12),rgba(232,198,106,.03))}
+@media (max-width:430px){.intro-replay{font-size:10px;padding:5px 10px}}
+</style>
 </head>
 <body class="lock">
 <!-- ══════════ 벽력 길드 입장 게이트 · v8 · Supabase 로그인 ══════════ -->
 <div id="auth-gate" role="dialog" aria-modal="true" aria-label="벽력 길드 포털 로그인">
   <div class="gate-glow" aria-hidden="true"></div>
+  <!-- 로그인·승인대기 화면 뒤에서 은은하게 도는 천둥 성채 루프 (gate-bg.mp4) -->
+  <video class="gate-bgvid" id="gate-bgvid" muted loop autoplay playsinline preload="auto" poster="gate-bg-poster.webp"
+         aria-hidden="true" tabindex="-1" disablepictureinpicture>
+    <source src="gate-bg.mp4" type="video/mp4">
+  </video>
+  <div class="gate-bgscrim" aria-hidden="true"></div>
   <div class="gate-wrap">
     <div class="gate-card" id="gate-card">
       <div class="gate-hero" aria-hidden="true"></div>
@@ -3052,6 +3176,7 @@ input,textarea,select,option,[contenteditable=""],[contenteditable="true"],
   <i class="v6-grid"></i><i class="v6-vign"></i>
 </div>
 <canvas id="v6-dust" class="v6-dust" aria-hidden="true"></canvas>
+<canvas id="byeok-vfx" class="byeok-vfx" aria-hidden="true"></canvas>
 
 <header class="topbar">
   <div class="topbar-in">
@@ -3528,7 +3653,10 @@ input,textarea,select,option,[contenteditable=""],[contenteditable="true"],
     <div class="wrap" style="padding:0">
       <b>세나 리버스 포털</b> · 개인용 공략 포털. 게임 이미지·상표의 권리는 Netmarble Corp. / Netmarble Nexus Inc.에 있습니다.<br>
       <span id="foot-meta"></span>
-      <div class="foot-credit"><i class="fc-gem" aria-hidden="true"></i>벽력 길드원:<b>제작자 서든어택</b></div>
+      <div class="foot-badges">
+        <div class="foot-credit"><i class="fc-gem" aria-hidden="true"></i>벽력 길드원:<b>제작자 서든어택</b></div>
+        <button class="intro-replay" id="byeok-intro-replay" type="button" title="벽력 시네마 인트로 다시 보기"><b>⚡</b> 인트로 다시 보기</button>
+      </div>
     </div>
   </footer>
 </main>
@@ -8750,7 +8878,7 @@ function startSelfFeed(){
       var st = statusOf(row);
       if(st === 'active'){
         closeSelfFeed();
-        V.me = row; V.degraded = false;
+        V.me = row; V.degraded = false; V.introForce = true;
         safeToast('승인되었습니다 · 입장합니다');
         enterPortal();
       } else if(st === 'blocked'){
@@ -8788,7 +8916,7 @@ function recheckMember(){
     }
     var row = rows[0], st = statusOf(row);
     if(st === 'active'){
-      closeSelfFeed(); V.me = row; V.degraded = false;
+      closeSelfFeed(); V.me = row; V.degraded = false; V.introForce = true;
       safeToast('승인되었습니다 · 입장합니다');
       enterPortal();
       return;
@@ -8825,13 +8953,20 @@ function enterPortal(){
   if(V.degraded) safeToast('프로필을 읽지 못해 임시로 들어왔어요');
   else safeToast('어서 오세요 · ' + (V.me.nickname || '') + ' 님');
   try{ if(typeof syncTabInd === 'function') syncTabInd(); }catch(e){}
+  try{
+    if(typeof byeokIntroShow === 'function'){
+      var __introForce = V.introForce === true; V.introForce = false;
+      byeokIntroShow(__introForce);
+    }
+  }catch(e){}
 }
 function leavePortal(silent){
   stopPresence();
   closeMemberFeed();
   closeSelfFeed();
   V.user = null; V.me = null; V.members = []; V.memErr = ''; V.onlineN = 0; V.onlineList = [];
-  V.presence = {}; V.armed = ''; V.recovering = false; V.loading = false;
+  V.presence = {}; V.armed = ''; V.recovering = false; V.loading = false; V.introForce = false;
+  try{ sessionStorage.removeItem('byeok.intro.v1'); }catch(e){}
   clearAcct();
   syncAdminTab();
   clearAdmin();
@@ -9236,7 +9371,7 @@ function doLogin(){
       return;
     }
     var s = res && res.data ? res.data.session : null;
-    if(s){ enterWithSession(s); }
+    if(s){ V.introForce = true; enterWithSession(s); }
     else { gateErr('로그인하지 못했습니다 · 다시 시도해 주세요.'); }
   }, function(err){ busy(false); gateErr(authErrText(err)); });
 }
@@ -9261,6 +9396,7 @@ function doSignup(){
     var d = (res && res.data) || {};
     V.pending = em;
     if(d.session && d.session.user){
+      V.introForce = true;
       safeToast('가입 완료 · 바로 들어갑니다');
       enterWithSession(d.session);
       return;
@@ -9299,7 +9435,7 @@ function doOtp(){
     busy(false);
     if(res && res.error){ gateErr(authErrText(res.error)); return; }
     var s = res && res.data ? res.data.session : null;
-    if(s && s.user){ enterWithSession(s); }
+    if(s && s.user){ V.introForce = true; enterWithSession(s); }
     else { gateNote('인증은 끝났어요 · 이제 로그인해 주세요.'); showPanel('login'); }
   }, function(err){ busy(false); gateErr(authErrText(err)); });
 }
@@ -9406,6 +9542,284 @@ if(document.readyState === 'loading'){
 
 })();
 
+</script>
+<!-- ══════════ 벽력 시네마 인트로 오버레이 (로그인 직후 1회 · 건너뛰기 · 4.2s 안전 타임아웃) ══════════ -->
+<div id="byeok-intro" class="bintro" aria-hidden="true">
+  <div class="bintro-stage">
+    <video class="bintro-vid" id="byeok-intro-vid" muted playsinline preload="none" poster="intro-poster.webp"
+           disablepictureinpicture aria-hidden="true" tabindex="-1">
+      <source src="intro.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="bintro-vig" aria-hidden="true"></div>
+  <button class="bintro-skip" id="byeok-intro-skip" type="button">건너뛰기</button>
+</div>
+<script id="introjs">
+/* ══════════════════════════════════════════════════════════════
+   BYEOK CINEMA JS — 시네마 인트로 · 게이트 배경 루프 제어 · 앰비언트 VFX
+   (콘텐츠 뒤 <canvas id="byeok-vfx">: 30fps 상한 · 스크롤 중 정지 · 좁은 화면 파티클 최소화 ·
+    prefers-reduced-motion 존중. 카드·글자 위에는 절대 그리지 않는다: z-index 0, pointer-events none)
+   ══════════════════════════════════════════════════════════════ */
+(function(){
+'use strict';
+function byId(id){ try{ return document.getElementById(id); }catch(e){ return null; } }
+var INTRO_KEY = 'byeok.intro.v1';
+var ov = null, vid = null, skipBtn = null, introTimer = 0, hideTimer = 0, introPlaying = false;
+var RM = false;
+try{ RM = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }catch(e){}
+
+/* ── 시네마 인트로 ─────────────────────────────────────────── */
+function introClearTimers(){
+  if(introTimer){ try{ clearTimeout(introTimer); }catch(e){} introTimer = 0; }
+  if(hideTimer){ try{ clearTimeout(hideTimer); }catch(e){} hideTimer = 0; }
+}
+function introDismiss(){
+  if(!ov || !ov.classList || !ov.classList.contains('on')) return;
+  introClearTimers(); introPlaying = false;
+  try{ if(vid && typeof vid.pause === 'function') vid.pause(); }catch(e){}
+  try{ ov.classList.add('out'); }catch(e){}
+  /* CSS 크로스페이드(.8s)가 끝난 뒤 완전히 숨긴다 — 라이브 포털 위로 매끄럽게 디졸브 */
+  hideTimer = setTimeout(function(){
+    try{ ov.classList.remove('on'); ov.classList.remove('out'); ov.setAttribute('aria-hidden', 'true'); }catch(e){}
+    hideTimer = 0;
+  }, 860);
+}
+function introShow(force){
+  ov = ov || byId('byeok-intro'); vid = vid || byId('byeok-intro-vid');
+  if(!ov || !vid) return;
+  if(RM && !force){ try{ sessionStorage.setItem(INTRO_KEY, '1'); }catch(e){} return; }
+  try{ if(!force && sessionStorage.getItem(INTRO_KEY) === '1') return; }catch(e){}
+  try{ sessionStorage.setItem(INTRO_KEY, '1'); }catch(e){}
+  introClearTimers();
+  try{ ov.classList.remove('out'); ov.classList.add('on'); ov.setAttribute('aria-hidden', 'false'); }catch(e){}
+  try{ if(vid.readyState === 0 && typeof vid.load === 'function') vid.load(); }catch(e){}
+  try{ vid.currentTime = 0; }catch(e){}
+  introPlaying = true;
+  var p = null;
+  try{ p = vid.play(); }catch(e){ p = null; }
+  if(p && typeof p.then === 'function'){
+    p.then(function(){}, function(){ /* 자동재생 제한 → 잠깐 뒤 닫아 포털을 막지 않는다 */
+      if(introPlaying) setTimeout(function(){ if(introPlaying) introDismiss(); }, 320);
+    });
+  }
+  /* 영상이 끝나지 않거나 실패해도 절대 막히지 않도록 최대 4.2초 안전 타임아웃 */
+  introTimer = setTimeout(function(){ if(introPlaying) introDismiss(); }, 4200);
+}
+window.byeokIntroShow = function(force){ try{ introShow(!!force); }catch(e){} };
+window.byeokIntroDismiss = function(){ try{ introDismiss(); }catch(e){} };
+
+/* ── 로그인 게이트 배경 루프(gate-bg.mp4) 재생 동기화 ─────── */
+function gateBgPlay(on){
+  var v = byId('gate-bgvid'); if(!v) return;
+  try{
+    if(on){ if(v.paused && typeof v.play === 'function'){ var p = v.play(); if(p && p.catch) p.catch(function(){}); } }
+    else if(v.paused === false && typeof v.pause === 'function'){ v.pause(); }
+  }catch(e){}
+}
+function gateVisible(){
+  var g = byId('auth-gate');
+  return !!(g && g.classList && !g.classList.contains('off'));
+}
+function hookGateBg(){
+  /* v8 게이트는 IIFE 안에 있어 직접 못 건드린다 → #auth-gate 의 class(off) 변화를 본다 */
+  var g = byId('auth-gate');
+  if(g && typeof MutationObserver === 'function'){
+    try{
+      var mo = new MutationObserver(function(){ gateBgPlay(gateVisible()); });
+      mo.observe(g, { attributes: true, attributeFilter: ['class'] });
+    }catch(e){}
+  }
+  /* 백업 폴링(아주 가벼움): 게이트가 보일 때만 재생, 숨으면 정지 */
+  try{ setInterval(function(){ gateBgPlay(gateVisible()); }, 1200); }catch(e){}
+  gateBgPlay(gateVisible());
+}
+
+function introWire(){
+  ov = byId('byeok-intro'); vid = byId('byeok-intro-vid'); skipBtn = byId('byeok-intro-skip');
+  if(skipBtn && skipBtn.addEventListener){
+    skipBtn.addEventListener('click', function(ev){ if(ev && ev.preventDefault) ev.preventDefault(); introDismiss(); });
+  }
+  var rp = byId('byeok-intro-replay');
+  if(rp && rp.addEventListener){
+    rp.addEventListener('click', function(ev){ if(ev && ev.preventDefault) ev.preventDefault(); introShow(true); });
+  }
+  if(vid && vid.addEventListener){
+    vid.addEventListener('ended', function(){ if(introPlaying) introDismiss(); });
+    vid.addEventListener('error', function(){ if(introPlaying) introDismiss(); });
+  }
+  hookGateBg();
+}
+
+/* ── 앰비언트 번개 · 금가루/불씨 VFX (여백 중심) ──────────── */
+function byeokAmbientVfx(){
+  try{
+    var cv = byId('byeok-vfx');
+    if(!cv || typeof cv.getContext !== 'function') return;
+    if(RM) return;
+    var ctx = cv.getContext('2d'); if(!ctx) return;
+    var W = 0, H = 0, dpr = 1, raf = 0, paused = false, last = 0, scrollT = 0;
+    var parts = [], bolts = [], nextBolt = 0, bolt = null, boltT = 0;
+    function ww(){ return Math.max(320, window.innerWidth || 1200); }
+    function wh(){ return Math.max(360, window.innerHeight || 800); }
+    function narrow(){ return ww() < 640; }
+    function margin(){ return Math.max(0, (ww() - 1220) / 2); }
+    function rnd(a, b){ return a + Math.random() * (b - a); }
+    function mkPart(init){
+      var m = margin();
+      var x;
+      if(m > 60 && Math.random() < 0.80){
+        /* PC 넓은 화면: 어두운 좌우 여백에 주로 드리운다 */
+        x = Math.random() < 0.5 ? rnd(4, Math.max(12, m - 8)) : rnd(W - Math.max(12, m - 8), W - 4);
+      } else if(Math.random() < 0.30){
+        /* 카드 사이 빈틈에 아주 은은하게 */
+        x = rnd(W * 0.08, W * 0.92);
+      } else {
+        x = Math.random() < 0.5 ? rnd(0, W * 0.075) : rnd(W * 0.925, W);
+      }
+      var cool = Math.random() < 0.62;
+      var edge = (m > 60 ? (x < m + 4 || x > W - m - 4) : (x < W * 0.09 || x > W * 0.91));
+      return {
+        x: x, y: init ? rnd(0, H) : H + rnd(4, 30),
+        vx: rnd(-.10, .10), vy: -rnd(.16, .55),
+        r: rnd(.7, 1.9), a: rnd(.16, .5) * (narrow() ? .60 : (edge ? 1 : .55)),
+        ph: rnd(0, 6.2832), fr: rnd(.7, 2.1), cool: cool
+      };
+    }
+    function makeBolts(){
+      var out = [], m = Math.max(70, margin());
+      for(var s = 0; s < 2; s++){
+        var left = (s === 0);
+        var x0 = left ? rnd(m * .18, m * .82) : W - rnd(m * .18, m * .82);
+        var pts = [], x = x0, y = rnd(0, H * .22);
+        pts.push([x, y]);
+        var lean = (left ? 1 : -1) * rnd(-.3, .8);
+        for(var i = 0; i < 6; i++){
+          x += rnd(-16, 16) + lean * 8;
+          y += rnd(34, 76);
+          x = Math.max(6, Math.min(W - 6, x));
+          pts.push([x, y]);
+        }
+        out.push(pts);
+      }
+      return out;
+    }
+    function size(){
+      W = ww(); H = wh();
+      dpr = narrow() ? 1 : Math.min(2, window.devicePixelRatio || 1);
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var N = narrow() ? 9 : (W < 1100 ? 16 : 26);
+      parts = [];
+      for(var i = 0; i < N; i++) parts.push(mkPart(true));
+      bolts = makeBolts();
+    }
+    function draw(t){
+      ctx.clearRect(0, 0, W, H);
+      var i, p;
+      for(i = 0; i < parts.length; i++){
+        p = parts[i];
+        p.y += p.vy; p.x += p.vx + Math.sin(t / 3600 + p.ph) * .06;
+        if(p.y < -12 || p.x < -14 || p.x > W + 14){ parts[i] = p = mkPart(false); }
+        var tw = .55 + .45 * Math.sin(t / 1100 + p.ph);
+        var a = p.a * tw;
+        if(a < 0.015) continue;
+        ctx.beginPath();
+        ctx.fillStyle = p.cool ? 'rgba(122,190,255,' + a.toFixed(3) + ')' : 'rgba(255,200,122,' + a.toFixed(3) + ')';
+        ctx.arc(p.x, p.y, p.r, 0, 6.2832); ctx.fill();
+        if(p.r > 1.2){
+          ctx.beginPath();
+          ctx.fillStyle = 'rgba(255,255,255,' + (a * .35).toFixed(3) + ')';
+          ctx.arc(p.x, p.y, p.r * .4, 0, 6.2832); ctx.fill();
+        }
+      }
+      /* 여백 번개: 넓은 화면의 어두운 좌우 여백에서만, 가끔 부드럽게 */
+      var m = margin();
+      if(m > 62 && bolts.length){
+        if(!bolt && t >= nextBolt){ bolt = bolts[Math.floor(Math.random() * bolts.length)]; boltT = t; }
+        if(bolt){
+          var e = (t - boltT) / 1000;
+          if(e > 0.64){ bolt = null; nextBolt = t + rnd(4200, 9000); }
+          else if(e >= 0){
+            var env = Math.exp(-e * 4.6) * (0.66 + 0.34 * Math.sin(e * 70 + 1.2));
+            if(env > 0.02){
+              var pass = [
+                { w: 14, al: .15 * env, c: 'rgba(84,152,255,' },
+                { w: 5, al: .36 * env, c: 'rgba(186,222,255,' },
+                { w: 2, al: .66 * env, c: 'rgba(255,255,255,' }
+              ];
+              ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+              for(var q = 0; q < pass.length; q++){
+                ctx.lineWidth = pass[q].w;
+                ctx.strokeStyle = pass[q].c + pass[q].al.toFixed(3) + ')';
+                ctx.beginPath();
+                for(var j = 0; j < bolt.length; j++){
+                  if(j === 0) ctx.moveTo(bolt[j][0], bolt[j][1]); else ctx.lineTo(bolt[j][0], bolt[j][1]);
+                }
+                ctx.stroke();
+              }
+              var grd = ctx.createRadialGradient(bolt[0][0], bolt[0][1], 0, bolt[0][0], bolt[0][1], m * 1.3);
+              grd.addColorStop(0, 'rgba(110,180,255,' + (0.17 * env).toFixed(3) + ')');
+              grd.addColorStop(0.5, 'rgba(232,198,106,' + (0.06 * env).toFixed(3) + ')');
+              grd.addColorStop(1, 'rgba(0,0,0,0)');
+              ctx.fillStyle = grd; ctx.fillRect(0, 0, W, H);
+            }
+          }
+        }
+      }
+    }
+    function active(){
+      try{
+        if(document.hidden) return false;
+        var iv = byId('byeok-intro');
+        if(iv && iv.classList && iv.classList.contains('on')) return false;
+        var g = byId('auth-gate');
+        if(g && g.classList && !g.classList.contains('off')) return false;
+      }catch(e){}
+      return true;
+    }
+    function frame(t){
+      raf = 0; if(paused) return;
+      if(t && last && t - last < 32){ raf = window.requestAnimationFrame(frame); return; }   /* ~30fps 상한 */
+      last = t || 0;
+      if(active()) draw(t || 0);
+      raf = window.requestAnimationFrame(frame);
+    }
+    function start(){ if(!paused && !raf && typeof window.requestAnimationFrame === 'function'){ last = 0; raf = window.requestAnimationFrame(frame); } }
+    function stopNow(){ if(raf){ window.cancelAnimationFrame(raf); raf = 0; } }
+    size();
+    nextBolt = 2600 + rnd(0, 2400);
+    draw(0);
+    if(typeof window.requestAnimationFrame !== 'function') return;
+    start();
+    if(document.addEventListener){
+      document.addEventListener('visibilitychange', function(){
+        try{
+          if(document.hidden){ paused = true; stopNow(); }
+          else if(paused){ paused = false; start(); }
+        }catch(e){}
+      }, { passive: true });
+    }
+    window.addEventListener('scroll', function(){
+      stopNow(); clearTimeout(scrollT); scrollT = setTimeout(start, 180);
+    }, { passive: true });
+    var rt = 0;
+    window.addEventListener('resize', function(){
+      clearTimeout(rt);
+      rt = setTimeout(function(){ size(); draw(900); }, 260);
+    }, { passive: true });
+  }catch(e){}
+}
+
+function boot(){
+  try{ introWire(); }catch(e){}
+  try{ byeokAmbientVfx(); }catch(e){}
+}
+if(document.readyState === 'loading'){
+  document.addEventListener('DOMContentLoaded', boot, false);
+} else {
+  boot();
+}
+})();
 </script>
 </body>
 <!-- build 2026-12-16 · 🐉 파괴신·강림 탭 (래밍 최신 공략) -->
