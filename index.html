@@ -4349,7 +4349,7 @@ function matchCount(c,picked){
   return hit;
 }
 /* 상대 펫 판정 — 카드에 적힌 방어덱 펫과 고른 펫을 맞춰 본다.
-   세나리뷰는 12/10 시뮬 표에만 방어덱 펫을 적어 두었고, 나머지 카드는 비어 있다. */
+   방어덱 펫은 12/10 시뮬 표에만 적혀 있고, 나머지 카드는 비어 있다. */
 function petOfCard(c){ return ((c.defense||{}).pet)||''; }
 function petMatch(c,pet){
   if(!pet) return 'none';
@@ -4554,7 +4554,7 @@ function wirePicker(){
 }
 
 /* ── 실전 전적 기반 파훼덱 추천 ───────────────────────────────
-   영웅 채용률 순으로 3명을 짜맞추지 않고, 세나리뷰 길드전 전적에
+   영웅 채용률 순으로 3명을 짜맞추지 않고, 길드전 실전 전적에
    실제로 기록된 3인 공격 조합만 후보로 놓고 고른다. */
 function gwKey(ns){ return ns.slice().sort().join('|'); }
 function gwRoleOf(n){ return (H[n]||{}).role||''; }
@@ -4713,7 +4713,7 @@ function formRecHTML(fr){
 
 /* ── 상대 펫 → 우리 공격 펫 추천 ───────────────────────────────
    1) 상대 방어덱·펫이 적힌 실전 기록의 공격 펫 2) 리플레이 펫 3) 카드 펫
-   4) 펫 역할로 추론 (세나리뷰 12/10: 루 81.9% · 파이크 81.8% · 연지 76.0%) */
+   4) 펫 역할로 추론 (12/10 시뮬: 루 81.9% · 파이크 81.8% · 연지 76.0%) */
 const PET_ROLE_KO={'생존':'생존·방어','화력':'화력','적중':'효과 적중(CC)','디버프':'디버프','PVE':'PVE 전용'};
 function petInfo(n){ return (D.pets||[]).filter(p=>p.name===n)[0]||null; }
 function petPickRec(dkey, pet, deck, rec){
@@ -4943,7 +4943,7 @@ function petOnlyHTML(pet){
     '<span class="rb hit">상대 펫 <b>'+esc(pet)+'</b></span><span class="rb">기록 <b>'+rows.length+'</b>건</span>'+
     '<span class="rb">방어덱 <b>'+list.length+'</b></span></div>';
   if(!list.length){
-    return head+'<div class="emptyres">'+esc(pet)+'으로 기록된 길드전 방어덱이 아직 없습니다. 세나리뷰 12/10 시뮬 표에 펫이 적힌 방어덱만 모읍니다.<br>방어 영웅을 3명 넣으면 역할·전적으로 추천합니다.</div>';
+    return head+'<div class="emptyres">'+esc(pet)+'으로 기록된 길드전 방어덱이 아직 없습니다. 12/10 시뮬 표에 펫이 적힌 방어덱만 모읍니다.<br>방어 영웅을 3명 넣으면 역할·전적으로 추천합니다.</div>';
   }
   return head+'<div class="between" style="margin-bottom:8px"><b class="small" style="color:#f0dca6">'+esc(pet)+' 펫 방어덱 · 뚫은 공격팀</b>'+
     '<span class="tiny muted">공격 성공률 높은 순</span></div>'+
@@ -5280,7 +5280,7 @@ function confBadge(c){
         : k==='유튜브'? 'c-yt'
         : k==='표본 없음'? 'c-none'
         : 'c-mid';
-  const tip= k==='확실'? '실전 20판 이상 기록 또는 세나리뷰 카운터 문장으로 확인된 파훼덱'
+  const tip= k==='확실'? '실전 20판 이상 기록 또는 카운터 문장으로 확인된 파훼덱'
         : k==='유튜브'? '유튜브에서 확인된 조합 — 우리 실전 표본은 아직 없음'
         : k==='표본 없음'? '실전 표본이 없거나 5판 미만 — 확정 파훼덱이 아닙니다'
         : '실전 10~19판 표본으로 확인된 파훼덱';
@@ -5344,7 +5344,7 @@ function gwCard(c,i){
         '</div>'+
         ((c.targets&&c.targets.length)?'<div class="side def"><h4>이 조합이 이기는 방어덱</h4><div class="tablewrap"><table class="stab"><thead><tr><th>방어덱</th><th>만남</th><th>이김</th></tr></thead><tbody>'+
           c.targets.map(t=>'<tr><td>'+esc((t.defense||[]).join(' · '))+'</td><td class="num">'+(t.n||'—')+'</td><td class="w">'+Number(t.win||0).toFixed(1)+'%</td></tr>').join('')+
-          '</tbody></table></div><div class="tiny muted" style="margin-top:6px">세나리뷰 12/10 이후 공격 파훼표. 같은 조합으로 이 방어덱들을 이겼습니다.</div></div>':'')+
+          '</tbody></table></div><div class="tiny muted" style="margin-top:6px">12/10 이후 공격 파훼표. 같은 조합으로 이 방어덱들을 이겼습니다.</div></div>':'')+
         tips+
       '</div></details>';
   }
@@ -5598,7 +5598,7 @@ function renderPets(){
     '<div class="gp">'+g.pick.map(n=>{const p=P.find(x=>x.name===n); return p?'<span class="petart sm" role="img" aria-label="'+esc(n)+'" style="--c:'+p.col+';--r:'+p.row+'"></span>':'';}).join('')+'</div>'+
     '<div class="gt">'+esc(g.note)+'</div></div></div>').join('');
   $('#pet-notes').innerHTML='<ul class="note-list">'+(D.petNotes||[]).map(n=>'<li>'+esc(n)+'</li>').join('')+'</ul>'+
-    '<div class="tiny muted" style="margin-top:9px">펫 44종은 세나리뷰 펫 데이터(4·5·6성 성장·스킬 강화 단계)를 그대로 옮겼습니다. 등급은 에픽 6 · 전설 15 · 희귀 8 · 일반 15.</div>';
+    '<div class="tiny muted" style="margin-top:9px">펫 44종은 펫 데이터(4·5·6성 성장·스킬 강화 단계)를 그대로 옮겼습니다. 등급은 에픽 6 · 전설 15 · 희귀 8 · 일반 15.</div>';
 }
 
 /* ═══════════ PVE ═══════════ */
@@ -5667,7 +5667,7 @@ function renderPve(){
   }).join('');
   $$('[data-tiert]',$('#tw-tiersw')).forEach(b=>b.addEventListener('click',()=>{ twTier=+b.dataset.tiert; renderTwTeams(); }));
   renderTwTeams();
-  $('#tw-teams-note').innerHTML='팀 카드는 senareview 총력전 상위 100명 · '+(T.teams||0)+'팀 판독에서 많이 쓰인 조합입니다. 속공은 장비를 뺀 기본값 합입니다.';
+  $('#tw-teams-note').innerHTML='팀 카드는 총력전 상위 100명 · '+(T.teams||0)+'팀 판독에서 많이 쓰인 조합입니다. 속공은 장비를 뺀 기본값 합입니다.';
   $('#tw-tips').innerHTML='<ul class="note-list">'+(T.tips||[]).map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>';
 
   const P=D.pve||{};
@@ -6695,7 +6695,7 @@ function gearSection(h){
   const order={'user':0,'meta':1,'guide':2,'default':3};
   mine.sort((a,b)=>(order[a.cat]||9)-(order[b.cat]||9));
   out+='<span class="lbl" style="margin-top:16px">추천 장비 · 반지 세팅</span>';
-  if(info.base) out+='<div class="tiny muted" style="margin:2px 0 6px">기본 스탯 — 역할별 기준값 (세나리뷰 클라 데이터)</div>'+statChips(info.base);
+  if(info.base) out+='<div class="tiny muted" style="margin:2px 0 6px">기본 스탯 — 역할별 기준값 (게임 클라 데이터)</div>'+statChips(info.base);
   out+=mine.map(gearCard).join('');
   if(live.length) out+='<span class="lbl" style="margin-top:16px">콘텐츠별 실전 세팅</span>'+live.map(gearCard).join('');
   if(info.guards&&info.guards.length){
@@ -6720,7 +6720,7 @@ function gearSection(h){
   const stale=(info.status==='review-needed');
   const cats={}; builds.forEach(b=>{cats[b.cat]=1;});
   const srcBits=[];
-  if(cats.guide) srcBits.push('세나리뷰 영웅 가이드');
+  if(cats.guide) srcBits.push('영웅 가이드');
   if(cats.meta) srcBits.push('12/10 메타 분석');
   if(cats.arena||cats.gw) srcBits.push('결투장·길드전 상위 100 실측');
   if(cats.user) srcBits.push('사용자 확인값');
@@ -6740,7 +6740,7 @@ function openPet(name){
   const dSum=sum(asDef), aSum=sum(asAtk);
   const cards=gwCounters().filter(c=>petOfCard(c)===name).slice(0,6);
   const roleTxt=p.role? (PET_ROLE_KO[p.role]||p.role) : '';
-  const gtxt={top:'길드전 최상위 (세나리뷰 12/10 기준 81.9~81.8%)',ok:'길드전 사용 가능',low:'길드전에서는 약세 (연지 76.0%)',
+  const gtxt={top:'길드전 최상위 (12/10 시뮬 기준 81.9~81.8%)',ok:'길드전 사용 가능',low:'길드전에서는 약세 (연지 76.0%)',
     '':'길드전 기록 없음 — PVE용 펫입니다'}[p.gw||'']||'';
   const body='<div class="hdetail-hd"><span class="aura" style="background:#5a4a2a"></span>'+
     '<div class="hdetail-id">'+
@@ -6757,7 +6757,7 @@ function openPet(name){
       '<div><div class="k">그때 방어 성공</div><div class="v">'+(dSum.g? gwPct(dSum.w):'—')+'</div></div>'+
       '<div><div class="k">공격 펫으로</div><div class="v">'+(aSum.g? aSum.n+'조합 '+aSum.g+'판':'기록 없음')+'</div></div>'+
       '<div><div class="k">그때 공격 성공</div><div class="v">'+(aSum.g? gwPct(aSum.w):'—')+'</div></div></div>'+
-    (PM.length? '<div class="tiny muted" style="margin-top:7px">세나리뷰 12/10 시뮬레이션 표에 펫이 적힌 방어덱·공격덱만 집계했습니다.</div>':'')+
+    (PM.length? '<div class="tiny muted" style="margin-top:7px">12/10 시뮬레이션 표에 펫이 적힌 방어덱·공격덱만 집계했습니다.</div>':'')+
     (cards.length? '<span class="lbl" style="margin-top:14px">이 펫이 적힌 방어덱</span><div class="wraprow" style="gap:5px">'+
       cards.map(c=>(c.defense.heroes||[]).map(h=>heroChip(h)).join('')).join('<span class="tiny muted" style="align-self:center">/</span>')+'</div>':'');
   $('#sheet-body').innerHTML=body+
@@ -8180,7 +8180,7 @@ function hxSk(name,pan){
       '<div><div class="nm"><span class="ty">'+esc(s.type||'스킬')+'</span>'+esc(s.name||'')+
       (cd[s.name]?'<span class="cd">쿨 '+cd[s.name]+'초</span>':'')+'</div>'+
       '<p>'+esc(s.desc||'')+'</p></div></div>';
-  }).join('')+'<div class="hx-note">문장은 세나리뷰 클라 자료·카제나 공략, 쿨타임은 세나리뷰 클라 값입니다. 위키(negi-lab) 스킬 511종과 ID로 대조했습니다.</div>';
+  }).join('')+'<div class="hx-note">문장은 게임 클라 자료·카제나 공략, 쿨타임은 게임 클라 값입니다. 위키(negi-lab) 스킬 511종과 ID로 대조했습니다.</div>';
 }
 function hxCos(name,pan){
   var X=HXN[name]||{}, cos=X.cos||[], art=X.art||[];
