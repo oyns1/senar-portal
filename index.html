@@ -2987,6 +2987,182 @@ input,textarea,select,option,[contenteditable=""],[contenteditable="true"],
   background:linear-gradient(180deg,rgba(232,198,106,.12),rgba(232,198,106,.03))}
 @media (max-width:430px){.intro-replay{font-size:10px;padding:5px 10px}}
 </style>
+<style id="scancss">
+/* ══════════════════════════════════════════════════════════════════
+   📸 상대 덱 스샷 자동 인식 · 2026-12-16
+   승인 시안: scratch/sena/gw-screenshot-scanner-v2-mockup.png
+   · 파훼덱 찾기 검색창 옆 '📸 스샷 찾기' 버튼 1개만 추가
+   · 모달: 스샷 미리보기 + 탐지 표시 → 인식된 방어팀 3명 → 추천 파훼덱 1위
+   ══════════════════════════════════════════════════════════════════ */
+.scan-row{display:flex;align-items:stretch;gap:8px}
+.scan-row .search{flex:1 1 auto;min-width:0}
+.sc-open{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  padding:0 13px;border-radius:12px;min-height:40px;font-family:inherit;font-size:12px;font-weight:800;
+  letter-spacing:-.02em;color:#fff;white-space:nowrap;cursor:pointer;
+  background:linear-gradient(135deg,#2563eb,#06b6d4);border:1px solid rgba(125,211,252,.7);
+  box-shadow:0 0 14px rgba(56,189,248,.35),inset 0 1px 0 rgba(255,255,255,.25);
+  transition:filter .16s,transform .12s}
+.sc-open:hover{filter:brightness(1.1)}
+.sc-open:active{transform:translateY(1px)}
+.sc-open:focus-visible{outline:2px solid rgba(125,211,252,.85);outline-offset:2px}
+.sc-open .sc-cam{font-size:13px;line-height:1}
+
+.sc-bg{position:fixed;inset:0;z-index:130;background:rgba(3,5,10,.8);backdrop-filter:blur(5px);
+  opacity:0;pointer-events:none;transition:opacity .2s}
+.sc-bg.on{opacity:1;pointer-events:auto}
+.sc{position:fixed;inset:0;z-index:131;display:flex;align-items:flex-end;justify-content:center;
+  padding:12px 10px calc(12px + env(safe-area-inset-bottom));
+  opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s,visibility 0s .2s}
+.sc.on{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .2s,visibility 0s}
+.sc-panel{width:100%;max-width:560px;max-height:95vh;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  background:linear-gradient(180deg,rgba(14,21,38,.99),rgba(8,11,20,.995));
+  border:1.5px solid rgba(103,215,255,.45);border-radius:18px;padding:13px 13px 15px;
+  box-shadow:0 24px 70px -18px #000,0 0 0 1px rgba(103,215,255,.08),inset 0 1px 0 rgba(255,255,255,.06)}
+@media (min-width:700px){
+  .sc{align-items:center;padding:24px}
+  .sc-panel{max-height:92vh;padding:16px 16px 18px}
+}
+.sc-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.sc-title{display:flex;align-items:center;gap:6px;font-size:14.5px;font-weight:800;color:#7dd3fc;letter-spacing:-.02em}
+.sc-title i{font-style:normal;font-size:14px}
+.sc-x{flex:0 0 auto;font-family:inherit;font-size:11.5px;font-weight:700;color:#cbd5e1;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:8px;
+  padding:5px 10px;cursor:pointer;white-space:nowrap}
+.sc-x:hover{color:#fff;border-color:rgba(125,211,252,.5)}
+
+.sc-drop{border:1.5px dashed rgba(125,211,252,.5);border-radius:13px;padding:22px 12px 20px;text-align:center;
+  background:radial-gradient(circle at 50% 0%,rgba(56,189,248,.12),rgba(56,189,248,.03) 65%);
+  cursor:pointer;transition:border-color .16s,background .16s}
+.sc-drop:hover,.sc-drop.drg{border-color:#7dd3fc;background:radial-gradient(circle at 50% 0%,rgba(56,189,248,.2),rgba(56,189,248,.05) 65%)}
+.sc-drop:focus-visible{outline:2px solid rgba(125,211,252,.8);outline-offset:2px}
+.sc-dico{font-size:26px;line-height:1;margin-bottom:8px}
+.sc-dt{font-size:13px;font-weight:800;color:#e6eefb;margin-bottom:4px}
+.sc-dd{font-size:11.5px;color:#a9b8cf;font-weight:600;margin-bottom:5px}
+.sc-dd b{color:#7dd3fc}
+.sc-dn{font-size:10px;color:#7c8aa3;line-height:1.5}
+.sc-dn b{color:#c9d6ea}
+
+.sc-prev{position:relative;display:flex;justify-content:center;border-radius:11px;overflow:hidden;
+  border:1px solid rgba(255,255,255,.16);background:#04060c;margin-bottom:12px;cursor:pointer}
+.sc-prev-in{position:relative;display:inline-block;line-height:0;max-width:100%}
+.sc-prev img{display:block;max-width:100%;max-height:230px;width:auto;height:auto;opacity:.95}
+.sc-dets{position:absolute;inset:0;pointer-events:none}
+.sc-det{position:absolute;display:block;box-sizing:border-box;border:2px solid #38bdf8;border-radius:5px;
+  box-shadow:0 0 0 1px rgba(3,7,18,.75),0 0 12px rgba(56,189,248,.85);background:rgba(56,189,248,.08)}
+.sc-det b{position:absolute;left:-2px;top:-2px;transform:translateY(-100%);background:#38bdf8;color:#04121f;
+  font-size:9px;font-weight:900;line-height:1.25;padding:1px 5px;border-radius:4px 4px 0 0}
+.sc-ptag{position:absolute;right:6px;bottom:6px;background:rgba(6,182,212,.94);color:#fff;font-size:10px;
+  font-weight:800;line-height:1.3;padding:4px 8px;border-radius:7px;box-shadow:0 4px 14px rgba(0,0,0,.5)}
+
+.sc-busy{padding:20px 8px 18px;text-align:center;color:#a9c6e6;font-size:12px;font-weight:700}
+.sc-busy .sp{display:inline-block;width:20px;height:20px;border-radius:50%;border:2.5px solid rgba(125,211,252,.25);
+  border-top-color:#38bdf8;animation:scspin .8s linear infinite;margin-bottom:9px}
+@keyframes scspin{to{transform:rotate(360deg)}}
+.sc-busy .sm{display:block;margin-top:4px;font-size:10.5px;font-weight:600;color:#7f8ea6}
+.sc-err{margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(239,68,68,.12);
+  border:1px solid rgba(248,113,113,.4);color:#fecaca;font-size:11.5px;font-weight:700;line-height:1.55}
+.sc-err b{display:block;color:#fff;font-size:12px;margin-bottom:2px}
+
+.sc-sec{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 0 8px}
+.sc-sec b{font-size:12.5px;font-weight:800;color:#e8eef8;letter-spacing:-.02em}
+.sc-sec span{font-size:10.5px;font-weight:700;color:#38bdf8;white-space:nowrap}
+.sc-hgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.sc-hcard{min-width:0;background:rgba(255,255,255,.045);border:1px solid rgba(245,196,81,.36);
+  border-radius:12px;padding:9px 6px 8px;text-align:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.sc-hava{display:flex;justify-content:center;margin-bottom:5px}
+.sc-hava .pf{width:52px;height:52px;border-radius:14px}
+.sc-hava .pf>i{border-radius:11px}
+.sc-hname{font-size:12px;font-weight:800;color:#fff;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sc-hconf{font-size:10.5px;font-weight:800;color:#4ade80;margin:1px 0 6px}
+.sc-swap{display:block;width:100%;font-family:inherit;font-size:10.5px;font-weight:800;color:#d7dfea;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:7px;
+  padding:5px 0;cursor:pointer;line-height:1.3;-webkit-tap-highlight-color:transparent}
+.sc-swap:hover{color:#fff;border-color:rgba(125,211,252,.55)}
+.sc-swap[aria-expanded="true"]{color:#bfe9ff;border-color:rgba(125,211,252,.7);background:rgba(56,189,248,.14)}
+
+.sc-swapp{grid-column:1/-1;min-width:0;background:rgba(9,15,27,.985);border:1px solid rgba(125,211,252,.38);
+  border-radius:12px;padding:10px 10px 11px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.sc-swph{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;font-weight:800;color:#bfe9ff;margin-bottom:6px}
+.sc-swx{font-family:inherit;font-size:10px;font-weight:700;color:#9fb0c8;background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.14);border-radius:6px;padding:3px 7px;cursor:pointer}
+.sc-swsub{font-size:10px;font-weight:800;color:#8ea0ba;letter-spacing:.02em;margin:6px 0 5px}
+.sc-cands{display:flex;flex-wrap:wrap;gap:6px}
+.sc-cand{display:inline-flex;align-items:center;gap:5px;min-width:0;max-width:100%;background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.12);border-radius:9px;padding:4px 8px 4px 5px;font-family:inherit;
+  font-size:11px;font-weight:700;color:#e6edf8;cursor:pointer}
+.sc-cand:hover{border-color:rgba(125,211,252,.6);background:rgba(56,189,248,.12)}
+.sc-cand .pf{width:24px;height:24px;border-radius:8px;padding:1px}
+.sc-cand .pf>i{border-radius:7px}
+.sc-cand em{font-style:normal;font-size:9.5px;font-weight:800;color:#4ade80}
+.sc-cand .nm{max-width:84px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sc-sq{width:100%;box-sizing:border-box;background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.14);
+  border-radius:9px;padding:8px 10px;font-family:inherit;font-size:11.5px;color:#eef3fb;outline:0}
+.sc-sq:focus{border-color:rgba(125,211,252,.65);box-shadow:0 0 0 3px rgba(56,189,248,.12)}
+.sc-sq::placeholder{color:#6f7c92}
+.sc-sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px;max-height:172px;
+  overflow-y:auto;-webkit-overflow-scrolling:touch;margin-top:7px;padding-right:2px}
+.sc-hpick{display:flex;align-items:center;gap:5px;min-width:0;background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:4px 5px;font-family:inherit;
+  font-size:10.5px;font-weight:700;color:#dce5f2;cursor:pointer;text-align:left}
+.sc-hpick:hover{border-color:rgba(125,211,252,.6);background:rgba(56,189,248,.12)}
+.sc-hpick .pf{width:24px;height:24px;border-radius:8px;padding:1px}
+.sc-hpick .pf>i{border-radius:7px}
+.sc-hpick span.nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sc-hempty{grid-column:1/-1;padding:12px 6px;text-align:center;font-size:10.5px;color:#8895aa}
+
+.sc-reco{background:linear-gradient(135deg,rgba(245,196,81,.13),rgba(15,23,42,.96));
+  border:1px solid rgba(245,196,81,.46);border-radius:14px;padding:12px 11px 11px;
+  box-shadow:0 18px 44px -30px rgba(245,196,81,.5),inset 0 1px 0 rgba(255,255,255,.06)}
+.sc-rtop{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:7px}
+.sc-badge{display:inline-block;font-size:10.5px;font-weight:900;color:#111827;white-space:nowrap;
+  background:linear-gradient(90deg,#fbbf24,#fcd34d);padding:3px 9px;border-radius:6px;letter-spacing:-.01em}
+.sc-wr{font-size:11.5px;font-weight:800;color:#4ade80;text-align:right;line-height:1.35}
+.sc-wr small{font-size:9.5px;font-weight:700;color:#9fb7a9}
+.sc-deck{font-size:14.5px;font-weight:800;color:#fff;letter-spacing:-.02em;line-height:1.35;margin-bottom:6px;
+  overflow-wrap:anywhere}
+.sc-meta{display:flex;flex-direction:column;gap:3px;font-size:11px;color:#cdd8e6;line-height:1.5;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:9px;
+  padding:6px 9px;margin-bottom:10px}
+.sc-meta b{color:#f5d97e;font-weight:800;margin-right:5px}
+.sc-meta .bar{color:#56637a;margin:0 4px}
+.sc-rcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-bottom:11px}
+.sc-rc{min-width:0;background:rgba(7,11,20,.72);border:1px solid rgba(245,196,81,.28);border-radius:11px;
+  padding:8px 5px 7px;text-align:center}
+.sc-rface{display:flex;justify-content:center;margin-bottom:4px}
+.sc-rface .pf{width:42px;height:42px;border-radius:12px}
+.sc-rface .pf>i{border-radius:10px}
+.sc-rc .nm{font-size:11.5px;font-weight:800;color:#fff;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sc-rc .role{font-size:9.5px;font-weight:700;color:#9aa6be;margin:1px 0 5px}
+.sc-rc .set{font-size:11px;font-weight:800;color:#f2d479;line-height:1.3;word-break:keep-all}
+.sc-rc .cut{font-size:9.5px;font-weight:600;color:#c7d2e0;line-height:1.4;margin-top:3px;word-break:keep-all;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.sc-rc .ring{margin-top:5px;font-size:9.5px;font-weight:800;color:#ffe2a1;background:rgba(245,196,81,.14);
+  border:1px solid rgba(245,196,81,.3);border-radius:6px;padding:2px 4px;line-height:1.35;word-break:keep-all}
+.sc-more{display:block;width:100%;box-sizing:border-box;text-align:center;padding:10px 8px;border:0;
+  border-radius:10px;background:linear-gradient(90deg,#f59e0b,#fbbf24);color:#111827;font-family:inherit;
+  font-size:12.5px;font-weight:900;letter-spacing:-.01em;cursor:pointer;
+  box-shadow:0 10px 22px -14px rgba(251,191,36,.9);transition:filter .16s,transform .12s}
+.sc-more:hover{filter:brightness(1.07)}
+.sc-more:active{transform:translateY(1px)}
+.sc-more:focus-visible{outline:2px solid #fde68a;outline-offset:2px}
+.sc-why{font-size:11.5px;color:#c9d4e4;line-height:1.55}
+.sc-note{font-size:10px;color:#7f8ca3;line-height:1.55;margin-top:9px;letter-spacing:-.01em}
+.sc-note b{color:#b9c8dd}
+
+@media (max-width:380px){
+  .sc-open{padding:0 9px;font-size:11.5px;gap:4px}
+  .sc-panel{padding:11px 10px 13px}
+  .sc-hgrid{gap:6px}
+  .sc-rcards{gap:5px}
+  .sc-hava .pf{width:46px;height:46px}
+  .sc-rface .pf{width:36px;height:36px}
+  .sc-deck{font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){
+  .sc-bg,.sc,.sc-open,.sc-more{transition:none}
+  .sc-busy .sp{animation:none}
+}
+</style>
 </head>
 <body class="lock">
 <!-- ══════════ 벽력 길드 입장 게이트 · v8 · Supabase 로그인 ══════════ -->
@@ -3414,10 +3590,13 @@ input,textarea,select,option,[contenteditable=""],[contenteditable="true"],
     <div class="sec" data-gwp="finder">
       <div class="sec-hd"><h2>전체 파훼덱 자료</h2><span class="sub">방어덱별 실전 기록</span></div>
       <div class="card flat">
+        <div class="scan-row">
         <div class="search">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7f8899" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
           <input id="gw-q" type="search" placeholder="방어덱 영웅 이름 (칼 헤론 · 윤건 · 겔리두스)" autocomplete="off" aria-label="방어덱 영웅 검색">
           <span class="hit" id="gw-hit"></span>
+        </div>
+        <button class="sc-open" id="sc-open" type="button" aria-label="상대 덱 스크린샷으로 파훼덱 찾기"><span class="sc-cam" aria-hidden="true">📸</span><span>스샷 찾기</span></button>
         </div>
         <div class="filters" id="gw-listchips" style="margin-top:9px"></div>
         <details class="acc" style="margin-top:9px;background:none;border:0">
@@ -3661,6 +3840,19 @@ input,textarea,select,option,[contenteditable=""],[contenteditable="true"],
   </footer>
 </main>
 
+<!-- sc-modal-start · 📸 상대 덱 스샷 자동 인식 모달 -->
+<div class="sc-bg" id="sc-bg"></div>
+<div class="sc" id="sc" role="dialog" aria-modal="true" aria-label="상대 덱 스크린샷 자동 인식" aria-hidden="true">
+  <div class="sc-panel" id="sc-panel">
+    <div class="sc-hd">
+      <div class="sc-title"><i aria-hidden="true">📸</i><span>상대 덱 스샷 자동 인식</span></div>
+      <button class="sc-x" id="sc-close" type="button" aria-label="닫기">닫기 ✕</button>
+    </div>
+    <div id="sc-body"></div>
+  </div>
+</div>
+<input type="file" id="sc-file" accept="image/*" hidden>
+<!-- sc-modal-end -->
 <div class="pick-bg" id="pick-bg"></div>
 <div class="pick" id="pick" role="dialog" aria-modal="true" aria-label="영웅 선택" aria-hidden="true">
   <div class="pick-hd">
@@ -9819,6 +10011,770 @@ if(document.readyState === 'loading'){
 } else {
   boot();
 }
+})();
+</script>
+<script id="scanjs">
+/* ══════════════════════════════════════════════════════════════════
+   📸 상대 덱 스샷 자동 인식 — 100% 브라우저 Canvas 로컬 처리 (서버 전송 없음)
+   1) 업로드 이미지를 포화 색 성분으로 분석해 영웅 미니카드 3칸을 자동 탐지
+      (길드전 리플레이 아래쪽 상대 팀 · 전투 전 상대 방어팀 배치 화면 모두 행 단위 탐지)
+   2) 기본 카드 아이콘(heroes_s1~s3) + 각성 아트(heroes_awaken) + 실측 미니카드 얼굴(heroes_cards)
+      템플릿을 다중 스케일 NCC 로 매칭 → 영웅별 점수
+   3) 길드전 방어덱 전적으로 3인 조합을 보정한 뒤 gwRecommend() 로 추천 파훼덱 연결
+   ══════════════════════════════════════════════════════════════════ */
+(function(){
+'use strict';
+
+/* ── 1. 템플릿 · 파라미터 ───────────────────────────────────────── */
+var W=76, GCO=10, GFI=14;
+function mkMask(kind){
+  var m=new Uint8Array(W*W), x, y, v;
+  for(y=0;y<W;y++) for(x=0;x<W;x++){
+    v=0;
+    if(kind===1){
+      if(y>=5&&y<48&&x>=5&&x<53) v=1;
+      if(y>=34&&y<48&&x>=34&&x<53) v=0;   /* LV.30 텍스트 오른쪽 */
+      if(y>=41&&y<48&&x>=0&&x<20) v=0;    /* 별 배지 왼쪽 아래 */
+      if(y>=0&&y<18&&x>=52&&x<76) v=0;    /* 분홍 배지 위 오른쪽 */
+    }else{
+      if(y>=6&&y<42&&x>=8&&x<44) v=1;     /* 얼굴 핵심 영역 */
+    }
+    m[y*W+x]=v;
+  }
+  return m;
+}
+var MASK1=mkMask(1), MASK2=mkMask(2);
+
+function buildParams(G, scales, offs, mask){
+  var cell=W/G, vm=new Uint8Array(G*G), vcount=0, gy, gx, i, c;
+  for(gy=0;gy<G;gy++) for(gx=0;gx<G;gx++){
+    var cx=(gx+0.5)*cell, cy=(gy+0.5)*cell;
+    var v=mask[Math.min(W-1,Math.floor(cy))*W+Math.min(W-1,Math.floor(cx))]?1:0;
+    vm[gy*G+gx]=v; vcount+=v;
+  }
+  var T=64, out=[], Sz, k, oi, oj, ox, oy;
+  for(oi=0;oi<scales.length;oi++){
+    Sz=scales[oi]; k=T/Sz;
+    for(oj=0;oj<offs.length;oj++) for(var o=0;o<offs.length;o++){
+      ox=offs[oj]; oy=offs[o];
+      var ok=new Uint8Array(G*G), okc=0, txv=new Float32Array(G*G), tyv=new Float32Array(G*G);
+      for(gy=0;gy<G;gy++) for(gx=0;gx<G;gx++){
+        c=gy*G+gx;
+        var u=((gx+0.5)*cell-ox)*k, vv=((gy+0.5)*cell-oy)*k;
+        txv[c]=u; tyv[c]=vv;
+        if(vm[c] && u>=1 && u<T-2 && vv>=1 && vv<T-2){ ok[c]=1; okc++; }
+      }
+      if(okc < 0.75*vcount) continue;
+      var cells=new Int32Array(okc), idx=new Int32Array(okc*4), w=new Float32Array(okc*4), n=0;
+      for(c=0;c<G*G;c++){
+        if(!ok[c]) continue;
+        var uu=txv[c], v2=tyv[c];
+        var x0=Math.floor(uu); if(x0<0)x0=0; if(x0>62)x0=62;
+        var y0=Math.floor(v2); if(y0<0)y0=0; if(y0>62)y0=62;
+        var fx=uu-x0, fy=v2-y0, q=n*4;
+        idx[q]=y0*64+x0; idx[q+1]=y0*64+x0+1; idx[q+2]=(y0+1)*64+x0; idx[q+3]=(y0+1)*64+x0+1;
+        w[q]=(1-fx)*(1-fy); w[q+1]=fx*(1-fy); w[q+2]=(1-fx)*fy; w[q+3]=fx*fy;
+        cells[n]=c; n++;
+      }
+      out.push({G:G, okc:okc, cells:cells, idx:idx, w:w});
+    }
+  }
+  return out;
+}
+var SC_SCALES_F=[60,64,68,78,88,98,108,118,76,160], SC_OFFS_F=[-28,-20,-12,-4,4,12];
+var P_CO=buildParams(GCO,[72,96,120],[-24,-12,0,12],MASK1);
+var P_F1=buildParams(GFI,SC_SCALES_F,SC_OFFS_F,MASK1);
+var P_F2=buildParams(GFI,SC_SCALES_F,SC_OFFS_F,MASK2);
+
+/* 76×76 카드 크롭 → G×G RGB(0..1) 박스 평균 다운샘플 */
+function boxAxis(srcN,dstN){
+  var out=[], ratio=srcN/dstN, d, a, b, i, list, t, s;
+  for(d=0;d<dstN;d++){
+    a=d*ratio; b=(d+1)*ratio; list=[]; s=0;
+    for(i=Math.floor(a); i<Math.ceil(b) && i<srcN; i++){
+      var w=Math.min(b,i+1)-Math.max(a,i);
+      if(w>0){ list.push([i, w/(b-a)]); s+=w; }
+    }
+    out.push(list);
+  }
+  return out;
+}
+var BX10=boxAxis(76,10), BX14=boxAxis(76,14);
+function boxDown(rgba, G){
+  var wx=G===10?BX10:BX14, tmp=new Float32Array(76*G*3), x, y, gx, gy, t, list, i, w, p, q, r, g, b;
+  for(y=0;y<76;y++) for(gx=0;gx<G;gx++){
+    r=0; g=0; b=0; list=wx[gx];
+    for(t=0;t<list.length;t++){ i=list[t][0]; w=list[t][1]; p=(y*76+i)*4; r+=rgba[p]*w; g+=rgba[p+1]*w; b+=rgba[p+2]*w; }
+    q=(y*G+gx)*3; tmp[q]=r; tmp[q+1]=g; tmp[q+2]=b;
+  }
+  var out=new Float32Array(G*G*3);
+  for(gy=0;gy<G;gy++) for(gx=0;gx<G;gx++){
+    r=0; g=0; b=0; list=wx[gy];
+    for(t=0;t<list.length;t++){ i=list[t][0]; w=list[t][1]; q=(i*G+gx)*3; r+=tmp[q]*w; g+=tmp[q+1]*w; b+=tmp[q+2]*w; }
+    q=(gy*G+gx)*3; out[q]=r/255; out[q+1]=g/255; out[q+2]=b/255;
+  }
+  return out;
+}
+
+/* 템플릿 1개 × 파라미터 1개 → 마스크 안 유효 픽셀 NCC */
+function nccTpl(tpl, cg, P){
+  var cells=P.cells, idx=P.idx, w=P.w, n=P.okc, trgb=tpl.rgb, ta=tpl.a;
+  var k, o, i0, i1, i2, i3, a, r, g, b, ci, cr, cgn, cb;
+  var m=0, st0=0, st1=0, st2=0, sc0=0, sc1=0, sc2=0, stt=0, scc=0, stc=0;
+  for(k=0;k<n;k++){
+    o=k*4; i0=idx[o]; i1=idx[o+1]; i2=idx[o+2]; i3=idx[o+3];
+    a=ta[i0]*w[o]+ta[i1]*w[o+1]+ta[i2]*w[o+2]+ta[i3]*w[o+3];
+    if(a<=0.5) continue;
+    m++;
+    r=trgb[i0*3]*w[o]+trgb[i1*3]*w[o+1]+trgb[i2*3]*w[o+2]+trgb[i3*3]*w[o+3];
+    g=trgb[i0*3+1]*w[o]+trgb[i1*3+1]*w[o+1]+trgb[i2*3+1]*w[o+2]+trgb[i3*3+1]*w[o+3];
+    b=trgb[i0*3+2]*w[o]+trgb[i1*3+2]*w[o+1]+trgb[i2*3+2]*w[o+2]+trgb[i3*3+2]*w[o+3];
+    ci=cells[k]*3; cr=cg[ci]; cgn=cg[ci+1]; cb=cg[ci+2];
+    st0+=r; st1+=g; st2+=b; sc0+=cr; sc1+=cgn; sc2+=cb;
+    stt+=r*r+g*g+b*b; scc+=cr*cr+cgn*cgn+cb*cb; stc+=r*cr+g*cgn+b*cb;
+  }
+  if(m<0.45*n || m<8) return -2;
+  var num=stc-(st0*sc0+st1*sc1+st2*sc2)/m;
+  var va=stt-(st0*st0+st1*st1+st2*st2)/m;
+  var vb=scc-(sc0*sc0+sc1*sc1+sc2*sc2)/m;
+  var den=Math.sqrt(va*vb);
+  if(!(den>1e-9)) return -2;
+  return num/den;
+}
+
+var SCN={ready:false, loading:null, gal:[], heroNames:[], heroIdx:{}};
+function loadImg(src){
+  return new Promise(function(res,rej){
+    var im=new Image();
+    im.onload=function(){ res(im); };
+    im.onerror=function(){ rej(new Error('이미지를 불러오지 못했습니다: '+src)); };
+    im.src=src;
+  });
+}
+function mkTpl(hero, kind, img, sx, sy){
+  var c=document.createElement('canvas'); c.width=64; c.height=64;
+  var ctx=c.getContext('2d',{willReadFrequently:true});
+  ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality='high';
+  ctx.clearRect(0,0,64,64);
+  ctx.drawImage(img, sx, sy, 160, 160, 0, 0, 64, 64);
+  var d=ctx.getImageData(0,0,64,64).data;
+  var rgb=new Float32Array(64*64*3), a=new Float32Array(64*64), i;
+  for(i=0;i<64*64;i++){
+    rgb[i*3]=d[i*4]/255; rgb[i*3+1]=d[i*4+1]/255; rgb[i*3+2]=d[i*4+2]/255; a[i]=d[i*4+3]/255;
+  }
+  return {hero:hero, hi:SCN.heroIdx[hero]|0, kind:kind, rgb:rgb, a:a};
+}
+function scInit(){
+  if(SCN.ready) return Promise.resolve(SCN);
+  if(SCN.loading) return SCN.loading;
+  SCN.heroNames=Object.keys(H);
+  SCN.heroIdx={}; SCN.heroNames.forEach(function(n,i){ SCN.heroIdx[n]=i; });
+  SCN.loading=(function(){
+    var base={}, gal=[], sa, sheets, si, k, nm, cr, im;
+    return loadImg('images/heroes_s1.webp').then(function(i1){
+      base[1]=i1; return loadImg('images/heroes_s2.webp');
+    }).then(function(i2){
+      base[2]=i2; return loadImg('images/heroes_s3.webp');
+    }).then(function(i3){
+      base[3]=i3;
+      SCN.heroNames.forEach(function(n){
+        var sp=(H[n]||{}).sp; if(!sp) return;
+        gal.push(mkTpl(n,'base',base[sp[0]], sp[1]*160, sp[2]*160));
+      });
+      sa=D.scanAlt||{sheets:[]}; sheets=sa.sheets||[];
+      si=0; k=0;
+      function next(){
+        if(si>=sheets.length){
+          SCN.gal=gal; SCN.ready=true; return SCN;
+        }
+        var sh=sheets[si++];
+        if(!sh||!sh.file||!sh.map) return next();
+        return loadImg(sh.file).catch(function(){ return null; }).then(function(img){
+          if(img){
+            for(nm in sh.map){ if(!(nm in SCN.heroIdx)) continue;
+              cr=sh.map[nm]; gal.push(mkTpl(nm, sh.kind||'alt', img, cr[0]*160, cr[1]*160));
+            }
+          }
+          return next();
+        });
+      }
+      return next();
+    });
+  })();
+  return SCN.loading;
+}
+
+/* ── 2. 카드 슬롯 탐지 (포화 색 성분 사각형 → 같은 행 3칸 체인) ────── */
+function scDetect(img){
+  var WO=img.naturalWidth||img.width, HO=img.naturalHeight||img.height;
+  var AW=Math.min(1100,WO), AH=Math.max(1,Math.round(HO*AW/WO));
+  var c=document.createElement('canvas'); c.width=AW; c.height=AH;
+  var ctx=c.getContext('2d',{willReadFrequently:true});
+  ctx.drawImage(img,0,0,WO,HO,0,0,AW,AH);
+  var data=ctx.getImageData(0,0,AW,AH).data;
+  var N=AW*AH, mask=new Uint8Array(N), i, p, r, g, b, mx, mn, x, y;
+  for(i=0;i<N;i++){
+    p=i*4; r=data[p]; g=data[p+1]; b=data[p+2];
+    mx=Math.max(r,g,b); mn=Math.min(r,g,b);
+    mask[i]=((mx-mn)/(mx+1e-6)>0.22 && mx>55)?1:0;
+  }
+  /* 8방향 1px 팽창으로 카드 안 글자·배지 틈을 메운다 */
+  var d=new Uint8Array(N), dy, dx, yy, xx;
+  for(y=0;y<AH;y++) for(x=0;x<AW;x++){
+    if(!mask[y*AW+x]) continue;
+    for(dy=-1;dy<=1;dy++){ yy=y+dy; if(yy<0||yy>=AH) continue;
+      for(dx=-1;dx<=1;dx++){ xx=x+dx; if(xx<0||xx>=AW) continue; d[yy*AW+xx]=1; }
+    }
+  }
+  /* 4-이웃 연결 요소 */
+  var seen=new Uint8Array(N), stack=new Int32Array(N), cands=[], minSide=0.018*AW, maxSide=0.09*AW;
+  for(y=0;y<AH;y++) for(x=0;x<AW;x++){
+    var s0=y*AW+x;
+    if(!d[s0]||seen[s0]) continue;
+    var sp=0; stack[sp++]=s0; seen[s0]=1;
+    var minx=x, maxx=x, miny=y, maxy=y, cnt=0;
+    while(sp>0){
+      var q=stack[--sp]; cnt++;
+      var qy=(q/AW)|0, qx=q-qy*AW;
+      if(qx<minx)minx=qx; if(qx>maxx)maxx=qx; if(qy<miny)miny=qy; if(qy>maxy)maxy=qy;
+      if(qy+1<AH && d[q+AW] && !seen[q+AW]){ seen[q+AW]=1; stack[sp++]=q+AW; }
+      if(qy>0 && d[q-AW] && !seen[q-AW]){ seen[q-AW]=1; stack[sp++]=q-AW; }
+      if(qx+1<AW && d[q+1] && !seen[q+1]){ seen[q+1]=1; stack[sp++]=q+1; }
+      if(qx>0 && d[q-1] && !seen[q-1]){ seen[q-1]=1; stack[sp++]=q-1; }
+    }
+    var bw=maxx-minx+1, bh=maxy-miny+1, ar=bw/bh;
+    if(cnt < 0.35*bw*bh) continue;
+    /* 밀집도 트리밍: 카드에 붙은 색 연결선(핑크·파랑)을 잘라낸다 */
+    var x, xx2, cc, kk;
+    var maxCol=0, maxRow=0;
+    var colCnt=new Int32Array(bw), rowCnt=new Int32Array(bh);
+    for(var py=miny; py<=maxy; py++) for(var px=minx; px<=maxx; px++){
+      if(mask[py*AW+px]){ colCnt[px-minx]++; rowCnt[py-miny]++; }
+    }
+    for(kk=0;kk<bw;kk++) if(colCnt[kk]>maxCol) maxCol=colCnt[kk];
+    for(kk=0;kk<bh;kk++) if(rowCnt[kk]>maxRow) maxRow=rowCnt[kk];
+    var tx0=-1, tx1=-1, ty0=-1, ty1=-1;
+    for(kk=0;kk<bw;kk++) if(colCnt[kk]>=0.30*maxCol){ if(tx0<0) tx0=kk; tx1=kk; }
+    for(kk=0;kk<bh;kk++) if(rowCnt[kk]>=0.30*maxRow){ if(ty0<0) ty0=kk; ty1=kk; }
+    if(tx0>=0 && ty0>=0 && tx0<=tx1 && ty0<=ty1){
+      var nminx=minx+tx0, nmaxx=minx+tx1, nminy=miny+ty0, nmaxy=miny+ty1;
+      if((nmaxx-nminx+1)>=0.6*bw && (nmaxy-nminy+1)>=0.6*bh){ minx=nminx; maxx=nmaxx; miny=nminy; maxy=nmaxy; }
+    }
+    bw=maxx-minx+1; bh=maxy-miny+1; ar=bw/bh;
+    if(!(ar>=0.72 && ar<=1.38)) continue;
+    if(!(bw>=minSide && bw<=maxSide)) continue;
+    var sz=((bw+bh)/2)/AW;
+    cands.push({x:minx/AW, y:miny/AW, w:bw/AW, h:bh/AW,
+      cx:((minx+maxx+1)/2)/AW, cy:((miny+maxy+1)/2)/AW,
+      s:sz, X:minx, Y:miny, WW:bw, HH:bh});
+  }
+  /* 행 묶음: 세로 중심 ±0.8×크기 + 크기 비슷한 것끼리 */
+  cands.sort(function(a,b){ return a.cy-b.cy; });
+  var rows=[];
+  cands.forEach(function(cd){
+    var best=null, bd=1e9;
+    for(var ri=0;ri<rows.length;ri++){
+      var rr=rows[ri], ss=rr.map(function(z){return z.s;}).sort(function(a,b){return a-b;});
+      var ms=ss[ss.length>>1];
+      if(cd.s/ms<0.84 || cd.s/ms>1.18) continue;
+      var avg=0; rr.forEach(function(z){ avg+=z.cy; }); avg/=rr.length;
+      var dd=Math.abs(cd.cy-avg);
+      if(dd<=0.8*ms && dd<bd){ best=rr; bd=dd; }
+    }
+    if(best) best.push(cd); else rows.push([cd]);
+  });
+  /* 같은 행에서 가로 간격(빈 슬롯 포함 ≤2.35×크기)으로 체인 */
+  var chains=[];
+  rows.forEach(function(rr){
+    rr.sort(function(a,b){ return a.cx-b.cx; });
+    var ch=[rr[0]];
+    for(var k=1;k<rr.length;k++){
+      var pv=ch[ch.length-1], ms=(pv.s+rr[k].s)/2;
+      if((rr[k].cx-pv.cx)<=2.35*ms && rr[k].s/pv.s>=0.82 && rr[k].s/pv.s<=1.22) ch.push(rr[k]);
+      else { chains.push(ch); ch=[rr[k]]; }
+    }
+    chains.push(ch);
+  });
+  chains=chains.filter(function(ch){ return ch.length>=3; });
+  chains.sort(function(a,b){
+    var ay=0,by=0; a.forEach(function(z){ay+=z.cy;}); b.forEach(function(z){by+=z.cy;});
+    return (by/b.length)-(ay/a.length);   /* 아래쪽 행(상대 수비팀) 먼저 */
+  });
+  /* 원본 좌표(px)로 환산 */
+  chains.forEach(function(ch){
+    ch.forEach(function(z){
+      z.ox=z.x*WO; z.oy=z.y*WO; z.ow=z.w*WO; z.oh=z.h*WO;
+      z.ocx=z.cx*WO; z.ocy=z.cy*WO; z.os=Math.max(z.ow,z.oh);
+    });
+  });
+  return {WO:WO, HO:HO, AW:AW, chains:chains};
+}
+
+/* 카드 1칸 크롭(76×76) → 전 영웅 점수 */
+function scoreCard(img, box){
+  var side=box.os, sx=box.ocx-side/2, sy=box.ocy-side/2;
+  if(sx<0) sx=0; if(sy<0) sy=0;
+  if(sx+side>(img.naturalWidth||img.width)) side=(img.naturalWidth||img.width)-sx;
+  if(sy+side>(img.naturalHeight||img.height)) side=(img.naturalHeight||img.height)-sy;
+  var cv=document.createElement('canvas'); cv.width=76; cv.height=76;
+  var ctx=cv.getContext('2d',{willReadFrequently:true});
+  ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality='high';
+  ctx.fillStyle='#000'; ctx.fillRect(0,0,76,76);
+  ctx.drawImage(img, sx, sy, side, side, 0, 0, 76, 76);
+  var rgba=ctx.getImageData(0,0,76,76).data;
+  return scoreCrop76(rgba);
+}
+function scoreCrop76(rgba){
+  var cg10=boxDown(rgba,GCO), cg14=boxDown(rgba,GFI), gal=SCN.gal, n=gal.length;
+  var co=new Float32Array(n), i, p, tpl, best, v, k;
+  for(i=0;i<n;i++){
+    tpl=gal[i]; best=-2;
+    for(p=0;p<P_CO.length;p++){ v=nccTpl(tpl,cg10,P_CO[p]); if(v>best) best=v; }
+    co[i]=best;
+  }
+  var order=[]; for(i=0;i<n;i++) order.push(i);
+  order.sort(function(a,b){ return co[b]-co[a]; });
+  order=order.slice(0,60);
+  var hs=new Float32Array(SCN.heroNames.length); for(i=0;i<hs.length;i++) hs[i]=-2;
+  for(k=0;k<order.length;k++){
+    tpl=gal[order[k]]; var b1=-2, b2=-2;
+    for(p=0;p<P_F1.length;p++){ v=nccTpl(tpl,cg14,P_F1[p]); if(v>b1) b1=v; }
+    for(p=0;p<P_F2.length;p++){ v=nccTpl(tpl,cg14,P_F2[p]); if(v>b2) b2=v; }
+    v=0.5*(b1+b2);
+    if(v>hs[tpl.hi]) hs[tpl.hi]=v;
+  }
+  var top=-2; for(i=0;i<hs.length;i++) if(hs[i]>top) top=hs[i];
+  return {hs:hs, top:top};
+}
+
+/* ── 3. 3인 조합 결정 (길드전 방어덱 전적 보정) ─────────────────── */
+var SC_PERMS=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]];
+function scDecks(){
+  if(SCN.decks) return SCN.decks;
+  var set={}, out=[], G=D.guildwar||{};
+  function add(hs){
+    if(!hs||hs.length!==3) return;
+    for(var i=0;i<3;i++){ if(!(hs[i] in SCN.heroIdx)) return; }
+    var k=hs.slice().sort().join('|');
+    if(set[k]) return; set[k]=1; out.push(hs.slice());
+  }
+  (G.counters||[]).forEach(function(c){ add((c.defense||{}).heroes); });
+  (G.matchups||[]).forEach(function(m){ add(m.d); });
+  (G.petMatchups||[]).forEach(function(m){ add(m.d); });
+  SCN.decks=out; return out;
+}
+function scDecide(slotScores){
+  var N=SCN.heroNames.length, i, j, k, a, b, c;
+  var top8=slotScores.map(function(sc){
+    var ord=[]; for(i=0;i<N;i++) ord.push(i);
+    ord.sort(function(x,y){ return sc[y]-sc[x]; });
+    return ord.slice(0,8);
+  });
+  var freeTot=-1e9, freePick=null;
+  for(i=0;i<top8[0].length;i++) for(j=0;j<top8[1].length;j++){
+    if(top8[1][j]===top8[0][i]) continue;
+    for(k=0;k<top8[2].length;k++){
+      a=top8[0][i]; b=top8[1][j]; c=top8[2][k];
+      if(c===a||c===b) continue;
+      var tot=slotScores[0][a]+slotScores[1][b]+slotScores[2][c];
+      if(tot>freeTot){ freeTot=tot; freePick=[a,b,c]; }
+    }
+  }
+  var decks=scDecks(), deckTot=-1e9, deckPick=null;
+  decks.forEach(function(dk){
+    var id=[SCN.heroIdx[dk[0]],SCN.heroIdx[dk[1]],SCN.heroIdx[dk[2]]];
+    SC_PERMS.forEach(function(pm){
+      var t=slotScores[0][id[pm[0]]]+slotScores[1][id[pm[1]]]+slotScores[2][id[pm[2]]];
+      if(t>deckTot){ deckTot=t; deckPick=[id[pm[0]],id[pm[1]],id[pm[2]]]; }
+    });
+  });
+  var useDeck=false, pick=freePick;
+  if(deckPick && deckTot>=freeTot-0.10){ useDeck=true; pick=deckPick; }
+  return {pick:pick, usedDeck:useDeck, freeTot:freeTot, deckTot:deckTot};
+}
+
+/* ── 4. 추천 파훼덱 카드 데이터 ─────────────────────────────────── */
+function pctOf(s){ return Math.max(46, Math.min(98, Math.round(55+(s-0.5)*100))); }
+function scShortTxt(s, max){
+  s=String(s==null?'':s).replace(/\s+/g,' ').trim();
+  if(s.length<=max) return s;
+  return s.slice(0,max-1).trim()+'…';
+}
+function scSetName(b){
+  var s=String((b&&b.set)||'');
+  s=s.replace(/\(.*?\)/g,'').replace(/（.*?）/g,'').trim();
+  s=s.split(/\s*\/\s*/)[0];
+  return scShortTxt(s, 14);
+}
+function scCutTxt(b){
+  var src=String((b&&(b.target||b.tune||b.main))||'');
+  var parts=src.split(/\s*·\s*/).filter(Boolean);
+  var s=parts.slice(0,2).join(' · ');
+  if(s.length>22) s=parts[0]||s;
+  return scShortTxt(s, 22);
+}
+function scRingTxt(b){
+  var s=String((b&&b.ring)||'');
+  s=s.split(/\s*\/\s*/)[0];
+  s=s.replace(/\(.*?\)/g,'').replace(/（.*?）/g,'').trim();
+  return scShortTxt(s, 16);
+}
+function scBuildFor(deck, hero){
+  var key=gwKey(deck), i, j;
+  var cards=gwCounters().filter(function(c){
+    var ah=((c.attack||{}).heroes)||[];
+    return ah.length===3 && gwKey(ah)===key;
+  });
+  for(i=0;i<cards.length;i++){
+    var rows=(cards[i].attackBuild||[]).filter(function(r){ return r&&r.h===hero; });
+    if(rows.length) return rows[0];
+  }
+  try{
+    var ab=arenaBuildFor(hero);
+    if(ab) return {h:hero, set:ab.set, main:ab.main, ring:ab.ring, target:ab.target, tune:ab.tune};
+  }catch(e){}
+  var h=H[hero]||{}, gb=(h.gear||[]).filter(function(g){ return g&&g.set; })[0];
+  if(gb) return {h:hero, set:gb.set, main:gb.main||'', ring:gb.ring||'', target:gb.target||gb.main||'', tune:gb.tune||''};
+  return null;
+}
+function scRecoData(){
+  var picked=SCS.heroes.filter(Boolean);
+  if(picked.length<3) return null;
+  var rec=gwRecommend(picked,'');
+  if(!rec || !rec.best) return {rec:rec, empty:true};
+  var b=rec.best;
+  var ev=(b.ev||[]).slice().sort(function(x,y){ return (y.ov-x.ov)||(y.g-x.g); })[0]||null;
+  var kindTag={exact:'상대 그대로 3/3 전적', exactPet:'상대 3명+펫 전적', near:'2/3 겹치는 전적', arch:'같은 유형 전적', overall:'전체 실전 상위'}[b.kind]||'실전';
+  var win;
+  if((b.kind==='exact'||b.kind==='exactPet'||b.kind==='near') && ev && ev.g)
+    win='실전 승률 '+gwPct(100*ev.w/ev.g)+' · '+ev.g+'판';
+  else
+    win='추정 승률 '+gwPct(b.est)+(b.overall&&b.overall.g? ' · 전체 '+b.overall.g+'판':'');
+  var pr=(rec.petRec&&rec.petRec.pet)? rec.petRec : null;
+  var petName=pr? pr.pet : ((rec.plan&&rec.plan.pet)? rec.plan.pet : '');
+  var petBasis=pr? (pr.basis==='record'?'실전 기록':(pr.basis==='plan'?'리플레이':'추론')) : (rec.plan&&rec.plan.pet?'리플레이':'');
+  var sk='';
+  if(rec.plan && rec.plan.sk && rec.plan.sk.length){
+    sk=rec.plan.sk.map(function(x){
+      var nm=x.name || (x.h? skillNameOf(x.h, x.slot):'') || '';
+      if(!nm) nm=(x.h||'')+' '+(x.slot||'')+'스킬';
+      return nm;
+    }).filter(Boolean).join(' → ');
+  }
+  return {rec:rec, best:b, deck:(b.deck||[]).slice(0,3), kindTag:kindTag, win:win,
+    petName:petName, petBasis:petBasis, sk:sk, empty:false};
+}
+function scRecoHTML(){
+  var rd=SCS.recoData;
+  if(!rd || rd.empty) return '<div class="sc-reco"><div class="sc-rtop"><span class="sc-badge">🏆 추천 파훼덱</span></div>'+
+    '<div class="sc-why">이 조합으로 검증된 공격팀을 찾지 못했습니다. 영웅을 한 명 바꿔 다시 찾아보세요.</div></div>';
+  var cards=rd.deck.map(function(n){
+    var bld=scBuildFor(rd.deck, n), h=H[n]||{}, inner='';
+    if(bld){
+      var st=scSetName(bld), cut=scCutTxt(bld), rg=scRingTxt(bld);
+      if(st) inner+='<div class="set">'+esc(st)+'</div>';
+      if(cut) inner+='<div class="cut">'+esc(cut)+'</div>';
+      if(rg) inner+='<div class="ring">'+esc(rg)+'</div>';
+    } else inner='<div class="cut">세팅 기록 없음</div>';
+    return '<div class="sc-rc"><div class="sc-rface">'+faceHTML(n,'md',{role:false,el:false})+'</div>'+
+      '<div class="nm">'+esc(n)+'</div><div class="role">'+esc(h.role||'')+'</div>'+inner+'</div>';
+  }).join('');
+  var meta='<span><b>추천 펫</b>'+esc(rd.petName||'기록 없음')+(rd.petName&&rd.petBasis?' <small style="color:#93a3bb;font-weight:700">· '+esc(rd.petBasis)+'</small>':'')+'</span>'+
+    '<span><b>스킬</b>'+(rd.sk? esc(rd.sk) : '<span style="color:#93a3bb;font-weight:600">리플레이 예약 기록 없음</span>')+'</span>';
+  return '<div class="sc-reco">'+
+    '<div class="sc-rtop"><span class="sc-badge">🏆 추천 파훼덱 1위</span>'+
+      '<span class="sc-wr">'+esc(rd.win)+'<br><small>'+esc(rd.kindTag)+'</small></span></div>'+
+    '<div class="sc-deck">공격 : '+esc(rd.deck.join(' · '))+'</div>'+
+    '<div class="sc-meta">'+meta+'</div>'+
+    '<div class="sc-rcards">'+cards+'</div>'+
+    '<button class="sc-more" type="button" data-sc-more="1">다른 추천덱 · 상세 전적 더 보기 →</button>'+
+  '</div>';
+}
+
+/* ── 5. 화면 그리기 ─────────────────────────────────────────────── */
+var SCS={open:false, url:'', img:null, busy:false, err:'', res:null, swap:-1, locked:false, runId:0};
+function elById(id){ return document.getElementById(id); }
+function dropHTML(){
+  return '<div class="sc-drop" id="sc-drop" role="button" tabindex="0" aria-label="스크린샷 파일 선택">'+
+    '<div class="sc-dico" aria-hidden="true">📸</div>'+
+    '<div class="sc-dt">상대 덱 스크린샷 올리기</div>'+
+    '<div class="sc-dd">눌러서 파일 선택 · 끌어다 놓기 · <b>Ctrl+V</b> 붙여넣기</div>'+
+    '<div class="sc-dn">길드전 리플레이 화면의 <b>아래쪽 상대 팀 3명</b>을 읽습니다<br>이미지는 브라우저 안에서만 분석되고 서버로 전송하지 않습니다</div>'+
+  '</div>';
+}
+function prevHTML(res){
+  var d=res.det, boxes=res.boxes.map(function(b, i){
+    return '<i class="sc-det" style="left:'+(b.ox/d.WO*100).toFixed(2)+'%;top:'+(b.oy/d.HO*100).toFixed(2)+
+      '%;width:'+(b.ow/d.WO*100).toFixed(2)+'%;height:'+(b.oh/d.HO*100).toFixed(2)+'%"><b>'+(i+1)+'</b></i>';
+  }).join('');
+  return '<div class="sc-prev" id="sc-prev" title="다른 스샷 올리기" role="button" tabindex="0" aria-label="다른 스크린샷 올리기">'+
+    '<div class="sc-prev-in"><img id="sc-img" src="'+esc(SCS.url)+'" alt="업로드한 상대 덱 스크린샷">'+
+    '<div class="sc-dets" aria-hidden="true">'+boxes+'</div>'+
+    '<span class="sc-ptag">✓ 영웅 3명 영역 탐지 완료</span></div></div>';
+}
+function scSwapPanelHTML(i){
+  var hs=SCS.res.slotScores[i], names=SCN.heroNames, cur=SCS.heroes[i];
+  var ord=[]; for(var k=0;k<names.length;k++) ord.push(k);
+  ord.sort(function(a,b){ return hs[b]-hs[a]; });
+  var cands=ord.filter(function(x){ return names[x]!==cur; }).slice(0,5).map(function(x){
+    var n=names[x];
+    return '<button class="sc-cand" type="button" data-sc-pick="'+i+'" data-sc-hero="'+esc(n)+'">'+
+      faceHTML(n,'xs',{role:false,el:false})+'<span class="nm">'+esc(n)+'</span><em>'+pctOf(hs[x])+'%</em></button>';
+  }).join('');
+  return '<div class="sc-swapp" id="sc-swapp">'+
+    '<div class="sc-swph"><span>'+(i+1)+'번 슬롯 교체 — 틀렸다면 여기서 바로</span>'+
+      '<button class="sc-swx" type="button" data-sc-swap="-1">닫기 ✕</button></div>'+
+    '<div class="sc-swsub">비슷한 후보 TOP 5</div><div class="sc-cands">'+cands+'</div>'+
+    '<div class="sc-swsub">전체 영웅 검색</div>'+
+    '<input class="sc-sq" id="sc-swq" type="search" placeholder="영웅 이름 · 칭호로 찾기" autocomplete="off" aria-label="교체할 영웅 검색">'+
+    '<div class="sc-sgrid" id="sc-sgrid"></div>'+
+  '</div>';
+}
+function scSwapGridHTML(q){
+  var names=SCN.heroNames, qq=String(q||'').trim().toLowerCase();
+  var list=names.slice();
+  if(qq) list=list.filter(function(n){
+    var h=H[n]||{};
+    return (n+' '+(h.title||'')+' '+(h.role||'')).toLowerCase().indexOf(qq)>=0;
+  });
+  list.sort(function(a,b){
+    var sa=parseInt((H[a]||{}).arena||'0',10)||0, sb=parseInt((H[b]||{}).arena||'0',10)||0;
+    return sb-sa;
+  });
+  if(!list.length) return '<div class="sc-hempty">맞는 영웅이 없습니다. 다른 이름으로 찾아보세요.</div>';
+  var i=SCS.swap;
+  return list.slice(0,60).map(function(n){
+    return '<button class="sc-hpick" type="button" data-sc-pick="'+i+'" data-sc-hero="'+esc(n)+'">'+
+      faceHTML(n,'xs',{role:false,el:false})+'<span class="nm">'+esc(n)+'</span></button>';
+  }).join('');
+}
+function scRender(){
+  var body=elById('sc-body'); if(!body) return;
+  var html='';
+  if(SCS.busy){
+    if(SCS.img) html+='<div class="sc-prev"><div class="sc-prev-in"><img src="'+esc(SCS.url)+'" alt="업로드한 스크린샷"></div></div>';
+    html+='<div class="sc-busy"><span class="sp" aria-hidden="true"></span><div>스크린샷에서 영웅 3명을 찾는 중…</div>'+
+      '<span class="sm">브라우저 안에서만 분석합니다 (서버 전송 없음)</span></div>';
+    body.innerHTML=html; return;
+  }
+  if(SCS.err){
+    html+=dropHTML();
+    html+='<div class="sc-err"><b>인식하지 못했어요</b>'+esc(SCS.err)+'</div>';
+    body.innerHTML=html; return;
+  }
+  if(!SCS.res){ body.innerHTML=dropHTML(); return; }
+  var res=SCS.res;
+  html+=prevHTML(res);
+  html+='<div class="sc-sec"><b>인식된 상대 방어팀 (3명)</b><span>틀리면 탭해서 1초 교체</span></div>';
+  html+='<div class="sc-hgrid">';
+  SCS.heroes.forEach(function(h,i){
+    html+='<div class="sc-hcard"><div class="sc-hava">'+faceHTML(h,'md',{role:false,el:false})+'</div>'+
+      '<div class="sc-hname">'+esc(h)+'</div>'+
+      '<div class="sc-hconf">일치 '+SCS.pcts[i]+'%</div>'+
+      '<button class="sc-swap" type="button" data-sc-swap="'+i+'" aria-expanded="'+(SCS.swap===i)+'">교체 ▼</button></div>';
+  });
+  if(SCS.swap>=0) html+=scSwapPanelHTML(SCS.swap);
+  html+='</div>';
+  html+=scRecoHTML();
+  html+='<div class="sc-note">※ 이미지 분석은 이 브라우저(Canvas) 안에서만 처리되며 서버로 전송하지 않습니다. '+
+    '추천은 길드전 실전 전적·상성으로 고른 <b>1위 공격덱</b>이고, 아래 버튼을 누르면 파훼덱 찾기 전체 결과(3/3 · 2/3 기록)로 이어집니다.</div>';
+  body.innerHTML=html;
+  if(SCS.swap>=0){
+    var q=elById('sc-swq'), g=elById('sc-sgrid');
+    if(g) g.innerHTML=scSwapGridHTML('');
+    if(q) q.value='';
+  }
+}
+
+/* ── 6. 파일 처리 · 분석 ────────────────────────────────────────── */
+function scHandleFile(file){
+  if(!file) return;
+  if(!/^image\//.test(file.type||'')){
+    SCS.err='이미지 파일(JPG · PNG · WebP)만 올릴 수 있습니다.'; SCS.res=null; scRender(); return;
+  }
+  if(file.size>25*1024*1024){
+    SCS.err='이미지가 너무 큽니다(25MB 이하). 스크린샷을 한 장만 올려 주세요.'; SCS.res=null; scRender(); return;
+  }
+  var rid=++SCS.runId;
+  try{ if(SCS.url) URL.revokeObjectURL(SCS.url); }catch(e){}
+  SCS.url=URL.createObjectURL(file);
+  SCS.res=null; SCS.err=''; SCS.swap=-1; SCS.busy=true; SCS.recoData=null;
+  var im=new Image();
+  im.onload=function(){
+    if(rid!==SCS.runId) return;
+    SCS.img=im; scRender();
+    setTimeout(function(){
+      if(rid!==SCS.runId) return;
+      scInit().then(function(){
+        if(rid!==SCS.runId) return;
+        var r=scAnalyze(im);
+        if(rid!==SCS.runId) return;
+        SCS.busy=false;
+        if(!r.ok){ SCS.err=r.err; SCS.res=null; scRender(); return; }
+        SCS.res=r; SCS.heroes=r.heroes.slice(); SCS.pcts=r.pcts.slice();
+        SCS.recoData=scRecoData();
+        scRender();
+      }).catch(function(e){
+        if(rid!==SCS.runId) return;
+        SCS.busy=false; SCS.err='인식 준비 중 오류가 발생했습니다: '+(e&&e.message?e.message:'알 수 없음'); scRender();
+      });
+    }, 30);
+  };
+  im.onerror=function(){
+    if(rid!==SCS.runId) return;
+    SCS.busy=false; SCS.err='이미지를 열지 못했습니다. 다른 스크린샷으로 다시 시도해 주세요.'; scRender();
+  };
+  im.src=SCS.url;
+}
+function scAnalyze(img){
+  var det=scDetect(img);
+  if(!det.chains.length) return {ok:false, err:'스크린샷에서 영웅 카드 3칸을 찾지 못했습니다. 길드전 리플레이 화면(아래쪽 상대 팀)이 크게 보이는 스크린샷을 올려 주세요.'};
+  var chain=det.chains[0];
+  var scored=chain.map(function(box){
+    var sc=scoreCard(img, box);
+    return {box:box, hs:sc.hs, top:sc.top};
+  });
+  scored.sort(function(a,b){ return b.top-a.top; });
+  var sel=scored.slice(0,3).sort(function(a,b){ return a.box.ocx-b.box.ocx; });
+  if(sel.length<3) return {ok:false, err:'영웅 카드가 3칸으로 보이지 않습니다. 리플레이 화면을 조금 더 크게 캡처해 주세요.'};
+  var slotScores=sel.map(function(z){ return z.hs; });
+  var dec=scDecide(slotScores);
+  var heroes=dec.pick.map(function(hi){ return SCN.heroNames[hi]; });
+  var pcts=dec.pick.map(function(hi, i){ return pctOf(slotScores[i][hi]); });
+  return {ok:true, det:det, boxes:sel.map(function(z){ return z.box; }), slotScores:slotScores,
+    heroes:heroes, pcts:pcts, usedDeck:dec.usedDeck};
+}
+
+/* ── 7. 모달 열기/닫기 · 이벤트 ─────────────────────────────────── */
+function scOpen(){
+  if(SCS.open) return;
+  SCS.open=true;
+  SCS.locked=!document.body.classList.contains('lock');
+  if(SCS.locked) document.body.classList.add('lock');
+  var bg=elById('sc-bg'), m=elById('sc');
+  if(bg) bg.classList.add('on');
+  if(m){ m.classList.add('on'); m.setAttribute('aria-hidden','false'); }
+  if(!SCS.res && !SCS.busy && !SCS.err) scRender();
+  setTimeout(function(){ var x=elById('sc-close'); if(x&&x.focus) try{x.focus();}catch(e){} }, 60);
+}
+function scClose(){
+  if(!SCS.open) return;
+  SCS.open=false;
+  var bg=elById('sc-bg'), m=elById('sc');
+  if(bg) bg.classList.remove('on');
+  if(m){ m.classList.remove('on'); m.setAttribute('aria-hidden','true'); }
+  if(SCS.locked){ document.body.classList.remove('lock'); SCS.locked=false; }
+}
+function scPickHero(slot, hero){
+  if(!SCS.res || !hero || !(hero in SCN.heroIdx)) return;
+  SCS.heroes[slot]=hero;
+  var sc=SCS.res.slotScores[slot][SCN.heroIdx[hero]];
+  SCS.pcts[slot]=pctOf(sc);
+  SCS.swap=-1;
+  SCS.recoData=scRecoData();
+  scRender();
+}
+function scToFinder(){
+  if(!SCS.res) return;
+  var hs=SCS.heroes.slice();
+  try{
+    gwState.heroes=hs; gwState.pet=''; gwState.shown=true; gwState.reco=null;
+    scClose();
+    showView('guildwar');
+    if(typeof setGwTab==='function') setGwTab('finder',{scroll:false});
+    gwSlotBar();
+    renderFindResult(true);
+  }catch(e){
+    try{ toast('파훼덱 찾기로 옮기지 못했습니다: '+e.message); }catch(_e){}
+  }
+}
+function scWire(){
+  var open=elById('sc-open'), modal=elById('sc'), fileIn=elById('sc-file');
+  if(!open || !modal || !fileIn || open.dataset.scw) return;
+  open.dataset.scw='1';
+  open.addEventListener('click', function(){ scOpen(); });
+  var cl=elById('sc-close'); if(cl) cl.addEventListener('click', scClose);
+  var bg=elById('sc-bg'); if(bg) bg.addEventListener('click', scClose);
+  fileIn.addEventListener('change', function(){
+    var f=fileIn.files && fileIn.files[0];
+    if(f) scHandleFile(f);
+    try{ fileIn.value=''; }catch(e){}
+  });
+  modal.addEventListener('click', function(e){
+    var t=e.target;
+    var sw=t.closest? t.closest('[data-sc-swap]'):null;
+    if(sw){
+      var v=+sw.getAttribute('data-sc-swap');
+      SCS.swap=(v===SCS.swap)? -1 : v;
+      scRender();
+      return;
+    }
+    var pk=t.closest? t.closest('[data-sc-pick]'):null;
+    if(pk){
+      scPickHero(+pk.getAttribute('data-sc-pick'), pk.getAttribute('data-sc-hero'));
+      return;
+    }
+    if(t.closest && t.closest('[data-sc-more]')){ scToFinder(); return; }
+    if(t.closest && (t.closest('#sc-drop')||t.closest('#sc-prev'))){
+      try{ fileIn.click(); }catch(e){}
+      return;
+    }
+  });
+  modal.addEventListener('keydown', function(e){
+    if(e.key==='Enter' || e.key===' '){
+      var t=e.target;
+      if(t && (t.id==='sc-drop' || t.id==='sc-prev')){ e.preventDefault(); try{ fileIn.click(); }catch(_e){} }
+    }
+  });
+  modal.addEventListener('input', function(e){
+    if(e.target && e.target.id==='sc-swq'){
+      var g=elById('sc-sgrid');
+      if(g) g.innerHTML=scSwapGridHTML(e.target.value);
+    }
+  });
+  /* 드래그앤드롭 */
+  var body=elById('sc-body');
+  if(body){
+    ['dragenter','dragover'].forEach(function(ev){
+      body.addEventListener(ev, function(e){ e.preventDefault(); e.stopPropagation();
+        var d=elById('sc-drop'); if(d) d.classList.add('drg'); });
+    });
+    body.addEventListener('dragleave', function(e){ e.preventDefault();
+      var d=elById('sc-drop'); if(d) d.classList.remove('drg'); });
+    body.addEventListener('drop', function(e){
+      e.preventDefault(); e.stopPropagation();
+      var d=elById('sc-drop'); if(d) d.classList.remove('drg');
+      var f=e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if(f) scHandleFile(f);
+    });
+  }
+  /* 클립보드 붙여넣기 (Ctrl+V) */
+  document.addEventListener('paste', function(e){
+    if(!SCS.open) return;
+    var cd=e.clipboardData; if(!cd) return;
+    var f=null, i;
+    if(cd.items){
+      for(i=0;i<cd.items.length;i++){
+        var it=cd.items[i];
+        if(it && it.kind==='file' && /^image\//.test(it.type||'')){
+          f=it.getAsFile(); if(f) break;
+        }
+      }
+    }
+    if(f){ e.preventDefault(); scHandleFile(f); }
+  });
+  document.addEventListener('keydown', function(e){
+    if(SCS.open && e.key==='Escape'){ scClose(); }
+  });
+}
+
+window.SC={
+  open:scOpen, close:scClose, init:scInit, detect:scDetect, scoreCard:scoreCard,
+  scoreCrop76:scoreCrop76, analyze:scAnalyze, render:scRender, toFinder:scToFinder,
+  state:SCS, engine:SCN, params:{co:P_CO.length, f1:P_F1.length, f2:P_F2.length}
+};
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', scWire, false);
+else scWire();
 })();
 </script>
 </body>
