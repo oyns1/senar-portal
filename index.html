@@ -3163,6 +3163,46 @@ input,textarea,select,option,[contenteditable=""],[contenteditable="true"],
   .sc-busy .sp{animation:none}
 }
 </style>
+<style id="gwscancss">
+/* ══════════════════════════════════════════════════════════════════
+   📸 길드전 상단 서브 내비게이션 '스샷 찾기' 버튼 · 2026-12-16
+   · ⚔️ 파훼덱 찾기 바로 오른쪽(두 번째 자리)에 배치 — 스크롤 없이
+     SC.open() 모달을 연다. 아래 검색줄의 기존 #sc-open 버튼은 그대로 유지.
+   · 시안 블루 그라디언트 + 골드 테두리·글로우로 한눈에 띄되
+     기존 서브 탭(금색 선택 / 유리질 비선택)과 조화롭게 구분한다.
+   · 버튼은 .gw-tab 의 크기·정렬을 그대로 쓰고 색만 덮는다.
+   ══════════════════════════════════════════════════════════════════ */
+#gw-subnav .gw-scan{
+  color:#fff;
+  border-color:rgba(245,208,118,.82);
+  background:linear-gradient(135deg,#1d4ed8 0%,#1e5fc9 46%,#0e7490 100%);
+  box-shadow:0 0 0 1px rgba(245,208,118,.16),0 12px 24px -16px rgba(56,189,248,.95),
+    0 0 18px -6px rgba(245,208,118,.45),inset 0 1px 0 rgba(255,255,255,.3);
+  font-weight:900;
+}
+#gw-subnav .gw-scan .gwe{filter:none;font-size:13px}
+#gw-subnav .gw-scan .gwt{color:#fff;text-shadow:0 1px 2px rgba(4,14,30,.5)}
+#gw-subnav .gw-scan:hover{
+  color:#fff;filter:brightness(1.09);
+  border-color:#f8e2a6;
+  background:linear-gradient(135deg,#2563eb 0%,#1b74cf 46%,#0b7f9c 100%);
+}
+#gw-subnav .gw-scan:active{transform:translateY(1px)}
+#gw-subnav .gw-scan:focus-visible{outline:2px solid rgba(125,211,252,.92);outline-offset:2px}
+
+/* 서브 탭 5개 + 스샷 찾기 = 6개.
+   · 900px 이상: 한 줄
+   · 461~899px : 3개씩 2줄 (자연 줄바꿈으로 1개만 남는 어정쩡함 방지)
+   · 460px 이하: 2개씩 3줄 — 기존 '마지막 탭만 한 줄 전체' 규칙은 홀수 개일 때만 적용 */
+@media (min-width:461px) and (max-width:899px){
+  #gw-subnav .gw-tab{flex:1 1 calc(33.333% - 4px)}
+}
+@media (max-width:460px){
+  #gw-subnav .gw-tab:last-child:nth-child(even){flex:1 1 calc(50% - 2px)}
+  #gw-subnav .gw-tab:last-child:nth-child(odd){flex:1 1 100%}
+  #gw-subnav .gw-scan .gwe{font-size:11.5px}
+}
+</style>
 <style id="pcfit-css">
 /* ══════════════════════════════════════════════════════════════════
    PC·태블릿 가로 화면 맞춤 (2026-12-16) — 9:16 영상의 뇌신·성채를 자르지 않는다
@@ -3583,6 +3623,7 @@ input,textarea,select,option,[contenteditable=""],[contenteditable="true"],
     <div class="gw-subnav-wrap">
       <nav class="gw-subnav" id="gw-subnav" role="tablist" aria-label="길드전 하위 메뉴">
         <button class="gw-tab" type="button" role="tab" data-gwtab="finder" aria-selected="true"><span class="gwe" aria-hidden="true">⚔️</span><span class="gwt">파훼덱 찾기</span></button>
+        <button class="gw-tab gw-scan" id="gw-scan-top" type="button" aria-label="상대 덱 스크린샷으로 파훼덱 찾기" aria-haspopup="dialog" aria-controls="sc"><span class="gwe" aria-hidden="true">📸</span><span class="gwt">스샷 찾기</span></button>
         <button class="gw-tab" type="button" role="tab" data-gwtab="defense5" aria-selected="false"><span class="gwe" aria-hidden="true">🏆</span><span class="gwt">아군 방어 5팀</span></button>
         <button class="gw-tab" type="button" role="tab" data-gwtab="newmeta" aria-selected="false"><span class="gwe" aria-hidden="true">🔥</span><span class="gwt">신메타·주의</span></button>
         <button class="gw-tab" type="button" role="tab" data-gwtab="info" aria-selected="false"><span class="gwe" aria-hidden="true">📜</span><span class="gwt">진행·규칙</span></button>
@@ -10824,6 +10865,26 @@ window.SC={
 };
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', scWire, false);
 else scWire();
+})();
+</script>
+<script id="gwscanjs">
+/* 길드전 상단 서브 내비게이션 '📸 스샷 찾기' → SC.open() 모달 */
+(function(){
+  function wireGwScanTop(){
+    var b=document.getElementById('gw-scan-top');
+    if(!b) return;
+    if(b.dataset && b.dataset.gwscanWired) return;
+    if(b.dataset) b.dataset.gwscanWired='1';
+    b.addEventListener('click', function(e){
+      if(e && e.preventDefault) e.preventDefault();
+      if(window.SC && typeof window.SC.open==='function'){ window.SC.open(); return; }
+      var low=document.getElementById('sc-open');
+      if(low) low.click();
+    });
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wireGwScanTop, false);
+  else wireGwScanTop();
+  window.__wireGwScanTop=wireGwScanTop;
 })();
 </script>
 </body>
