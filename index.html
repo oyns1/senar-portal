@@ -4552,8 +4552,14 @@ function gwIndex(){
     if(!m||!m.d||m.d.length!==3) return;
     const dk=gwKey(m.d), ar=gwArchOf(m.d).k;
     const bag=idx.byDef[dk]=idx.byDef[dk]||{d:m.d,b:m.b||0,h:m.h,c:m.c,ar:ar,rows:[]};
+    /* 실전 기록과 시뮬레이션 행을 나눠 둔다. 실전이 하나라도 있으면 시뮬은 쓰지 않고,
+       시뮬밖에 없는 방어덱(기드온 신캐표 등)만 시뮬을 근거로 남긴다. */
+    const realRows=[], simRows=[];
     (m.rows||[]).forEach(r=>{
       if(!r||!r.h||r.h.length!==3||!(r.g>0)) return;
+      (r.kind==='sim'? simRows : realRows).push(r);
+    });
+    (realRows.length? realRows : simRows).forEach(r=>{
       bag.rows.push(r);
       const tk=gwKey(r.h);
       const t=idx.teams[tk]=idx.teams[tk]||{h:r.h,g:0,w:0,arch:{}};
@@ -5238,13 +5244,18 @@ function buildTable(rows,title){
 }
 function confBadge(c){
   const k=c&&c.conf; if(!k) return '';
+  const d=(c&&c.defense)||{};
+  const evidence=(isDefenseCard(c)&&d.battles)? ' · '+d.battles+'판'+(d.hold!=null?' · 방어율 '+Number(d.hold).toFixed(1)+'%':''):'';
   const st= k==='확실'? 'border-color:rgba(92,201,167,.55);color:#a9ecd2'
         : k==='유튜브'? 'border-color:rgba(107,146,224,.6);color:#a9c2f0'
+        : k==='표본 없음'? 'border-color:rgba(150,160,180,.4);color:#a9b2c3'
         : 'border-color:rgba(240,208,90,.5);color:#f0dca6';
   const tip= k==='확실'? '실전 20판 이상 기록 또는 세나리뷰 카운터 문장으로 확인된 파훼덱'
         : k==='유튜브'? '유튜브에서 확인된 조합 — 우리 실전 표본은 아직 없음'
+        : k==='표본 없음'? '실전 표본이 없거나 5판 미만 — 확정 파훼덱이 아닙니다'
         : '실전 10~19판 표본으로 확인된 파훼덱';
-  return '<span class="hitbadge" style="'+st+'" title="'+esc(tip)+'">'+esc(k)+'</span>';
+  return '<span class="hitbadge" style="'+st+'" title="'+esc(tip)+'">'+esc(k)+''+
+    (evidence?'<span style="opacity:.8;font-weight:800;margin-left:4px">'+esc(evidence)+'</span>':'')+'</span>';
 }
 function cutTable(rows){
   if(!rows||!rows.length) return '';
@@ -5274,7 +5285,8 @@ function gwCard(c,i){
   if(hold) meta.push('방어율 '+hold);
   if(d.type) meta.push(d.type);
   if(d.pet) meta.push('펫 '+d.pet);
-  const tips=(c.tips&&c.tips.length)?'<span class="lbl">파훼 핵심</span><ul class="note-list">'+c.tips.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>':'';
+  const sNote=(c.sampleNote)?'<div class="tiny" style="color:#e8c98a;margin:7px 0 2px;line-height:1.5">⚑ '+esc(c.sampleNote)+'</div>':'';
+  const tips=sNote+((c.tips&&c.tips.length)?'<span class="lbl">파훼 핵심</span><ul class="note-list">'+c.tips.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>':'');
 
   /* 방어덱이 없는 카드 = 공격 조합 카드(기드온 공격 등). 방어 매칭에는 쓰지 않고
      이 조합이 이기는 방어덱 표를 보여준다. */
@@ -5311,7 +5323,7 @@ function gwCard(c,i){
     '<div class="gwbody">'+
       '<div class="vs">'+vsPanelMine(a)+'<div class="vsbadge"><span>VS</span></div>'+vsPanelFoe(d)+'</div>'+
       ((a.heroes&&a.heroes.length)?
-        '<div class="side atk"><h4>추천 파훼덱 '+((a.real||a.date)?'<span>'+(a.real?('실전 '+esc(a.real)):'')+(a.date?(a.real?' · ':'')+esc(a.date):'')+'</span>':'')+
+        '<div class="side atk"><h4>추천 파훼덱 '+((a.real||a.date||a.sim)?'<span>'+(a.real?((a.realKind==='sim'?'시뮬 ':'실전 ')+esc(a.real)):'')+(a.sim?(a.real?' · ':'')+'시뮬 '+esc(a.sim):'')+((a.real||a.sim)&&a.date?' · ':'')+(a.date?esc(a.date):'')+'</span>':'')+
           (a.src?'<span class="tag" style="font-size:9.5px;margin-left:5px">'+esc(a.src)+'</span>':'')+'</h4>'+
           '<div class="wraprow" style="gap:5px;margin-bottom:8px">'+a.heroes.map(n=>heroChip(n)).join('')+'</div>'+
           (a.skills&&a.skills.length? '<span class="lbl" style="margin-top:4px">스킬 예약 1 → 2 → 3'+(a.planFrom?' <span style="color:#7883a0;font-weight:600">('+esc(a.planFrom.join(' · '))+' 기준 리플레이)</span>':'')+'</span>'+skillFlow(a.skills):'')+
