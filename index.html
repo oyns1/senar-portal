@@ -3203,6 +3203,500 @@ input,textarea,select,option,[contenteditable=""],[contenteditable="true"],
   #gw-subnav .gw-scan .gwe{font-size:11.5px}
 }
 </style>
+<style id="alivecss">
+/* ═══════════ 살아 움직이는 네모 초상화 (177명) ═══════════
+   정지 스프라이트 위에 애니메이션 시트 한 칸을 겹쳐 두고, 화면에 보이는 것만
+   프레임을 넘긴다. 시트는 images/alive/s1~23.webp (2304×1024 · 18프레임 · 8행). */
+
+.pf>.aliv{
+  position:absolute; inset:2px; border-radius:inherit; pointer-events:none;
+  background-repeat:no-repeat; background-color:#080b14;
+  opacity:0; transition:opacity .32s ease;
+}
+.pf.lg>.aliv{inset:2.5px}
+.pf.full>.aliv{inset:2px}
+.pf.alive>.aliv{opacity:1}
+.pf.alive>i>.spr,.pf.alive>i>img,.pf.alive>i>.crest{opacity:0;transition:opacity .32s ease}
+/* 움직임을 줄이도록 설정한 기기에서는 애니메이션을 켜지 않는다(정지 초상화 유지) */
+@media (prefers-reduced-motion: reduce){
+  .pf.alive>.aliv{opacity:0}
+}
+</style>
+<style id="scmcss">
+/* ══════════════════════════════════════════════════════════════════
+   📸 다중 스샷 일괄(2~5장) · 겹침 없는 3연전 플랜 · 2026-12-17
+   승인 시안: scratch/sena/ultra_frames/01_multi_scan.png
+   · 기존 1장 모드(#sc-body 의 .sc-*)는 그대로 두고, 모드 스위치 + 3연전 화면만 얹는다.
+   · 색은 기존 스캐너(시안 블루 #38bdf8 · 골드 #f5c451)를 그대로 쓴다.
+   ══════════════════════════════════════════════════════════════════ */
+/* ── 모드 전환 스위치 (모달 상단 · 두 모드 모두에서 보인다) ── */
+.scm-modes{display:flex;align-items:stretch;gap:5px;margin:0 0 10px;padding:4px;border-radius:11px;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+.scm-mode{flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:4px;
+  font-family:inherit;font-size:11.5px;font-weight:800;letter-spacing:-.02em;color:#a9b8cf;white-space:nowrap;
+  background:transparent;border:1px solid transparent;border-radius:8px;padding:7px 4px;cursor:pointer;
+  transition:color .15s,background .15s,border-color .15s;-webkit-tap-highlight-color:transparent}
+.scm-mode small{font-size:9.5px;font-weight:800;color:#7f8ea6}
+.scm-mode:hover{color:#e6eefb}
+.scm-mode.on{color:#04121f;background:linear-gradient(135deg,#7dd3fc,#38bdf8);border-color:rgba(125,211,252,.9);
+  box-shadow:0 6px 16px -10px rgba(56,189,248,.9)}
+.scm-mode.on small{color:#0b3b52}
+.scm-mode:focus-visible{outline:2px solid rgba(125,211,252,.85);outline-offset:2px}
+
+/* ── 다시 올리기 · 판독 중 미리보기 ── */
+.scm-redrop{display:flex;align-items:center;justify-content:center;gap:6px;margin:0 0 9px;padding:8px;
+  border:1.5px dashed rgba(125,211,252,.42);border-radius:10px;background:rgba(56,189,248,.06);
+  font-size:11px;font-weight:800;color:#9ed4f5;cursor:pointer}
+.scm-redrop:hover{border-color:#7dd3fc;color:#d6efff}
+.scm-redrop:focus-visible{outline:2px solid rgba(125,211,252,.8);outline-offset:2px}
+.scm-thumbs{display:flex;gap:5px;justify-content:center;margin-bottom:8px;flex-wrap:wrap}
+.scm-thumbs img{width:56px;height:38px;object-fit:cover;border-radius:6px;opacity:.8;
+  border:1px solid rgba(255,255,255,.16)}
+
+/* ── 라운드 카드 (1R · 2R · 3R) ── */
+.scm-rounds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:11px}
+.scm-rc{min-width:0;background:rgba(255,255,255,.045);border:1px solid rgba(245,196,81,.3);border-radius:11px;
+  padding:7px 5px 6px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.scm-rc.bad{border-color:rgba(248,113,113,.4);background:rgba(239,68,68,.07)}
+.scm-rc-hd{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-bottom:5px}
+.scm-rno{font-size:11px;font-weight:900;color:#111827;background:linear-gradient(90deg,#fbbf24,#fcd34d);
+  border-radius:5px;padding:2px 5px;line-height:1.2}
+.scm-rc-tag{font-size:8.5px;font-weight:800;color:#93a3bb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scm-faces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;justify-items:center}
+.scm-f{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;line-height:0;
+  border-radius:9px;-webkit-tap-highlight-color:transparent}
+.scm-f .pf{width:100%;max-width:34px;height:auto;aspect-ratio:1/1;border-radius:9px;padding:1.5px}
+.scm-f .pf>i{border-radius:7px}
+.scm-f:hover .pf,.scm-f:focus-visible .pf{box-shadow:0 0 0 2px rgba(125,211,252,.85),0 6px 14px -10px #000}
+.scm-f:focus-visible{outline:0}
+.scm-rc-ft{margin-top:5px;text-align:center;font-size:9px;font-weight:800;color:#4ade80}
+.scm-rc-bad{margin:6px 0 2px;text-align:center;font-size:9.5px;font-weight:800;color:#fecaca;line-height:1.45}
+.scm-rc-bad span{display:block;font-size:8.5px;font-weight:600;color:#e8a4a4}
+.scm-swapwrap{margin:0 0 11px}
+
+/* ── 3연전 플랜 ── */
+.sc-plan{background:linear-gradient(135deg,rgba(245,196,81,.11),rgba(15,23,42,.96));
+  border:1px solid rgba(245,196,81,.42);border-radius:14px;padding:11px 10px 10px;
+  box-shadow:0 18px 44px -30px rgba(245,196,81,.5),inset 0 1px 0 rgba(255,255,255,.06)}
+.sc-plan.empty .sc-why{margin-top:4px}
+.sc-plan-hd{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.sc-plan-hd b{font-size:12.5px;font-weight:900;color:#f6e8c4;letter-spacing:-.02em}
+.scm-pill{display:inline-block;font-size:9.5px;font-weight:900;white-space:nowrap;border-radius:6px;padding:3px 7px;
+  letter-spacing:-.01em}
+.scm-pill.ok{color:#052e1b;background:linear-gradient(90deg,#4ade80,#86efac)}
+.scm-pill.warn{color:#3a1a05;background:linear-gradient(90deg,#fbbf24,#fcd34d);max-width:100%;
+  overflow:hidden;text-overflow:ellipsis}
+.scm-rows{display:flex;flex-direction:column;gap:6px;margin-bottom:9px}
+.scm-row{display:flex;align-items:center;gap:6px;min-width:0;background:rgba(7,11,20,.62);
+  border:1px solid rgba(245,196,81,.2);border-radius:10px;padding:6px 7px}
+.scm-r{flex:0 0 auto;font-size:10.5px;font-weight:900;color:#111827;background:linear-gradient(90deg,#fbbf24,#fcd34d);
+  border-radius:5px;padding:2px 5px;line-height:1.3}
+.scm-row .team{flex:0 0 auto;display:inline-flex;gap:2px}
+.scm-row .team .pf{width:28px;height:28px;border-radius:9px;padding:1.5px}
+.scm-row .team .pf>i{border-radius:7px}
+.scm-nm{flex:1 1 auto;min-width:0;font-size:10.5px;font-weight:800;color:#e6eefb;line-height:1.3;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.scm-nm em{display:block;font-style:normal;font-size:8.5px;font-weight:700;color:#93a3bb;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.scm-pet{flex:0 0 auto;font-size:9.5px;font-weight:800;color:#ffe2a1;background:rgba(245,196,81,.14);
+  border:1px solid rgba(245,196,81,.3);border-radius:6px;padding:2px 5px;white-space:nowrap}
+.scm-w{flex:0 0 auto;font-size:12px;font-weight:900;color:#4ade80;letter-spacing:-.02em}
+.scm-go{flex:0 0 auto;font-family:inherit;font-size:10px;font-weight:800;color:#cbd5e1;background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.14);border-radius:6px;padding:3px 5px;line-height:1;cursor:pointer}
+.scm-go:hover{color:#fff;border-color:rgba(125,211,252,.5)}
+.scm-total{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 9px;border-radius:11px;
+  background:rgba(7,11,20,.72);border:1px solid rgba(245,196,81,.26)}
+.scm-tt{min-width:0}
+.scm-tt b{display:block;font-size:11px;font-weight:900;color:#f6e8c4;letter-spacing:-.02em}
+.scm-tt small{display:block;font-size:9px;font-weight:700;color:#93a3bb;line-height:1.4;margin-top:2px}
+.scm-tv{flex:0 0 auto;font-size:26px;font-weight:900;color:#ffe2a1;line-height:1;letter-spacing:-.03em;
+  text-shadow:0 0 22px rgba(245,196,81,.35)}
+.scm-tv small{font-size:12px;font-weight:800;margin-left:1px}
+.scm-warnline{margin-top:7px;font-size:9.5px;font-weight:700;color:#fcd34d;line-height:1.5}
+.scm-log{margin-top:8px;font-size:9px;font-weight:700;color:#7f8ca3;line-height:1.6;letter-spacing:-.01em}
+.scm-log b{color:#b9c8dd}
+
+@media (max-width:380px){
+  .scm-mode{font-size:11px;padding:6px 3px}
+  .scm-mode small{display:none}
+  .scm-rc-tag{display:none}
+  .scm-row .team .pf{width:24px;height:24px}
+  .scm-tv{font-size:22px}
+}
+@media (prefers-reduced-motion:reduce){
+  .scm-mode,.scm-redrop{transition:none}
+}
+</style>
+<style id="seccss">
+/* ══════════════════════════════════════════════════════════════════
+   🔒 길드원 워터마크 · 데이터 보호 · 2026-12-17
+   승인 시안: scratch/sena/ultra_frames/08_watermark.png
+   · 로그인한 길드원 화면 위에 BYEOKRYEOK · 닉네임 · 날짜 대각선 워터마크를 5%로만 깐다.
+   · position:fixed + pointer-events:none → 터치·스크롤·선택을 전혀 막지 않는다.
+   · 글자는 DOM 텍스트가 아니라 SVG 배경 → 복사·드래그로 긁히지 않는다.
+   ══════════════════════════════════════════════════════════════════ */
+.byeok-wm{position:fixed;inset:0;z-index:2;display:none;pointer-events:none;
+  opacity:.05;background-repeat:repeat;background-position:0 0;background-size:360px 200px;
+  contain:layout paint;-webkit-user-select:none;-moz-user-select:none;user-select:none;
+  transition:opacity .35s ease}
+.byeok-wm.on{display:block}
+@media print{.byeok-wm{opacity:.09}}
+
+/* 👑 관리자 탭 안 보안 상태 1줄 (일반 길드원 화면에는 나오지 않는다) */
+.admsec{display:flex;align-items:center;flex-wrap:nowrap;gap:6px;margin-top:9px;padding:8px 11px;border-radius:10px;
+  font-size:11px;font-weight:800;color:#d6e8d2;background:rgba(74,222,128,.08);
+  border:1px solid rgba(74,222,128,.3);letter-spacing:-.01em;line-height:1.4;min-width:0}
+.admsec>span:nth-child(2){flex:0 0 auto;white-space:nowrap}
+.admsec .dot{flex:0 0 auto;width:7px;height:7px;border-radius:50%;background:#4ade80;
+  box-shadow:0 0 9px rgba(74,222,128,.9)}
+.admsec b{color:#f4dfa8;font-weight:900}
+.admsec small{font-size:9.5px;font-weight:700;color:#9fb7a9;letter-spacing:0;min-width:0;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+</style>
+<style id="spcss">
+/* ══════════════════════════════════════════════════════════════════
+   📋 길드 30인 통합 스펙 DB (2026-12-17 · 2번)
+   주력 영웅·초월·속공·66반지 등록/수정 + 30명 필터·검색·정렬
+   저장: 이 브라우저(localStorage) → JSON 내보내기/불러오기로 공유
+   ══════════════════════════════════════════════════════════════════ */
+.spwrap{margin-top:14px}
+.sp-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.sp-hd .t{min-width:0}
+.sp-hd .t b{display:flex;align-items:center;gap:7px;font-size:15px;font-weight:800;letter-spacing:-.03em;color:#f2e6c4}
+.sp-hd .t b::before{content:'';width:6px;height:6px;transform:rotate(45deg);background:linear-gradient(180deg,#f6e7bd,#c9a44e);
+  box-shadow:0 0 10px rgba(232,198,106,.7);flex:0 0 6px}
+.sp-hd .t span{display:block;font-size:11px;color:#7f8a9d;font-weight:600;margin-top:3px}
+.sp-acts{display:flex;flex-wrap:wrap;gap:5px}
+
+.sp-kpi{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:10px}
+.sp-kpi>div{background:linear-gradient(168deg,rgba(20,28,46,.8),rgba(9,13,22,.9));border:1px solid rgba(232,198,106,.14);
+  border-radius:11px;padding:7px 8px;min-width:0}
+.sp-kpi .k{font-size:9.5px;color:#7f8a9d;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp-kpi .v{font-family:'Barlow Condensed','Pretendard',sans-serif;font-size:19px;font-weight:700;color:#f3e6c1;letter-spacing:.02em;line-height:1.2}
+.sp-kpi .v small{font-size:10px;color:#8b95a8;font-weight:700;margin-left:1px}
+@media (max-width:460px){.sp-kpi{grid-template-columns:repeat(3,1fr)}}
+
+.sp-filter{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:9px}
+.sp-filter .search{flex:1 1 160px}
+.sp-sort{display:flex;flex-wrap:wrap;gap:4px}
+.sp-sort button{font-family:inherit;font-size:10.5px;font-weight:800;color:#b9c2d2;background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:4px 9px;cursor:pointer;white-space:nowrap}
+.sp-sort button:hover{color:#f2e6c8;border-color:rgba(232,198,106,.4)}
+.sp-sort button[aria-pressed="true"]{color:#241a07;background:linear-gradient(180deg,#f6e7bd,#d5b76c);border-color:rgba(255,238,199,.5)}
+
+.sp-list{display:flex;flex-direction:column;gap:6px}
+.sp-row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;
+  background:rgba(255,255,255,.028);border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:8px 9px}
+.sp-row.me{border-color:rgba(232,198,106,.4);background:rgba(232,198,106,.06)}
+.sp-row .who{min-width:0;display:flex;align-items:center;gap:8px}
+.sp-row .who .nm{font-size:12.5px;font-weight:800;color:#f0e6cf;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp-row .who .nm .crown{font-size:10px;margin-left:3px}
+.sp-row .who .sub{font-size:10px;color:#8b95a8;font-weight:700;white-space:nowrap}
+.sp-row .mains{display:flex;gap:3px;align-items:center;margin-top:3px}
+.sp-row .mains .pf{width:24px;height:24px;border-radius:7px}
+.sp-row .tags{display:flex;flex-wrap:wrap;gap:3px;margin-top:4px}
+.sp-tag{font-size:9px;font-weight:800;border-radius:999px;padding:1px 6px;border:1px solid rgba(255,255,255,.12);
+  color:#b7c0d2;background:rgba(255,255,255,.04);white-space:nowrap}
+.sp-tag.gold{color:#f6e7bd;border-color:rgba(232,198,106,.4);background:rgba(141,106,36,.22)}
+.sp-tag.blue{color:#bcd6f5;border-color:rgba(74,149,226,.4);background:rgba(30,60,110,.3)}
+.sp-tag.red{color:#ffc2b4;border-color:rgba(226,96,74,.4);background:rgba(122,58,48,.22)}
+.sp-row .rt{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.sp-row .spd{font-family:'Barlow Condensed','Pretendard',sans-serif;font-size:16px;font-weight:700;color:#f6e7bd;line-height:1}
+.sp-row .spd small{font-size:9px;color:#7f8a9d;font-weight:700;margin-left:2px}
+.sp-row .edit{font-family:inherit;font-size:10px;font-weight:800;color:#c9d2e2;background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.12);border-radius:7px;padding:3px 7px;cursor:pointer}
+.sp-row .edit:hover{color:#f6e7bd;border-color:rgba(232,198,106,.45)}
+.sp-empty{padding:14px;border-radius:12px;background:rgba(255,255,255,.028);border:1px dashed rgba(232,198,106,.24);
+  font-size:11.5px;color:#8b95a8;line-height:1.6;text-align:center}
+
+.sp-edit{margin-top:10px;border:1px solid rgba(232,198,106,.3);border-radius:14px;background:rgba(9,13,22,.62);padding:11px}
+.sp-edit[hidden]{display:none}
+.sp-edit h5{font-size:12px;font-weight:800;color:#f0dca6;margin:0 0 8px;display:flex;align-items:center;gap:6px}
+.sp-edit h5 span{font-size:9.5px;color:#7f8a9d;font-weight:700}
+.sp-f{display:flex;flex-direction:column;gap:3px;min-width:0}
+.sp-f label{font-size:10px;font-weight:800;color:#8b95a8}
+.sp-f input,.sp-f select{font-family:inherit;font-size:12px;font-weight:700;color:#f0e6cf;
+  background:rgba(0,0,0,.34);border:1px solid rgba(255,255,255,.1);border-radius:9px;padding:7px 9px;outline:0;min-width:0;width:100%}
+.sp-f input:focus,.sp-f select:focus{border-color:rgba(232,198,106,.5)}
+.sp-f3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.sp-f2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.sp-f1{display:grid;grid-template-columns:1fr;gap:6px;margin-top:6px}
+.sp-chk{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:800;color:#c3ccda;
+  background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.1);border-radius:9px;padding:7px 9px;cursor:pointer;height:100%}
+.sp-edit .ft{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.sp-note{font-size:10px;color:#8b95a8;line-height:1.6;margin:10px 0 16px;padding:8px 10px;border-radius:10px;
+  background:rgba(255,255,255,.028);border:1px solid rgba(255,255,255,.055)}
+.sp-note b{color:#c9b98d}
+</style>
+<style id="diagcss">
+/* ══════════════════════════════════════════════════════════════════
+   🧪 진단 · 시뮬 (2026-12-17) — 3번 킬각/생존 컷 · 4번 스탯창 진단 · 6번 세트·반지 샌드박스
+   모두 data.js 의 실제 값(hb.base·gearPresets.modes·gearSets·ringInfo)만 쓴다.
+   ══════════════════════════════════════════════════════════════════ */
+.dg-tools{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 10px}
+.dg-tool{display:flex;flex-direction:column;align-items:flex-start;gap:2px;font-family:inherit;
+  border:1px solid rgba(232,198,106,.18);border-radius:12px;background:rgba(16,23,38,.72);
+  color:#b7c0d2;padding:9px 10px;cursor:pointer;text-align:left;
+  transition:border-color .16s,background .16s,color .16s,box-shadow .16s}
+.dg-tool b{font-size:12px;font-weight:800;letter-spacing:-.02em;color:#e7dcc2;display:flex;align-items:center;gap:5px}
+.dg-tool small{font-size:9.5px;color:#7f8a9d;font-weight:600;line-height:1.3}
+.dg-tool:hover{border-color:rgba(232,198,106,.4);background:rgba(232,198,106,.06)}
+.dg-tool[aria-pressed="true"]{border-color:rgba(255,238,199,.55);
+  background:linear-gradient(180deg,rgba(248,234,197,.95),rgba(216,186,114,.92));box-shadow:0 10px 24px -16px rgba(232,198,106,.9)}
+.dg-tool[aria-pressed="true"] b{color:#241a07}
+.dg-tool[aria-pressed="true"] small{color:#5a4a19}
+@media (max-width:430px){
+  .dg-tools{gap:4px}
+  .dg-tool{align-items:center;text-align:center;padding:7px 4px;gap:1px}
+  .dg-tool b{font-size:10.5px;line-height:1.25;justify-content:center;gap:3px}
+  .dg-tool small{display:none}
+}
+
+/* 장비 판매 탭은 PC 넓은 화면에서 2단 그리드다 — 진단은 두 단을 다 쓰는 줄로 둔다 */
+@media (min-width:900px){
+  #v-gear #dg-sec{grid-column:1 / -1}
+  #v-gear #dg-sec .dg-grid.two{grid-template-columns:1fr 1fr}
+}
+
+.dg-hint{font-size:10.5px;color:#7f8a9d;font-weight:700;padding:2px 2px 0}
+.dg-open{animation:dgIn .22s ease both}
+@keyframes dgIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.dg-openhd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px}
+.dg-openhd span{font-size:10px;color:#7f8a9d;font-weight:700}
+.dg-close{font-family:inherit;font-size:10px;font-weight:800;color:#c9d2e2;background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:3px 9px;cursor:pointer}
+.dg-close:hover{color:#f6e7bd;border-color:rgba(232,198,106,.45)}
+
+.dg-sub{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 12px}
+.dg-sub .dg-chiplb{font-size:10.5px;font-weight:800;color:#8b95a8}
+.dg-chip{font-family:inherit;font-size:10.5px;font-weight:800;color:#b9c2d2;background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:4px 9px;cursor:pointer}
+.dg-chip:hover{color:#f2e6c8;border-color:rgba(232,198,106,.4)}
+.dg-chip[aria-pressed="true"]{color:#241a07;background:linear-gradient(180deg,#f6e7bd,#d5b76c);border-color:rgba(255,238,199,.5)}
+.dg-chip[disabled]{opacity:.35;pointer-events:none}
+
+.dg-grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:760px){.dg-grid.two{grid-template-columns:1fr 1fr;gap:14px}}
+.dg-box{border:1px solid rgba(232,198,106,.14);border-radius:14px;background:rgba(9,13,22,.55);padding:11px}
+.dg-box>h4{font-size:11.5px;font-weight:800;color:#e8d8ac;margin:0 0 8px;display:flex;align-items:center;gap:6px}
+.dg-box>h4 span{font-size:9.5px;font-weight:700;color:#7f8a9d}
+
+.dg-hero{display:flex;align-items:center;gap:9px;margin-bottom:9px}
+.dg-hero .pf{width:40px;height:40px;flex:0 0 40px;border-radius:12px}
+.dg-hero .nm{font-size:13px;font-weight:800;color:#f3e6c1;line-height:1.2}
+.dg-hero .rl{font-size:10px;color:#8d97a9;font-weight:700}
+.dg-hin{display:flex;align-items:center;gap:6px;position:relative}
+.dg-hin input{flex:1;min-width:0;font-family:inherit;font-size:13px;font-weight:800;color:#f3e6c1;
+  background:rgba(0,0,0,.34);border:1px solid rgba(232,198,106,.2);border-radius:10px;padding:8px 10px;outline:0}
+.dg-hin input:focus{border-color:rgba(232,198,106,.55)}
+.dg-hin .sw{font-family:inherit;font-size:14px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);
+  color:#c9d2e2;border-radius:9px;padding:6px 8px;cursor:pointer}
+.dg-stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.dg-stats3>div{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:9px;padding:5px 7px}
+.dg-stats3 .k{font-size:9.5px;color:#7f8a9d;font-weight:700}
+.dg-stats3 .v{font-family:'Barlow Condensed','Pretendard',sans-serif;font-size:14px;font-weight:700;color:#f0e2bd;letter-spacing:.02em}
+
+.dg-fields{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+@media (min-width:760px){.dg-fields{grid-template-columns:repeat(3,1fr)}}
+.dg-f{display:flex;flex-direction:column;gap:3px;min-width:0}
+.dg-f label{font-size:10px;font-weight:800;color:#8b95a8;display:flex;align-items:center;gap:4px}
+.dg-f label i{font-style:normal;color:#675f47;font-size:9px;font-weight:700}
+.dg-f input{font-family:inherit;font-size:12.5px;font-weight:700;color:#f0e6cf;text-align:right;
+  background:rgba(0,0,0,.34);border:1px solid rgba(255,255,255,.1);border-radius:9px;padding:7px 9px;outline:0;
+  font-variant-numeric:tabular-nums}
+.dg-f input:focus{border-color:rgba(232,198,106,.5)}
+
+.dg-gauge{margin-top:10px}
+.dg-gauge .gt{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:10.5px;font-weight:800;color:#a9b3c6}
+.dg-gauge .gt b{font-family:'Barlow Condensed','Pretendard',sans-serif;font-size:17px;letter-spacing:.02em;color:#f6e7bd}
+.dg-gauge .gb{position:relative;height:9px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden;margin-top:5px}
+.dg-gauge .gb i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;
+  background:linear-gradient(90deg,#8d6a24,#e8c66a);box-shadow:0 0 12px rgba(232,198,106,.45)}
+.dg-gauge .gb i.cool{background:linear-gradient(90deg,#2c5a86,#7fc0f0);box-shadow:0 0 12px rgba(127,192,240,.4)}
+.dg-gauge .gb i.low{background:linear-gradient(90deg,#7a3a30,#e2604a);box-shadow:0 0 12px rgba(226,96,74,.4)}
+.dg-gauge .gb b{position:absolute;top:-3px;bottom:-3px;width:2px;background:#fff8e2;opacity:.85}
+
+.dg-res{display:grid;grid-template-columns:1fr;gap:8px;margin-top:11px}
+.dg-res .r{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:11.5px;
+  padding:7px 9px;border-radius:10px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.055)}
+.dg-res .r .k{color:#a9b3c6;font-weight:700}
+.dg-res .r .v{font-family:'Barlow Condensed','Pretendard',sans-serif;font-size:15px;font-weight:700;color:#f3e6c1;letter-spacing:.02em;white-space:nowrap}
+.dg-res .r .v.g{color:#8fe0c0}
+.dg-res .r .v.r2{color:#ff9a8c}
+.dg-res .r .d{font-size:10px;font-weight:800;color:#8b95a8;margin-left:5px}
+
+.dg-note{margin-top:10px;font-size:10px;line-height:1.55;color:#78829a;border-left:2px solid rgba(232,198,106,.28);padding-left:8px}
+.dg-note b{color:#b7c0d2}
+
+.dg-cuts{margin-top:4px;display:flex;flex-direction:column;gap:5px}
+.dg-cut{display:flex;align-items:baseline;gap:7px;font-size:11px;padding:6px 8px;border-radius:9px;
+  background:rgba(255,255,255,.028);border:1px solid rgba(255,255,255,.05)}
+.dg-cut .lb{font-weight:800;color:#c3ccda;white-space:nowrap}
+.dg-cut .vl{font-family:'Barlow Condensed','Pretendard',sans-serif;font-size:14px;font-weight:700;color:#f6e7bd;white-space:nowrap}
+.dg-cut .sr{font-size:9.5px;color:#717b8f;line-height:1.35;min-width:0}
+.dg-cut .bd{margin-left:auto;font-size:9.5px;font-weight:800;color:#8fe0c0;white-space:nowrap}
+.dg-cut .bd.miss{color:#ffb0a0}
+
+.dg-cmp{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.dg-cmp .cr{display:grid;grid-template-columns:76px 1fr 62px;gap:7px;align-items:center;font-size:11px}
+.dg-cmp .cr .k{color:#b7c0d2;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dg-cmp .cr .tr{position:relative;height:8px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}
+.dg-cmp .cr .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,#8d6a24,#e8c66a)}
+.dg-cmp .cr .tr i.ok{background:linear-gradient(90deg,#2f6b58,#8fe0c0)}
+.dg-cmp .cr .tr i.bad{background:linear-gradient(90deg,#7a3a30,#e2604a)}
+.dg-cmp .cr .tr b{position:absolute;top:-3px;bottom:-3px;width:2px;background:#fff8e2;opacity:.9}
+.dg-cmp .cr .d{font-family:'Barlow Condensed','Pretendard',sans-serif;font-size:13px;font-weight:700;text-align:right;white-space:nowrap}
+.dg-cmp .cr .d.g{color:#8fe0c0}
+.dg-cmp .cr .d.r2{color:#ff9a8c}
+
+/* 스샷 */
+.dg-drop{position:relative;border:1px dashed rgba(232,198,106,.32);border-radius:12px;background:rgba(0,0,0,.24);
+  padding:12px;text-align:center;cursor:pointer;transition:border-color .16s,background .16s}
+.dg-drop:hover,.dg-drop.on{border-color:rgba(232,198,106,.66);background:rgba(232,198,106,.06)}
+.dg-drop .t{font-size:12px;font-weight:800;color:#e7dcc2}
+.dg-drop .d{font-size:10px;color:#7f8a9d;margin-top:3px;line-height:1.45}
+.dg-drop .ic{font-size:20px;line-height:1}
+.dg-shot{margin-top:9px}
+.dg-shot canvas{display:block;margin:0 auto;max-width:100%;max-height:min(46vh,340px);width:auto;height:auto;
+  border-radius:10px;border:1px solid rgba(255,255,255,.08);background:#070a12}
+.dg-rows{display:flex;flex-direction:column;gap:6px;margin-top:9px;max-height:320px;overflow:auto;overscroll-behavior:contain}
+.dg-row{display:grid;grid-template-columns:1fr 96px 74px;gap:6px;align-items:center;
+  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:5px}
+.dg-row canvas{width:100%;height:auto;display:block;border-radius:6px;background:#0a0e17}
+.dg-row select,.dg-row input{font-family:inherit;font-size:11px;font-weight:700;color:#eae2cd;
+  background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.12);border-radius:7px;padding:5px 6px;outline:0;min-width:0}
+.dg-row input{text-align:right}
+.dg-row .auto{color:#ffcf8b;font-weight:800;font-size:10px;background:none;border:0;padding:0 2px;cursor:pointer;font-family:inherit}
+@media (max-width:430px){
+  .dg-row{grid-template-columns:1fr 86px 66px}
+}
+.dg-empty{font-size:11px;color:#7f8a9d;padding:8px;border-radius:9px;background:rgba(255,255,255,.028);line-height:1.5}
+
+.dg-badge{display:inline-flex;align-items:center;gap:4px;font-size:9.5px;font-weight:800;border-radius:999px;
+  padding:2px 7px;border:1px solid rgba(255,255,255,.12);color:#c3ccda;background:rgba(255,255,255,.04)}
+.dg-badge.ok{color:#9ff0d2;border-color:rgba(143,224,192,.4);background:rgba(47,107,88,.25)}
+.dg-badge.bad{color:#ffb0a0;border-color:rgba(226,96,74,.45);background:rgba(122,58,48,.25)}
+.dg-badge.gold{color:#f6e7bd;border-color:rgba(232,198,106,.4);background:rgba(141,106,36,.25)}
+.dg-badge.est{color:#c9bcf0;border-color:rgba(155,108,228,.35);background:rgba(80,55,130,.22)}
+
+.dg-swap{display:grid;grid-template-columns:1fr;gap:8px}
+@media (min-width:600px){.dg-swap{grid-template-columns:1fr 1fr}}
+.dg-setb{display:flex;flex-wrap:wrap;gap:5px}
+.dg-setb button{font-family:inherit;font-size:10.5px;font-weight:800;color:#b9c2d2;background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:5px 8px;cursor:pointer;display:flex;align-items:center;gap:4px}
+.dg-setb button:hover{color:#f2e6c8;border-color:rgba(232,198,106,.4)}
+.dg-setb button[aria-pressed="true"]{color:#241a07;background:linear-gradient(180deg,#f6e7bd,#d5b76c);border-color:rgba(255,238,199,.5)}
+.dg-setb button small{font-size:8.5px;font-weight:700;opacity:.75}
+.dg-sheet{margin:2px 0 12px}
+.dg-sheet .btn{width:100%}
+</style>
+<style id="macss">
+/* ══════════════════════════════════════════════════════════════════
+   🚨 패치노트 해독 · 메타 변동 경보 (2026-12-17 · 5번)
+   공식 포럼 공지·업데이트 문장을 키워드로 분류하고, 그 영웅이 내 방어 5팀·파훼덱에
+   들어 있는지 실제 data.js 로 대조해 영향 건수를 보여 준다.
+   ══════════════════════════════════════════════════════════════════ */
+.ma-hd{display:flex;align-items:flex-start;gap:9px;flex-wrap:wrap;margin-bottom:9px}
+.ma-hd .ic{width:30px;height:30px;flex:0 0 30px;display:grid;place-items:center;border-radius:10px;font-size:15px;
+  background:linear-gradient(150deg,rgba(232,198,106,.2),rgba(232,198,106,.05));border:1px solid rgba(232,198,106,.3)}
+.ma-hd .tx{min-width:0;flex:1}
+.ma-hd .tx b{display:block;font-size:13px;font-weight:800;color:#f3e6c1;line-height:1.3}
+.ma-hd .tx span{display:block;font-size:10.5px;color:#7f8a9d;font-weight:700;margin-top:2px}
+.ma-hd .n{font-family:'Barlow Condensed','Pretendard',sans-serif;font-size:11px;color:#8d6a24;
+  border:1px solid rgba(232,198,106,.22);border-radius:6px;padding:2px 6px;white-space:nowrap}
+
+.ma-list{display:flex;flex-direction:column;gap:6px;list-style:none;margin:0;padding:0}
+.ma-list li{position:relative;background:rgba(255,255,255,.028);border:1px solid rgba(255,255,255,.06);
+  border-radius:11px;padding:8px 9px}
+.ma-list li .top{display:flex;align-items:flex-start;gap:6px}
+.ma-tag{flex:0 0 auto;font-size:9px;font-weight:900;border-radius:999px;padding:2px 7px;border:1px solid transparent;line-height:1.5}
+.ma-tag.buff{color:#9ff0d2;background:rgba(47,107,88,.32);border-color:rgba(143,224,192,.4)}
+.ma-tag.nerf{color:#ffb0a0;background:rgba(122,58,48,.34);border-color:rgba(226,96,74,.45)}
+.ma-tag.new{color:#f6e7bd;background:rgba(141,106,36,.32);border-color:rgba(232,198,106,.4)}
+.ma-tag.change{color:#bcd6f5;background:rgba(30,60,110,.34);border-color:rgba(74,149,226,.4)}
+.ma-tag.end{color:#c9c2b4;background:rgba(80,75,64,.34);border-color:rgba(150,140,120,.35)}
+.ma-tx{font-size:11.5px;line-height:1.55;color:#c9d1de;min-width:0}
+.ma-tx b{color:#f0e6cf;font-weight:800}
+.ma-heroes{display:flex;flex-wrap:wrap;gap:3px;margin-top:5px}
+.ma-hc{display:inline-flex;align-items:center;gap:4px;font-size:9.5px;font-weight:800;color:#e6dcc4;
+  background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:1px 6px 1px 2px}
+.ma-hc .pf{width:16px;height:16px;border-radius:5px}
+.ma-hc.hit{color:#f6e7bd;border-color:rgba(232,198,106,.45);background:rgba(141,106,36,.25)}
+
+.ma-alert{display:flex;align-items:center;gap:8px;margin-top:9px;padding:8px 10px;border-radius:11px;
+  background:linear-gradient(90deg,rgba(122,58,48,.32),rgba(122,58,48,.1));border:1px solid rgba(226,96,74,.36)}
+.ma-alert.ok{background:linear-gradient(90deg,rgba(47,107,88,.28),rgba(47,107,88,.08));border-color:rgba(143,224,192,.32)}
+.ma-alert .em{font-size:14px;flex:0 0 auto}
+.ma-alert .tx{min-width:0;flex:1;font-size:11px;font-weight:800;color:#f0e6cf;line-height:1.45}
+.ma-alert .tx span{display:block;font-size:10px;color:#b7c0d2;font-weight:700;margin-top:2px}
+.ma-alert .pill2{font-size:9.5px;font-weight:900;border-radius:999px;padding:2px 8px;white-space:nowrap;
+  color:#241a07;background:linear-gradient(180deg,#f6e7bd,#d5b76c)}
+
+.ma-flow{display:flex;flex-direction:column;gap:0;margin-top:11px;border-left:1px solid rgba(232,198,106,.22);padding-left:11px}
+.ma-fl{position:relative;padding:4px 0 8px}
+.ma-fl::before{content:'';position:absolute;left:-15px;top:9px;width:7px;height:7px;border-radius:50%;
+  background:#0b0f18;border:1px solid rgba(232,198,106,.5)}
+.ma-fl.on::before{background:linear-gradient(180deg,#f6e7bd,#c9a44e);box-shadow:0 0 9px rgba(232,198,106,.8);border-color:#f6e7bd}
+.ma-fl em{font-style:normal;font-family:'Barlow Condensed','Pretendard',sans-serif;font-size:11.5px;color:#b9a97f;
+  letter-spacing:.02em;margin-right:6px}
+.ma-fl b{font-size:11.5px;font-weight:800;color:#e7dcc2}
+.ma-fl span{display:block;font-size:10px;color:#7f8a9d;font-weight:700;margin-top:1px;line-height:1.45}
+
+.ma-kv{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.ma-kv .c{font-size:9.5px;font-weight:800;border-radius:999px;padding:2px 7px;border:1px solid rgba(255,255,255,.1);
+  color:#b7c0d2;background:rgba(255,255,255,.04)}
+.ma-kv .c b{color:#f6e7bd}
+.ma-note{font-size:10px;color:#717b8f;line-height:1.55;margin-top:9px}
+</style>
+<style id="kkcss">
+/* ══════════════════════════════════════════════════════════════════
+   💬 카톡 1초 오더 · 공지 요약기 (2026-12-17 · 7번)
+   파훼덱 카드 · 3연전 플랜 · 공지 영역에서 3~5줄 요약을 만들어 원클릭 복사.
+   본문 복사 차단(8번 보안) 예외는 .copyable — 이 모달의 textarea 가 그 예외다.
+   ══════════════════════════════════════════════════════════════════ */
+.kk-btn,.kk-card{font-family:inherit;font-size:10px;font-weight:800;color:#f6e7bd;
+  background:linear-gradient(180deg,rgba(232,198,106,.18),rgba(232,198,106,.06));
+  border:1px solid rgba(232,198,106,.38);border-radius:999px;padding:4px 9px;cursor:pointer;
+  display:inline-flex;align-items:center;gap:4px;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.kk-btn:hover,.kk-card:hover{background:rgba(232,198,106,.2);border-color:rgba(232,198,106,.6)}
+.kk-btn:active,.kk-card:active{transform:scale(.97)}
+.kk-card{margin-left:6px;font-size:9.5px;padding:3px 8px}
+
+.kk-bg{position:fixed;inset:0;z-index:120;background:rgba(3,5,10,.72);backdrop-filter:blur(3px);
+  opacity:0;pointer-events:none;transition:opacity .2s}
+.kk-bg.on{opacity:1;pointer-events:auto}
+.kk{position:fixed;left:50%;top:50%;transform:translate(-50%,-46%);z-index:121;width:min(420px,calc(100vw - 24px));
+  max-height:calc(100vh - 60px);display:flex;flex-direction:column;opacity:0;pointer-events:none;
+  transition:opacity .2s,transform .2s}
+.kk.on{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
+.kk-panel{display:flex;flex-direction:column;gap:9px;border-radius:18px;padding:13px;
+  border:1px solid rgba(232,198,106,.32);
+  background:linear-gradient(165deg,rgba(24,32,52,.98),rgba(8,12,20,.99));
+  box-shadow:0 40px 90px -40px #000,inset 0 1px 0 rgba(255,255,255,.07)}
+.kk-hd{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.kk-hd .t{display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:800;color:#f3e6c1}
+.kk-hd .t i{font-style:normal;font-size:14px}
+.kk-x{font-family:inherit;font-size:10.5px;font-weight:800;color:#c9d2e2;background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.14);border-radius:9px;padding:5px 9px;cursor:pointer}
+.kk-x:hover{color:#f6e7bd;border-color:rgba(232,198,106,.45)}
+.kk-sub{font-size:10.5px;color:#8b95a8;font-weight:700;line-height:1.5}
+.kk-ta{width:100%;min-height:132px;max-height:44vh;resize:vertical;font-family:inherit;font-size:12px;
+  line-height:1.65;color:#eae2cd;background:rgba(0,0,0,.42);border:1px solid rgba(255,255,255,.12);
+  border-radius:12px;padding:10px;outline:0;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.kk-ta:focus{border-color:rgba(232,198,106,.5)}
+.kk-ft{display:flex;gap:7px}
+.kk-copy{flex:1;font-family:inherit;font-size:12.5px;font-weight:900;color:#141922;border:1px solid #e8c66a;
+  border-radius:11px;padding:10px;cursor:pointer;background:linear-gradient(150deg,#f4dfa8,#cfa64d);
+  box-shadow:0 12px 24px -16px rgba(232,198,106,.9)}
+.kk-copy:active{transform:scale(.985)}
+.kk-close{font-family:inherit;font-size:12px;font-weight:800;color:#c9d2e2;background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.12);border-radius:11px;padding:10px 14px;cursor:pointer}
+.kk-note{font-size:9.5px;color:#717b8f;line-height:1.5}
+@media (max-width:430px){
+  .kk{width:calc(100vw - 18px)}
+  .kk-panel{padding:11px;border-radius:16px}
+}
+</style>
 <style id="gearcss">
 /* ═══════════ 장비 판매 프리셋 & 전장별 세팅 (v9) ═══════════
    탭 #v-gear · 카드 #gp-* · 스크립트 scripts/senar-portal/gear.js */
@@ -3370,156 +3864,6 @@ input,textarea,select,option,[contenteditable=""],[contenteditable="true"],
   .gp-heroes{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}
   .gp-head .pf.lg{width:46px;height:46px}
 }
-</style>
-<style id="alivecss">
-/* ═══════════ 살아 움직이는 네모 초상화 (177명) ═══════════
-   정지 스프라이트 위에 애니메이션 시트 한 칸을 겹쳐 두고, 화면에 보이는 것만
-   프레임을 넘긴다. 시트는 images/alive/s1~23.webp (2304×1024 · 18프레임 · 8행). */
-
-.pf>.aliv{
-  position:absolute; inset:2px; border-radius:inherit; pointer-events:none;
-  background-repeat:no-repeat; background-color:#080b14;
-  opacity:0; transition:opacity .32s ease;
-}
-.pf.lg>.aliv{inset:2.5px}
-.pf.full>.aliv{inset:2px}
-.pf.alive>.aliv{opacity:1}
-.pf.alive>i>.spr,.pf.alive>i>img,.pf.alive>i>.crest{opacity:0;transition:opacity .32s ease}
-/* 움직임을 줄이도록 설정한 기기에서는 애니메이션을 켜지 않는다(정지 초상화 유지) */
-@media (prefers-reduced-motion: reduce){
-  .pf.alive>.aliv{opacity:0}
-}
-</style>
-<style id="scmcss">
-/* ══════════════════════════════════════════════════════════════════
-   📸 다중 스샷 일괄(2~5장) · 겹침 없는 3연전 플랜 · 2026-12-17
-   승인 시안: scratch/sena/ultra_frames/01_multi_scan.png
-   · 기존 1장 모드(#sc-body 의 .sc-*)는 그대로 두고, 모드 스위치 + 3연전 화면만 얹는다.
-   · 색은 기존 스캐너(시안 블루 #38bdf8 · 골드 #f5c451)를 그대로 쓴다.
-   ══════════════════════════════════════════════════════════════════ */
-/* ── 모드 전환 스위치 (모달 상단 · 두 모드 모두에서 보인다) ── */
-.scm-modes{display:flex;align-items:stretch;gap:5px;margin:0 0 10px;padding:4px;border-radius:11px;
-  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
-.scm-mode{flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:4px;
-  font-family:inherit;font-size:11.5px;font-weight:800;letter-spacing:-.02em;color:#a9b8cf;white-space:nowrap;
-  background:transparent;border:1px solid transparent;border-radius:8px;padding:7px 4px;cursor:pointer;
-  transition:color .15s,background .15s,border-color .15s;-webkit-tap-highlight-color:transparent}
-.scm-mode small{font-size:9.5px;font-weight:800;color:#7f8ea6}
-.scm-mode:hover{color:#e6eefb}
-.scm-mode.on{color:#04121f;background:linear-gradient(135deg,#7dd3fc,#38bdf8);border-color:rgba(125,211,252,.9);
-  box-shadow:0 6px 16px -10px rgba(56,189,248,.9)}
-.scm-mode.on small{color:#0b3b52}
-.scm-mode:focus-visible{outline:2px solid rgba(125,211,252,.85);outline-offset:2px}
-
-/* ── 다시 올리기 · 판독 중 미리보기 ── */
-.scm-redrop{display:flex;align-items:center;justify-content:center;gap:6px;margin:0 0 9px;padding:8px;
-  border:1.5px dashed rgba(125,211,252,.42);border-radius:10px;background:rgba(56,189,248,.06);
-  font-size:11px;font-weight:800;color:#9ed4f5;cursor:pointer}
-.scm-redrop:hover{border-color:#7dd3fc;color:#d6efff}
-.scm-redrop:focus-visible{outline:2px solid rgba(125,211,252,.8);outline-offset:2px}
-.scm-thumbs{display:flex;gap:5px;justify-content:center;margin-bottom:8px;flex-wrap:wrap}
-.scm-thumbs img{width:56px;height:38px;object-fit:cover;border-radius:6px;opacity:.8;
-  border:1px solid rgba(255,255,255,.16)}
-
-/* ── 라운드 카드 (1R · 2R · 3R) ── */
-.scm-rounds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:11px}
-.scm-rc{min-width:0;background:rgba(255,255,255,.045);border:1px solid rgba(245,196,81,.3);border-radius:11px;
-  padding:7px 5px 6px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
-.scm-rc.bad{border-color:rgba(248,113,113,.4);background:rgba(239,68,68,.07)}
-.scm-rc-hd{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-bottom:5px}
-.scm-rno{font-size:11px;font-weight:900;color:#111827;background:linear-gradient(90deg,#fbbf24,#fcd34d);
-  border-radius:5px;padding:2px 5px;line-height:1.2}
-.scm-rc-tag{font-size:8.5px;font-weight:800;color:#93a3bb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.scm-faces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;justify-items:center}
-.scm-f{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;line-height:0;
-  border-radius:9px;-webkit-tap-highlight-color:transparent}
-.scm-f .pf{width:100%;max-width:34px;height:auto;aspect-ratio:1/1;border-radius:9px;padding:1.5px}
-.scm-f .pf>i{border-radius:7px}
-.scm-f:hover .pf,.scm-f:focus-visible .pf{box-shadow:0 0 0 2px rgba(125,211,252,.85),0 6px 14px -10px #000}
-.scm-f:focus-visible{outline:0}
-.scm-rc-ft{margin-top:5px;text-align:center;font-size:9px;font-weight:800;color:#4ade80}
-.scm-rc-bad{margin:6px 0 2px;text-align:center;font-size:9.5px;font-weight:800;color:#fecaca;line-height:1.45}
-.scm-rc-bad span{display:block;font-size:8.5px;font-weight:600;color:#e8a4a4}
-.scm-swapwrap{margin:0 0 11px}
-
-/* ── 3연전 플랜 ── */
-.sc-plan{background:linear-gradient(135deg,rgba(245,196,81,.11),rgba(15,23,42,.96));
-  border:1px solid rgba(245,196,81,.42);border-radius:14px;padding:11px 10px 10px;
-  box-shadow:0 18px 44px -30px rgba(245,196,81,.5),inset 0 1px 0 rgba(255,255,255,.06)}
-.sc-plan.empty .sc-why{margin-top:4px}
-.sc-plan-hd{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:8px}
-.sc-plan-hd b{font-size:12.5px;font-weight:900;color:#f6e8c4;letter-spacing:-.02em}
-.scm-pill{display:inline-block;font-size:9.5px;font-weight:900;white-space:nowrap;border-radius:6px;padding:3px 7px;
-  letter-spacing:-.01em}
-.scm-pill.ok{color:#052e1b;background:linear-gradient(90deg,#4ade80,#86efac)}
-.scm-pill.warn{color:#3a1a05;background:linear-gradient(90deg,#fbbf24,#fcd34d);max-width:100%;
-  overflow:hidden;text-overflow:ellipsis}
-.scm-rows{display:flex;flex-direction:column;gap:6px;margin-bottom:9px}
-.scm-row{display:flex;align-items:center;gap:6px;min-width:0;background:rgba(7,11,20,.62);
-  border:1px solid rgba(245,196,81,.2);border-radius:10px;padding:6px 7px}
-.scm-r{flex:0 0 auto;font-size:10.5px;font-weight:900;color:#111827;background:linear-gradient(90deg,#fbbf24,#fcd34d);
-  border-radius:5px;padding:2px 5px;line-height:1.3}
-.scm-row .team{flex:0 0 auto;display:inline-flex;gap:2px}
-.scm-row .team .pf{width:28px;height:28px;border-radius:9px;padding:1.5px}
-.scm-row .team .pf>i{border-radius:7px}
-.scm-nm{flex:1 1 auto;min-width:0;font-size:10.5px;font-weight:800;color:#e6eefb;line-height:1.3;
-  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.scm-nm em{display:block;font-style:normal;font-size:8.5px;font-weight:700;color:#93a3bb;
-  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.scm-pet{flex:0 0 auto;font-size:9.5px;font-weight:800;color:#ffe2a1;background:rgba(245,196,81,.14);
-  border:1px solid rgba(245,196,81,.3);border-radius:6px;padding:2px 5px;white-space:nowrap}
-.scm-w{flex:0 0 auto;font-size:12px;font-weight:900;color:#4ade80;letter-spacing:-.02em}
-.scm-go{flex:0 0 auto;font-family:inherit;font-size:10px;font-weight:800;color:#cbd5e1;background:rgba(255,255,255,.07);
-  border:1px solid rgba(255,255,255,.14);border-radius:6px;padding:3px 5px;line-height:1;cursor:pointer}
-.scm-go:hover{color:#fff;border-color:rgba(125,211,252,.5)}
-.scm-total{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 9px;border-radius:11px;
-  background:rgba(7,11,20,.72);border:1px solid rgba(245,196,81,.26)}
-.scm-tt{min-width:0}
-.scm-tt b{display:block;font-size:11px;font-weight:900;color:#f6e8c4;letter-spacing:-.02em}
-.scm-tt small{display:block;font-size:9px;font-weight:700;color:#93a3bb;line-height:1.4;margin-top:2px}
-.scm-tv{flex:0 0 auto;font-size:26px;font-weight:900;color:#ffe2a1;line-height:1;letter-spacing:-.03em;
-  text-shadow:0 0 22px rgba(245,196,81,.35)}
-.scm-tv small{font-size:12px;font-weight:800;margin-left:1px}
-.scm-warnline{margin-top:7px;font-size:9.5px;font-weight:700;color:#fcd34d;line-height:1.5}
-.scm-log{margin-top:8px;font-size:9px;font-weight:700;color:#7f8ca3;line-height:1.6;letter-spacing:-.01em}
-.scm-log b{color:#b9c8dd}
-
-@media (max-width:380px){
-  .scm-mode{font-size:11px;padding:6px 3px}
-  .scm-mode small{display:none}
-  .scm-rc-tag{display:none}
-  .scm-row .team .pf{width:24px;height:24px}
-  .scm-tv{font-size:22px}
-}
-@media (prefers-reduced-motion:reduce){
-  .scm-mode,.scm-redrop{transition:none}
-}
-</style>
-<style id="seccss">
-/* ══════════════════════════════════════════════════════════════════
-   🔒 길드원 워터마크 · 데이터 보호 · 2026-12-17
-   승인 시안: scratch/sena/ultra_frames/08_watermark.png
-   · 로그인한 길드원 화면 위에 BYEOKRYEOK · 닉네임 · 날짜 대각선 워터마크를 5%로만 깐다.
-   · position:fixed + pointer-events:none → 터치·스크롤·선택을 전혀 막지 않는다.
-   · 글자는 DOM 텍스트가 아니라 SVG 배경 → 복사·드래그로 긁히지 않는다.
-   ══════════════════════════════════════════════════════════════════ */
-.byeok-wm{position:fixed;inset:0;z-index:2;display:none;pointer-events:none;
-  opacity:.05;background-repeat:repeat;background-position:0 0;background-size:360px 200px;
-  contain:layout paint;-webkit-user-select:none;-moz-user-select:none;user-select:none;
-  transition:opacity .35s ease}
-.byeok-wm.on{display:block}
-@media print{.byeok-wm{opacity:.09}}
-
-/* 👑 관리자 탭 안 보안 상태 1줄 (일반 길드원 화면에는 나오지 않는다) */
-.admsec{display:flex;align-items:center;flex-wrap:nowrap;gap:6px;margin-top:9px;padding:8px 11px;border-radius:10px;
-  font-size:11px;font-weight:800;color:#d6e8d2;background:rgba(74,222,128,.08);
-  border:1px solid rgba(74,222,128,.3);letter-spacing:-.01em;line-height:1.4;min-width:0}
-.admsec>span:nth-child(2){flex:0 0 auto;white-space:nowrap}
-.admsec .dot{flex:0 0 auto;width:7px;height:7px;border-radius:50%;background:#4ade80;
-  box-shadow:0 0 9px rgba(74,222,128,.9)}
-.admsec b{color:#f4dfa8;font-weight:900}
-.admsec small{font-size:9.5px;font-weight:700;color:#9fb7a9;letter-spacing:0;min-width:0;
-  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
 <style id="pcfit-css">
 /* ══════════════════════════════════════════════════════════════════
@@ -3889,6 +4233,11 @@ input,textarea,select,option,[contenteditable=""],[contenteditable="true"],
       </div>
     </div>
 
+    <div class="sec" id="ma-sec">
+      <div class="sec-hd"><h2>🚨 패치 해독 · 메타 경보</h2><span class="sub">공식 업데이트 자동 분류</span></div>
+      <div class="card gold" id="ma-box"></div>
+    </div>
+
     <div class="sec">
       <div class="sec-hd"><h2>진행 중 이벤트</h2><span class="sub">종료 임박 순</span></div>
       <div class="card" id="home-events"></div>
@@ -3993,6 +4342,7 @@ input,textarea,select,option,[contenteditable=""],[contenteditable="true"],
 
     <div class="sec" data-gwp="defense5">
       <div class="sec-hd"><h2>🏆 메이저 길드 방어팀 5팀</h2><span class="sub">15명 중복 없이 · 최신 메타</span></div>
+      <div id="sp-box"></div>
       <div id="gw-defense5"></div>
     </div>
 
@@ -4094,6 +4444,11 @@ input,textarea,select,option,[contenteditable=""],[contenteditable="true"],
 
   <!-- ══════════ GEAR PRESET (v9) ══════════ -->
   <section class="view" id="v-gear" role="tabpanel" aria-label="장비 판매">
+    <!-- data-ultra:dg — 2~7번 확장의 🧪 진단·시뮬 허브 (patch_ultra.py 가 CSS/JS 를 채운다) -->
+    <div class="sec" id="dg-sec">
+      <div class="sec-hd"><h2>🧪 진단 · 시뮬</h2><span class="sub">킬각 · 스탯 컷 · 세트 샌드박스</span></div>
+      <div id="dg-hub"></div>
+    </div>
     <div class="sec">
       <div class="sec-hd"><h2>장비 판매 프리셋</h2><span class="sub" id="gp-sub">101명 실측 · 177명 검색</span></div>
       <div class="card flat gp-top">
@@ -11731,6 +12086,2323 @@ else scWire();
   window.__wireGwScanTop=wireGwScanTop;
 })();
 </script>
+<script id="alivejs">
+/* ═══════════ 177명 살아 움직이는 네모 초상화 — 화면에 보이는 것만 움직인다 ═══════════
+   · 자료: D.alive (build_alive.py → data/alive_sprite.json) — 시트 23장 · 18프레임 · 6fps
+   · 정지 스프라이트(data.js heroes[].sp)는 그대로 두고, 보이는 초상화 위에만 시트 칸을 겹친다.
+   · IntersectionObserver 로 화면에 들어온 것만 시트를 받고, 6fps 타이머 하나로 프레임을 넘긴다.
+     (177장을 한꺼번에 받지 않는다 — 폴더의 시트 23장만, 그것도 필요한 것부터)
+   · 역재생은 프레임 인덱스로 만든다(0→17→0) — 3초 정방향 + 3초 역재생 = 6초 루프. */
+(function(){
+  var A = (window.SENA && window.SENA.alive) || null;
+  if(!A || !A.pos || !A.count) return;
+  var reduced = false;
+  try{ reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
+  if(reduced) return;
+
+  var N = A.frames || 18, FPS = A.fps || 6;
+  var rowsOf = {};
+  (A.sheets || []).forEach(function(s){ rowsOf[s.n] = s.rows; });
+  var loaded = {}, failed = {}, active = [], seen = new WeakSet();
+  var MIN = 44;                 /* 이보다 작은 아이콘은 정지 그림 그대로(목록·칩 렌더 비용 절약) */
+  var raf = 0, last = 0, frame = 0, visible = true;
+
+  function url(n){ return (A.base || 'images/alive/') + 's' + n + '.webp'; }
+
+  function sheetBitmap(n){
+    if(loaded[n]) return loaded[n];
+    if(failed[n] || !rowsOf[n]) return null;
+    var img = new Image();
+    img.decoding = 'async';
+    img.onload = function(){ loaded[n] = img; paintActive(); if(active.length) start(); };
+    img.onerror = function(){ failed[n] = 1; };
+    img.src = url(n);
+    return null;
+  }
+
+  /* box = .aliv span. box.__row · box.__rows 로 칸을 안다. */
+  function paint(box, f){
+    var k = f % (N * 2); if(k >= N) k = N * 2 - 1 - k;   /* 0..17..0 역재생 */
+    var x = N > 1 ? (k / (N - 1)) * 100 : 0;
+    var y = box.__rows > 1 ? (box.__row / (box.__rows - 1)) * 100 : 0;
+    box.style.backgroundPosition = x.toFixed(3) + '% ' + y.toFixed(3) + '%';
+  }
+
+  function paintActive(){
+    /* 모달이 닫혀 사라진 초상화는 목록에서 뺀다(오래 켜 두어도 쌓이지 않게) */
+    for(var i=active.length-1;i>=0;i--){
+      var box = active[i];
+      if(!box.isConnected){ active.splice(i, 1); continue; }
+      if(loaded[box.__sheet]) paint(box, frame);
+    }
+  }
+
+  function tick(t){
+    raf = 0;
+    if(!visible) return;
+    if(t - last < 1000 / FPS - 6){ raf = requestAnimationFrame(tick); return; }
+    last = t; frame = (frame + 1) % (N * 2);
+    paintActive();
+    raf = requestAnimationFrame(tick);
+  }
+
+  function start(){ if(!raf && visible) raf = requestAnimationFrame(tick); }
+  function stop(){ if(raf){ cancelAnimationFrame(raf); raf = 0; } }
+
+  function mount(el){
+    if(el.__aliv || !el.dataset || !el.dataset.face) return;
+    var at = A.pos[el.dataset.face];
+    if(!at) return;
+    var rows = rowsOf[at[0]];
+    if(!rows) return;
+    if(el.getBoundingClientRect().width < MIN) return;   /* 작은 아이콘은 그대로 */
+    var box = document.createElement('span');
+    box.className = 'aliv';
+    box.setAttribute('aria-hidden', 'true');
+    box.__row = at[1]; box.__rows = rows; box.__sheet = at[0];
+    box.style.backgroundImage = 'url("' + url(at[0]) + '")';
+    box.style.backgroundSize = (N * 100) + '% ' + (rows * 100) + '%';
+    paint(box, 0);
+    el.appendChild(box);
+    el.__aliv = box;
+    active.push(box);
+    sheetBitmap(at[0]);
+    var tries = 0;
+    (function wait(){
+      if(loaded[at[0]]){ el.classList.add('alive'); paint(box, frame); start(); return; }
+      if(failed[at[0]] || ++tries > 60){ var i = active.indexOf(box); if(i >= 0) active.splice(i, 1); return; }
+      setTimeout(wait, 120);
+    })();
+  }
+
+  function unmount(el){
+    var box = el.__aliv;
+    if(!box) return;
+    var i = active.indexOf(box);
+    if(i >= 0) active.splice(i, 1);
+    if(box.parentNode) box.parentNode.removeChild(box);
+    el.__aliv = null;
+    el.classList.remove('alive');
+  }
+
+  var io = null;
+  if('IntersectionObserver' in window){
+    io = new IntersectionObserver(function(rows){
+      rows.forEach(function(r){
+        if(r.isIntersecting) mount(r.target);
+        else if(r.target.__aliv) unmount(r.target);
+      });
+    }, {rootMargin: '120px 0px', threshold: 0.01});
+  }
+
+  function watch(root){
+    var list = (root || document).querySelectorAll('.pf[data-face]');
+    for(var i=0;i<list.length;i++){
+      if(seen.has(list[i])) continue;
+      seen.add(list[i]);
+      if(io) io.observe(list[i]); else mount(list[i]);
+    }
+  }
+
+  /* 영웅 상세·다른 탭이 새로 그리는 초상화도 따라간다 */
+  function boot(){
+    watch(document);
+    try{
+      new MutationObserver(function(ms){
+        for(var i=0;i<ms.length;i++){
+          var add = ms[i].addedNodes;
+          for(var j=0;j<add.length;j++){
+            var n = add[j];
+            if(!n || n.nodeType !== 1) continue;
+            if(n.classList && n.classList.contains('pf')){
+              if(!seen.has(n)){ seen.add(n); if(io) io.observe(n); else mount(n); }
+            } else if(n.querySelectorAll) watch(n);
+          }
+        }
+      }).observe(document.body, {childList: true, subtree: true});
+    }catch(e){}
+    document.addEventListener('visibilitychange', function(){
+      visible = !document.hidden;
+      if(visible) start(); else stop();
+    });
+  }
+
+  window.ALIVE = {mount: mount, watch: watch, state: function(){
+    return {heroes: A.count, sheets: (A.sheets || []).length, mounts: active.length,
+            loaded: Object.keys(loaded).filter(function(k){ return !!loaded[k]; }).length,
+            frame: frame};
+  }};
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, false);
+  else boot();
+})();
+</script>
+<script id="secjs">
+/* sec-start ══════════════════════════════════════════════════════════════════
+   🔒 길드원 워터마크 · 데이터 보호 — 2026-12-17
+   1) 워터마크: 로그인한 길드원 화면 위에 'BYEOKRYEOK · {닉네임} · {MM-DD}' 대각선 타일을
+      4~5%(CSS opacity .05)로만 깐다. pointer-events:none · aria-hidden · SVG 배경(DOM 텍스트 아님).
+      → 누가 캡처해 밖으로 내보내도 누구 계정인지 남는다. 가독성·터치는 건드리지 않는다.
+   2) 데이터 보호: 67장 파훼덱 원본(counters·matchups·petMatchups·plans)을 런타임에 동결해
+      콘솔·확장으로 값을 바꿔치기하는 변조를 막고, 개수·판수·방어율로 봉인(seal)을 계산해
+      배포본이 손댔는지 확인한다. 기존 도용 방지(도메인 잠금·우클릭/개발자도구·복사)와 함께 동작.
+   ══════════════════════════════════════════════════════════════════════════ */
+(function(){
+'use strict';
+var WM = {el:null, key:'', seal:''};
+var COPY_OK = 'input,textarea,select,option,[contenteditable=""],[contenteditable="true"],.copyable,.copyable *,.code,[data-copy],.senar-uid';
+
+function byId(id){ try{ return document.getElementById(id); }catch(e){ return null; } }
+function authState(){ try{ return (window.SENA_AUTH && window.SENA_AUTH.state) || null; }catch(e){ return null; } }
+function me(){ var S = authState(); return (S && S.me) ? S.me : null; }
+function pad2(n){ return (n < 10 ? '0' : '') + n; }
+function dateStr(d){ return pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+function nickOf(){
+  var m = me();
+  var n = m ? String(m.nickname || '').replace(/\s+/g, ' ').trim() : '';
+  return n.slice(0, 14);
+}
+function wmText(){
+  var n = nickOf();
+  return n ? ('BYEOKRYEOK · ' + n + ' · ' + dateStr(new Date())) : '';
+}
+function svgEsc(s){
+  return String(s).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c];
+  });
+}
+/* 타일 1장: 대각선 두 줄 (한 장을 이어 붙여 화면 전체를 덮는다) */
+function tile(txt){
+  var t = svgEsc(txt);
+  var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="360" height="200">' +
+    '<g transform="rotate(-27 180 100)" fill="#f4dfa8" font-family="Barlow Condensed,Pretendard,-apple-system,sans-serif" ' +
+    'font-size="12.5" font-weight="700" letter-spacing="2.4">' +
+    '<text x="8" y="66">' + t + '</text>' +
+    '<text x="150" y="152">' + t + '</text>' +
+    '</g></svg>';
+  return 'url("data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg) + '")';
+}
+function ensure(){
+  if(WM.el && WM.el.parentNode) return WM.el;
+  var d = byId('byeok-wm');
+  if(!d){
+    d = document.createElement('div');
+    d.id = 'byeok-wm';
+    d.className = 'byeok-wm';
+    d.setAttribute('aria-hidden', 'true');
+    d.setAttribute('data-wm', '');
+    (document.body || document.documentElement).appendChild(d);
+  }
+  WM.el = d;
+  return d;
+}
+function gateClosed(){
+  var g = byId('auth-gate');
+  return !!(g && g.classList && g.classList.contains('off'));
+}
+function sync(){
+  var el = ensure(), m = me();
+  var active = !!(m && String(m.status || 'active') === 'active');
+  var txt = (active && gateClosed()) ? wmText() : '';
+  if(!txt){
+    if(el.classList && el.classList.contains('on')) el.classList.remove('on');
+    WM.key = '';
+    return;
+  }
+  if(WM.key !== txt){
+    WM.key = txt;
+    el.setAttribute('data-wm', txt);
+    try{ el.style.backgroundImage = tile(txt); }catch(e){}
+  }
+  if(!el.classList.contains('on')) el.classList.add('on');
+}
+
+/* ── 데이터 보호 ─────────────────────────────────────────────── */
+function fnv(s){
+  var h = 0x811c9dc5, i;
+  for(i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = (h * 0x01000193) >>> 0; }
+  return ('00000000' + h.toString(16)).slice(-8);
+}
+function sealOf(){
+  var G = (window.SENA || {}).guildwar || {};
+  var acc = 0, heroes = 0, i;
+  var counters = G.counters || [];
+  for(i = 0; i < counters.length; i++){
+    var c = counters[i] || {}, d = c.defense || {}, a = c.attack || {};
+    acc = (acc + ((d.battles || 0) * 31) + Math.round((d.hold || 0) * 10)) >>> 0;
+    heroes += (a.heroes || []).length;
+  }
+  var parts = [counters.length, (G.matchups || []).length, (G.petMatchups || []).length,
+               Object.keys(G.plans || {}).length, acc, heroes];
+  return fnv(parts.join('|'));
+}
+function freezeDeep(o, depth){
+  if(!o || typeof o !== 'object' || Object.isFrozen(o)) return;
+  if(depth > 0){
+    for(var k in o){
+      if(Object.prototype.hasOwnProperty.call(o, k)) freezeDeep(o[k], depth - 1);
+    }
+  }
+  try{ Object.freeze(o); }catch(e){}
+}
+/* 67장 파훼덱 원본만 동결한다 — 화면 캐시(G.__idx·D.__ab)가 붙는 상위 객체는 건드리지 않는다 */
+function lockData(){
+  var G = (window.SENA || {}).guildwar || {};
+  try{
+    freezeDeep(G.counters, 3);
+    freezeDeep(G.matchups, 3);
+    freezeDeep(G.petMatchups, 3);
+    freezeDeep(G.plans, 3);
+  }catch(e){}
+}
+function hardenCopy(){
+  try{
+    document.addEventListener('copy', function(e){
+      var t = e.target, allow = false;
+      try{ allow = !!(t && t.closest && t.closest(COPY_OK)); }catch(x){}
+      if(allow) return;
+      try{
+        if(e.clipboardData) e.clipboardData.setData('text/plain', '⛔ 벽력 길드 전용 포털 · 제작자 서든어택 — 무단 복제·재배포 금지');
+      }catch(x){}
+      if(e.preventDefault) e.preventDefault();
+    }, true);
+  }catch(e){}
+}
+function adminLine(){
+  var box = byId('adm-sec');
+  if(!box) return;
+  var on = !!(WM.el && WM.el.classList && WM.el.classList.contains('on'));
+  box.innerHTML = '<span class="dot" aria-hidden="true"></span>' +
+    '<span>🔒 길드원 워터마크 · 데이터 보호 <b>ON</b></span> ' +
+    '<small>' + (on ? 'BYEOKRYEOK · ' + (nickOf() || '길드원') : '로그인 후 표시') +
+    ' · 봉인 ' + WM.seal + ' · 파훼덱 67장 동결</small>';
+}
+function boot(){
+  ensure();
+  lockData();
+  hardenCopy();
+  WM.seal = sealOf();
+  sync();
+  adminLine();
+  try{
+    if(window.SENA_AUTH && typeof window.SENA_AUTH.refreshAdmin === 'function'){
+      var ra = window.SENA_AUTH.refreshAdmin;
+      window.SENA_AUTH.refreshAdmin = function(a){ var r = ra.apply(this, arguments); try{ adminLine(); }catch(e){} return r; };
+    }
+  }catch(e){}
+  /* 게이트가 닫히거나(로그인) 다시 열리면(로그아웃) 워터마크를 맞춘다 */
+  try{
+    var g = byId('auth-gate');
+    if(g && window.MutationObserver){
+      new MutationObserver(function(){ sync(); adminLine(); })
+        .observe(g, {attributes:true, attributeFilter:['class','aria-hidden']});
+    }
+    var nick = byId('acct-nick');
+    if(nick && window.MutationObserver){
+      new MutationObserver(function(){ sync(); })
+        .observe(nick, {childList:true, characterData:true, subtree:true});
+    }
+  }catch(e){}
+  try{ window.addEventListener('focus', sync); }catch(e){}
+  try{ document.addEventListener('visibilitychange', sync); }catch(e){}
+  /* 로그인/로그아웃 시점을 놓치지 않도록 몇 번만 다시 맞춘다 (타이머 상주 없음) */
+  var ticks = 0;
+  var t = setInterval(function(){
+    sync(); adminLine();
+    if(++ticks >= 6 || WM.key) clearInterval(t);
+  }, 900);
+}
+
+window.BK = {
+  sync: sync, seal: sealOf,
+  verify: function(exp){ return sealOf() === exp; },
+  frozen: function(){
+    var G = (window.SENA || {}).guildwar || {};
+    return !!(Object.isFrozen(G.counters) && Object.isFrozen(G.matchups) && Object.isFrozen(G.petMatchups));
+  },
+  watermark: function(){
+    var el = WM.el || byId('byeok-wm');
+    if(!el) return {exists:false};
+    var cs = null;
+    try{ cs = window.getComputedStyle(el); }catch(e){}
+    return {exists:true, on: el.classList.contains('on'), shown: el.classList.contains('on'),
+      text: el.getAttribute('data-wm') || '', opacity: cs ? cs.opacity : '',
+      pointerEvents: cs ? cs.pointerEvents : '', zIndex: cs ? cs.zIndex : '',
+      ariaHidden: el.getAttribute('aria-hidden'), hasSvg: /data:image\/svg\+xml/.test(el.style.backgroundImage || '')};
+  },
+  admin: adminLine, sealText: function(){ return WM.seal; }
+};
+
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, false);
+else boot();
+})();
+/* sec-end */
+</script>
+
+<script id="specdbjs">
+/* specdb-start ════════════════════════════════════════════════════════════════
+   📋 길드 30인 통합 스펙 DB — 2026-12-17 (2번 기능)
+   · 주력 영웅 3명 · 초월 · 속공 · 66 반지 · 보유 반지 · 메모를 길드원이 직접 등록/수정
+   · 30명 기준 표 + 검색/필터/정렬 (주력 영웅 이름·닉네임·반지)
+   · 저장은 이 브라우저(localStorage). 길드 공유는 JSON 내보내기 → 불러오기.
+     Supabase 표(guild_specs)가 있으면 '☁ 서버 저장'으로도 올린다 (없으면 조용히 로컬 유지).
+   · 외부 요청은 서버 저장을 누를 때 한 번뿐. 실패해도 화면·콘솔 오류 없음.
+   ══════════════════════════════════════════════════════════════════════════ */
+(function(){
+'use strict';
+
+var SENA = window.SENA || {};
+var H = SENA.heroes || {};
+var NAMES = Object.keys(H).sort(function(a,b){ return a.localeCompare(b,'ko'); });
+var CAP = 30;
+var KEY = 'byeok.spec.v1';
+var S = {rows:[], q:'', sort:'spd', ring:'', edit:null, remote:'local', noHero:false};
+
+function E(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+    return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];
+  });
+}
+function byId(id){ try{ return document.getElementById(id); } catch(e){ return null; } }
+function html(id, v){ var e = byId(id); if(e) e.innerHTML = v; }
+function val(id){ var e = byId(id); return e && e.value != null ? String(e.value) : ''; }
+function num(s, d){ var v = parseInt(String(s == null ? '' : s).replace(/[^0-9\-]/g, ''), 10); return isFinite(v) ? v : (d || 0); }
+function nowISO(){ try{ return new Date().toISOString(); }catch(e){ return ''; } }
+function toastMsg(m){
+  try{ if(typeof window.toast === 'function'){ window.toast(m); return; } }catch(e){}
+}
+
+/* ── 저장 ────────────────────────────────────────────────────── */
+function load(){
+  var raw = null;
+  try{ raw = localStorage.getItem(KEY); }catch(e){}
+  if(!raw) return [];
+  var o = null;
+  try{ o = JSON.parse(raw); }catch(e){ return []; }
+  var rows = (o && o.rows) || (Object.prototype.toString.call(o) === '[object Array]' ? o : []);
+  return norm(rows).slice(0, CAP);
+}
+function save(){
+  try{ localStorage.setItem(KEY, JSON.stringify({ver:1, kind:'guild-spec', updated:nowISO(), rows:S.rows})); }
+  catch(e){ toastMsg('이 브라우저에 저장하지 못했습니다 · 저장 공간을 확인해 주세요'); }
+}
+function norm(rows){
+  var out = [], seen = {};
+  (rows || []).forEach(function(r){
+    if(!r || typeof r !== 'object') return;
+    var nick = String(r.nick || r.n || '').replace(/\s+/g, ' ').trim().slice(0, 14);
+    if(!nick || seen[nick]) return;
+    seen[nick] = 1;
+    var main = (r.main || r.heroes || []).filter(function(x){ return H[x]; }).slice(0, 3);
+    out.push({
+      nick:nick, main:main, tr:Math.max(0, Math.min(12, num(r.tr, 0))),
+      spd:Math.max(0, Math.min(999, num(r.spd, 0))), r66:r.r66 ? 1 : 0,
+      rings:String(r.rings || '').slice(0, 40), note:String(r.note || '').slice(0, 80),
+      at:String(r.at || ''), me:r.me ? 1 : 0
+    });
+  });
+  return out;
+}
+function meNick(){
+  try{
+    var S2 = window.SENA_AUTH && window.SENA_AUTH.state;
+    var m = S2 && S2.me;
+    return m ? String(m.nickname || '').replace(/\s+/g, ' ').trim().slice(0, 14) : '';
+  }catch(e){ return ''; }
+}
+function myRow(){
+  var n = meNick();
+  if(!n) return null;
+  for(var i=0;i<S.rows.length;i++){ if(S.rows[i].nick === n) return S.rows[i]; }
+  return null;
+}
+
+/* ── 화면 ────────────────────────────────────────────────────── */
+function shellHTML(){
+  var k = kpis();
+  return '<div class="spwrap" id="sp-wrap">' +
+    '<div class="sp-hd"><div class="t"><b>📋 길드원 스펙 DB</b>' +
+      '<span>주력 영웅 · 초월 · 속공 · 66반지 — 길드 30명 기준 · ' + (S.remote === 'remote' ? '☁ 서버' : '💾 이 브라우저') + '</span></div>' +
+      '<div class="sp-acts">' +
+        '<button class="btn solid tiny-btn" type="button" id="sp-mine">✍️ 내 스펙 등록</button>' +
+        '<button class="btn ghost tiny-btn" type="button" id="sp-out">⬇ JSON 내보내기</button>' +
+        '<button class="btn ghost tiny-btn" type="button" id="sp-in">⬆ 불러오기</button>' +
+        '<button class="btn ghost tiny-btn" type="button" id="sp-push">☁ 서버 저장</button>' +
+      '</div></div>' +
+    '<div class="sp-kpi" id="sp-kpi">' + k +
+    '</div>' +
+    '<div class="sp-filter"><div class="search">' +
+      '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7f8899" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>' +
+      '<input id="sp-q" type="search" placeholder="닉네임 · 주력 영웅 · 반지" autocomplete="off" aria-label="길드원 스펙 검색">' +
+      '<span class="hit" id="sp-hit"></span></div>' +
+      '<div class="sp-sort" role="group" aria-label="정렬">' +
+        '<button type="button" data-sp-sort="spd" aria-pressed="true">속공↓</button>' +
+        '<button type="button" data-sp-sort="tr" aria-pressed="false">초월↓</button>' +
+        '<button type="button" data-sp-sort="recent" aria-pressed="false">최근</button>' +
+        '<button type="button" data-sp-sort="nick" aria-pressed="false">이름순</button>' +
+        '<button type="button" data-sp-ring="66" aria-pressed="false">66반지</button>' +
+      '</div></div>' +
+    '<div class="sp-list" id="sp-list"></div>' +
+    '<div class="sp-edit" id="sp-edit" hidden></div>' +
+    '<div class="sp-note">길드원 30명이 각자 <b>내 스펙 등록</b>으로 채우면 표가 완성됩니다. ' +
+      '다른 기기와 나누려면 <b>JSON 내보내기</b> 파일을 서로 불러오면 됩니다(닉네임 기준으로 합칩니다). ' +
+      'Supabase 표 <b>guild_specs</b>를 만들면 ☁ 서버 저장도 됩니다.</div>' +
+  '</div>';
+}
+function kpis(){
+  var rows = S.rows;
+  var r66 = 0, kwon = 0, bul = 0, spdSum = 0, spdN = 0, trSum = 0;
+  rows.forEach(function(r){
+    if(r.r66) r66++;
+    if(r.rings.indexOf('권능') >= 0) kwon++;
+    if(r.rings.indexOf('불사') >= 0) bul++;
+    if(r.spd) { spdSum += r.spd; spdN++; }
+    trSum += r.tr;
+  });
+  return '<div><div class="k">등록</div><div class="v">' + rows.length + '<small>/' + CAP + '</small></div></div>' +
+    '<div><div class="k">66 반지</div><div class="v">' + r66 + '<small>명</small></div></div>' +
+    '<div><div class="k">권능</div><div class="v">' + kwon + '<small>명</small></div></div>' +
+    '<div><div class="k">불사</div><div class="v">' + bul + '<small>명</small></div></div>' +
+    '<div><div class="k">평균 속공</div><div class="v">' + (spdN ? Math.round(spdSum / spdN) : '—') + '</div></div>';
+}
+function filtered(){
+  var q = S.q.trim().toLowerCase();
+  var list = S.rows.slice();
+  if(q){
+    list = list.filter(function(r){
+      if(r.nick.toLowerCase().indexOf(q) >= 0) return true;
+      if(r.rings.toLowerCase().indexOf(q) >= 0) return true;
+      if(r.note.toLowerCase().indexOf(q) >= 0) return true;
+      for(var i=0;i<r.main.length;i++){ if(r.main[i].toLowerCase().indexOf(q) >= 0) return true; }
+      return false;
+    });
+  }
+  if(S.ring === '66') list = list.filter(function(r){ return r.r66; });
+  if(S.ring === '권능') list = list.filter(function(r){ return r.rings.indexOf('권능') >= 0; });
+  if(S.ring === '불사') list = list.filter(function(r){ return r.rings.indexOf('불사') >= 0; });
+  var sort = S.sort;
+  list.sort(function(a, b){
+    if(sort === 'spd') return (b.spd - a.spd) || a.nick.localeCompare(b.nick, 'ko');
+    if(sort === 'tr') return (b.tr - a.tr) || (b.spd - a.spd);
+    if(sort === 'recent') return String(b.at || '').localeCompare(String(a.at || ''));
+    return a.nick.localeCompare(b.nick, 'ko');
+  });
+  return list;
+}
+function face(name){
+  try{ if(typeof window.faceHTML === 'function') return window.faceHTML(name, 'xs', {role:false, el:false}); }catch(e){}
+  return '<span class="pf xs"><i><span class="crest">' + E((name || '?').slice(0, 1)) + '</span></i></span>';
+}
+function listHTML(){
+  var list = filtered(), mine = meNick();
+  if(!S.rows.length){
+    return '<div class="sp-empty"><b>아직 등록된 스펙이 없습니다.</b><br>내 스펙을 등록하면 표에 바로 나옵니다.<br>' +
+      '길드원 30명이 각자 등록하면 권능·불사·66반지 보유 현황이 한눈에 보입니다.</div>';
+  }
+  if(!list.length) return '<div class="sp-empty">검색 조건에 맞는 길드원이 없습니다.</div>';
+  return list.map(function(r){
+    var isMe = mine && r.nick === mine;
+    var tags = [];
+    if(r.r66) tags.push('<span class="sp-tag gold">66 반지</span>');
+    if(r.rings) tags.push('<span class="sp-tag">' + E(r.rings) + '</span>');
+    if(r.tr >= 6) tags.push('<span class="sp-tag blue">' + r.tr + '초월</span>');
+    else if(r.tr > 0) tags.push('<span class="sp-tag">' + r.tr + '초월</span>');
+    if(r.note) tags.push('<span class="sp-tag red">' + E(r.note) + '</span>');
+    return '<div class="sp-row' + (isMe ? ' me' : '') + '" data-sp-row="' + E(r.nick) + '">' +
+      '<div><div class="who"><span class="nm">' + E(r.nick) + (isMe ? '<span class="crown">👑</span>' : '') + '</span>' +
+        '<span class="sub">' + (r.main.length ? E(r.main.join(' · ')) : '주력 영웅 미등록') + '</span></div>' +
+        '<div class="mains">' + (r.main.length ? r.main.map(face).join('') : '<span class="sp-tag">—</span>') + '</div>' +
+        (tags.length ? '<div class="tags">' + tags.join('') + '</div>' : '') + '</div>' +
+      '<div class="rt"><span class="spd">' + (r.spd ? r.spd : '—') + '<small>속공</small></span>' +
+        '<button class="edit" type="button" data-sp-edit="' + E(r.nick) + '">수정</button></div></div>';
+  }).join('');
+}
+function paint(){
+  html('sp-kpi', kpis());
+  html('sp-list', listHTML());
+  var hit = byId('sp-hit');
+  if(hit) hit.textContent = S.q || S.ring ? filtered().length + '명' : '';
+}
+
+/* ── 편집 ────────────────────────────────────────────────────── */
+function editorHTML(row){
+  var r = row || {nick:meNick(), main:[], tr:0, spd:0, r66:0, rings:'', note:''};
+  var isNew = !row;
+  return '<h5>' + (isNew ? '✍️ 내 스펙 등록' : '✏️ ' + E(row.nick) + ' 스펙 수정') +
+    '<span>' + (isNew ? '닉네임은 인게임 이름 그대로' : '저장하면 이 브라우저 표에 바로 반영') + '</span></h5>' +
+    '<div class="sp-f1"><div class="sp-f"><label for="sp-f-nick">닉네임</label>' +
+      '<input id="sp-f-nick" type="text" maxlength="14" value="' + E(r.nick || '') + '" placeholder="인게임 닉네임" autocomplete="off"></div></div>' +
+    '<div class="sp-f3" style="margin-top:6px">' +
+      heroField('a', r.main[0], '주력 1') + heroField('b', r.main[1], '주력 2') + heroField('c', r.main[2], '주력 3') +
+    '</div>' +
+    '<div class="sp-f2">' +
+      '<div class="sp-f"><label for="sp-f-tr">초월</label><input id="sp-f-tr" type="text" inputmode="numeric" value="' + E(r.tr) + '" placeholder="0~12"></div>' +
+      '<div class="sp-f"><label for="sp-f-spd">속공</label><input id="sp-f-spd" type="text" inputmode="numeric" value="' + E(r.spd || '') + '" placeholder="예: 21"></div>' +
+    '</div>' +
+    '<div class="sp-f2">' +
+      '<div class="sp-f"><label for="sp-f-rings">보유 반지</label>' +
+        '<input id="sp-f-rings" type="text" maxlength="40" value="' + E(r.rings || '') + '" placeholder="예: 권능 · 불사" autocomplete="off" list="sp-ringlist"></div>' +
+      '<label class="sp-chk"><input type="checkbox" id="sp-f-66"' + (r.r66 ? ' checked' : '') + '> 66 반지 보유</label>' +
+    '</div>' +
+    '<div class="sp-f1"><div class="sp-f"><label for="sp-f-note">메모</label>' +
+      '<input id="sp-f-note" type="text" maxlength="80" value="' + E(r.note || '') + '" placeholder="예: 방어 3팀 · 6초월 딜러" autocomplete="off"></div></div>' +
+    '<div class="ft"><button class="btn solid tiny-btn" type="button" id="sp-save">저장</button>' +
+      '<button class="btn ghost tiny-btn" type="button" id="sp-cancel">취소</button>' +
+      (row ? '<button class="btn ghost tiny-btn" type="button" id="sp-del">삭제</button>' : '') + '</div>' +
+    '<datalist id="sp-ringlist">' + Object.keys(((SENA.items || {}).ringInfo) || {}).map(function(k){
+      return '<option value="' + E(k) + '"></option>';
+    }).join('') + '</datalist>';
+}
+function heroField(slot, v, label){
+  return '<div class="sp-f"><label for="sp-f-' + slot + '">' + label + '</label>' +
+    '<input id="sp-f-' + slot + '" type="text" list="sp-herolist" value="' + E(v || '') + '" autocomplete="off" placeholder="영웅">' +
+    (slot === 'a' ? '<datalist id="sp-herolist">' + NAMES.map(function(n){ return '<option value="' + E(n) + '"></option>'; }).join('') + '</datalist>' : '') +
+    '</div>';
+}
+function openEditor(nick){
+  var row = null;
+  if(nick){ for(var i=0;i<S.rows.length;i++){ if(S.rows[i].nick === nick) row = S.rows[i]; } }
+  S.edit = row ? row.nick : (meNick() || '');
+  var box = byId('sp-edit');
+  if(!box) return;
+  box.hidden = false;
+  box.innerHTML = editorHTML(row);
+  var n = byId('sp-f-nick');
+  if(n && !row) n.value = meNick();
+  try{ if(box.scrollIntoView) box.scrollIntoView({behavior:'smooth', block:'nearest'}); }catch(e){}
+}
+function closeEditor(){
+  var box = byId('sp-edit');
+  if(box){ box.hidden = true; box.innerHTML = ''; }
+  S.edit = null;
+}
+function saveEditor(){
+  var nick = val('sp-f-nick').replace(/\s+/g, ' ').trim().slice(0, 14);
+  if(!nick){ toastMsg('닉네임을 넣어 주세요'); return; }
+  var main = ['a','b','c'].map(function(k){ return val('sp-f-' + k).trim(); }).filter(function(x){
+    return x && H[x];
+  });
+  var bad = ['a','b','c'].map(function(k){ return val('sp-f-' + k).trim(); }).filter(function(x){
+    return x && !H[x];
+  });
+  if(bad.length){ toastMsg('영웅 이름을 확인해 주세요 · ' + bad.join(', ')); return; }
+  var tr = Math.max(0, Math.min(12, num(val('sp-f-tr'), 0)));
+  var spd = Math.max(0, Math.min(999, num(val('sp-f-spd'), 0)));
+  var r66 = byId('sp-f-66') && byId('sp-f-66').checked ? 1 : 0;
+  var rings = val('sp-f-rings').trim().slice(0, 40);
+  var note = val('sp-f-note').trim().slice(0, 80);
+  var old = null, idx = -1;
+  for(var i=0;i<S.rows.length;i++){ if(S.rows[i].nick === (S.edit || nick)){ old = S.rows[i]; idx = i; break; } }
+  if(!old){
+    for(var j=0;j<S.rows.length;j++){ if(S.rows[j].nick === nick){ old = S.rows[j]; idx = j; break; } }
+  }
+  var row = {nick:nick, main:main, tr:tr, spd:spd, r66:r66, rings:rings, note:note, at:nowISO(), me:1};
+  if(old){ S.rows[idx] = row; }
+  else {
+    if(S.rows.length >= CAP){ toastMsg('길드 30명까지만 등록할 수 있습니다'); return; }
+    S.rows.push(row);
+  }
+  save();
+  closeEditor();
+  paint();
+  toastMsg(old ? '스펙을 고쳤습니다 · ' + nick : '스펙을 등록했습니다 · ' + nick);
+}
+
+/* ── JSON 내보내기 / 불러오기 ────────────────────────────────── */
+function exportJSON(){
+  var data = {app:'byeok-portal', kind:'guild-spec', ver:1, built:(SENA.built || ''), updated:nowISO(), rows:S.rows};
+  var text = JSON.stringify(data, null, 1);
+  try{
+    var blob = new Blob([text], {type:'application/json;charset=utf-8'});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    var d = new Date();
+    var pad = function(n){ return (n < 10 ? '0' : '') + n; };
+    a.href = url;
+    a.download = 'byeok-spec-' + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + '.json';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){ try{ document.body.removeChild(a); URL.revokeObjectURL(url); }catch(e){} }, 400);
+    toastMsg('스펙 ' + S.rows.length + '명분을 내려받았습니다');
+  }catch(e){
+    toastMsg('내보내기를 막혔습니다 · 브라우저 설정을 확인해 주세요');
+  }
+}
+function importJSON(file){
+  if(!file) return;
+  var fr = new FileReader();
+  fr.onload = function(){
+    var o = null;
+    try{ o = JSON.parse(String(fr.result || '')); }catch(e){ toastMsg('JSON 파일을 읽지 못했습니다'); return; }
+    var rows = (o && o.rows) || (Object.prototype.toString.call(o) === '[object Array]' ? o : null);
+    if(!rows){ toastMsg('이 파일에는 스펙 자료가 없습니다'); return; }
+    var incoming = norm(rows), added = 0, updated = 0;
+    incoming.forEach(function(r){
+      var found = -1;
+      for(var i=0;i<S.rows.length;i++){ if(S.rows[i].nick === r.nick){ found = i; break; } }
+      if(found >= 0){ S.rows[found] = r; updated++; }
+      else if(S.rows.length < CAP){ S.rows.push(r); added++; }
+    });
+    save();
+    paint();
+    toastMsg('불러왔습니다 · 새로 ' + added + '명 · 갱신 ' + updated + '명');
+  };
+  fr.onerror = function(){ toastMsg('파일을 읽지 못했습니다'); };
+  fr.readAsText(file);
+}
+
+/* ── 서버 저장 (표가 없으면 조용히 로컬 유지) ───────────────── */
+function sbClient(){
+  try{
+    var st = window.SENA_AUTH && window.SENA_AUTH.state;
+    return (st && st.sb) ? st.sb : null;
+  }catch(e){ return null; }
+}
+function pushServer(){
+  var sb = sbClient();
+  if(!sb){ toastMsg('로그인하면 서버 저장을 쓸 수 있습니다 · 지금은 이 브라우저에 저장됩니다'); return; }
+  var p = null;
+  try{
+    p = sb.from('guild_specs').upsert(S.rows.map(function(r){
+      return {nick:r.nick, main:r.main, tr:r.tr, spd:r.spd, r66:!!r.r66, rings:r.rings, note:r.note};
+    }), {onConflict:'nick'});
+  }catch(e){ toastMsg('서버 저장을 시작하지 못했습니다 · 로컬 저장은 그대로입니다'); return; }
+  if(!p || typeof p.then !== 'function'){ toastMsg('서버 저장을 시작하지 못했습니다'); return; }
+  p.then(function(res){
+    if(res && res.error){
+      toastMsg('서버 표(guild_specs)가 아직 없습니다 · 이 브라우저에만 저장된 상태입니다');
+      return;
+    }
+    S.remote = 'remote';
+    toastMsg('☁ 서버에 ' + S.rows.length + '명 스펙을 올렸습니다');
+    paint();
+  }, function(){
+    toastMsg('서버에 닿지 못했습니다 · 이 브라우저에 저장된 상태입니다');
+  });
+}
+function pullServer(first){
+  var sb = sbClient();
+  if(!sb) return;
+  var p = null;
+  try{ p = sb.from('guild_specs').select('nick,main,tr,spd,r66,rings,note'); }catch(e){ return; }
+  if(!p || typeof p.then !== 'function') return;
+  p.then(function(res){
+    if(res && res.error){ if(!first) toastMsg('서버 표(guild_specs)가 없습니다'); return; }
+    var rows = norm(res && res.data);
+    if(!rows.length) return;
+    S.remote = 'remote';
+    /* 서버 값 우선, 로컬에만 있는 사람은 남긴다 */
+    var byNick = {};
+    rows.forEach(function(r){ byNick[r.nick] = r; });
+    S.rows.forEach(function(r){ if(!byNick[r.nick]) rows.push(r); });
+    S.rows = rows.slice(0, CAP);
+    save();
+    paint();
+    if(!first) toastMsg('☁ 서버에서 ' + rows.length + '명 스펙을 받았습니다');
+  }, function(){ if(!first) toastMsg('서버에 닿지 못했습니다'); });
+}
+
+/* ── 이벤트 ──────────────────────────────────────────────────── */
+function wire(){
+  var box = byId('sp-box');
+  if(!box) return;
+  box.addEventListener('click', function(ev){
+    var t = ev.target;
+    if(!t || !t.closest) return;
+    var b;
+    if((b = t.closest('#sp-mine'))){ openEditor(null); return; }
+    if((b = t.closest('#sp-out'))){ exportJSON(); return; }
+    if((b = t.closest('#sp-in'))){ var f = byId('sp-file'); if(f) f.click(); return; }
+    if((b = t.closest('#sp-push'))){ pushServer(); return; }
+    if((b = t.closest('[data-sp-edit]'))){ openEditor(b.getAttribute('data-sp-edit')); return; }
+    if((b = t.closest('[data-sp-sort]'))){
+      S.sort = b.getAttribute('data-sp-sort');
+      var all = box.querySelectorAll('[data-sp-sort]');
+      for(var i=0;i<all.length;i++) all[i].setAttribute('aria-pressed', String(all[i] === b));
+      paint(); return;
+    }
+    if((b = t.closest('[data-sp-ring]'))){
+      var r = b.getAttribute('data-sp-ring');
+      S.ring = S.ring === r ? '' : r;
+      b.setAttribute('aria-pressed', String(S.ring === r));
+      paint(); return;
+    }
+    if((b = t.closest('#sp-save'))){ saveEditor(); return; }
+    if((b = t.closest('#sp-cancel'))){ closeEditor(); return; }
+    if((b = t.closest('#sp-del'))){
+      var nick = S.edit;
+      if(!nick) return;
+      S.rows = S.rows.filter(function(x){ return x.nick !== nick; });
+      save(); closeEditor(); paint();
+      toastMsg('삭제했습니다 · ' + nick);
+      return;
+    }
+  }, false);
+  box.addEventListener('input', function(ev){
+    if(ev.target && ev.target.id === 'sp-q'){ S.q = String(ev.target.value || ''); paint(); }
+  }, false);
+  var fi = byId('sp-file');
+  if(fi) fi.addEventListener('change', function(){ if(fi.files && fi.files[0]) importJSON(fi.files[0]); }, false);
+}
+function mount(){
+  var box = byId('sp-box');
+  if(!box) return;
+  S.rows = load();
+  box.innerHTML = shellHTML();
+  if(!byId('sp-file')){
+    var fi = document.createElement('input');
+    fi.type = 'file';
+    fi.id = 'sp-file';
+    fi.accept = 'application/json,.json';
+    fi.hidden = true;
+    box.appendChild(fi);
+  }
+  paint();
+  wire();
+}
+window.SP = {
+  mount:mount, state:S, rows:function(){ return S.rows; }, save:save,
+  add:function(row){ S.rows = norm(S.rows.concat([row])); save(); paint(); },
+  export:exportJSON, pull:function(){ pullServer(false); }
+};
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount, false);
+else mount();
+})();
+/* specdb-end */
+</script>
+
+<script id="diagjs">
+/* diag-start ══════════════════════════════════════════════════════════════════
+   🧪 진단 · 시뮬 — 2026-12-17 (3번 · 4번 · 6번)
+   3) 🎯 스킬 계수 · 킬각/생존 컷 계산기
+   4) 🔍 내 영웅 스탯창 진단 (스샷은 브라우저 안에서만 · 줄 자동 감지 + 확인 입력)
+   6) 🧪 세트·반지 샌드박스 (가상 교체 시 스탯 증감 · 컷 충족 변화)
+
+   · 모든 수치는 data.js 의 실제 값에서 시작한다
+     - 기본 스탯 heroes[x].hb.base  (없으면 같은 역할군 실측 중앙값 · 화면에 '추정' 표시)
+     - 목표 컷 gearPresets.modes[x].{gw,arena,pve}.target · heroes[x].gear[].target 문장에서 숫자를 뽑아 쓴다
+     - 세트 효과 gearSets.sets[].two/four · 반지 효과 items.ringInfo[].desc
+   · 인게임 피해 공식은 공개되지 않았다 → 방어력 비례 경감(DEF/(DEF+K)) 모델로 계산하고 K·계수를 화면에서 조정한다.
+   · 외부 요청 0건 · 저장은 localStorage 만.
+   ══════════════════════════════════════════════════════════════════════════ */
+(function(){
+'use strict';
+
+var SENA = window.SENA || {};
+var H = SENA.heroes || {};
+var GP = SENA.gearPresets || {};
+var MODES = GP.modes || {};
+var SETS = (SENA.gearSets && SENA.gearSets.sets) || [];
+var RINGINFO = (SENA.items && SENA.items.ringInfo) || {};
+var NAMES = Object.keys(H).sort(function(a,b){ return a.localeCompare(b,'ko'); });
+
+var TOOLS = [
+  ['kill','🎯','킬각 · 생존 컷','공격력·방어력 → 예상 피해'],
+  ['stat','🔍','스탯창 진단','스샷 + 컷 부족분'],
+  ['sandbox','🧪','세트·반지 샌드박스','교체 시 스탯 변화']
+];
+var STATS = [
+  ['atk','공격력',''],['hp','생명력',''],['def','방어력',''],['spd','속공',''],
+  ['crit','치명타 확률','%'],['critDmg','치명타 피해','%'],['eff','효과 적중','%'],
+  ['er','효과 저항','%'],['block','막기 확률','%'],['wp','약점 공격','%']
+];
+var STATNM = {}, STATUN = {};
+STATS.forEach(function(s){ STATNM[s[0]] = s[1]; STATUN[s[0]] = s[2]; });
+var PCT = {crit:1,critDmg:1,eff:1,er:1,block:1,wp:1};
+var MODENM = {gw:'길드전',arena:'결투장',pve:'PvE'};
+/* 기본 영웅은 data.js 에서 고른다 (이름 하드코딩 금지) — 실측 세팅이 있는 순서대로 */
+var BUILT = Object.keys(MODES);
+function pickHero(i){
+  var n = BUILT[i] || NAMES[i] || NAMES[0] || '';
+  return H[n] ? n : (NAMES[0] || '');
+}
+
+var S = {
+  tool:'kill', open:false, ready:false,
+  kill:{a:'', b:''},
+  stat:{hero:'', mode:'gw', vals:{}, touched:{}, shot:null, rows:[], cv:null},
+  sb:{hero:'', mode:'gw', set:'', piece:4, ring:'', init:''}
+};
+
+/* ── 작은 도우미 ─────────────────────────────────────────────── */
+function E(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+    return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];
+  });
+}
+function byId(id){ try{ return document.getElementById(id); } catch(e){ return null; } }
+function txt(id, v){ var e = byId(id); if(e) e.textContent = (v == null ? '' : String(v)); }
+function html(id, v){ var e = byId(id); if(e) e.innerHTML = v; }
+function val(id){ var e = byId(id); return e && e.value != null ? String(e.value) : ''; }
+function num(s, dflt){
+  var v = parseFloat(String(s == null ? '' : s).replace(/[^0-9.\-]/g, ''));
+  return isFinite(v) ? v : (dflt == null ? 0 : dflt);
+}
+function comma(n){
+  var v = Math.round(Number(n) || 0);
+  return String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}
+function p1(n){ return (Math.round(Number(n) * 10) / 10).toFixed(1); }
+function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+function anyIn(name, arr){ for(var i=0;i<arr.length;i++){ if(arr[i] === name) return true; } return false; }
+
+/* ── 기본 스탯 (heroes[x].hb.base · 없으면 역할군 중앙값) ───────── */
+var ROLEMED = null;
+function roleMedian(){
+  if(ROLEMED) return ROLEMED;
+  var bucket = {}, keys = ['atk','hp','def','spd','crit','critDmg','eff','er','block','wp'];
+  Object.keys(H).forEach(function(n){
+    var h = H[n], b = h && h.hb && h.hb.base;
+    if(!b || !h.role) return;
+    (bucket[h.role] = bucket[h.role] || []).push({
+      atk:b.atk, hp:b.hp, def:b.def, spd:b.spd, crit:b.crit, critDmg:b.critDmg,
+      eff:(b.ea || 0), er:(b.er || 0), block:(b.block || 0), wp:(b.wp || 0)
+    });
+  });
+  var out = {};
+  Object.keys(bucket).forEach(function(role){
+    var list = bucket[role], o = {};
+    keys.forEach(function(k){
+      var a = list.map(function(x){ return Number(x[k]) || 0; }).sort(function(x,y){ return x - y; });
+      o[k] = a.length ? a[Math.floor(a.length / 2)] : 0;
+    });
+    out[role] = o;
+  });
+  ROLEMED = out;
+  return out;
+}
+function heroBase(name){
+  var h = H[name] || {};
+  var b = h.hb && h.hb.base;
+  if(b){
+    return {atk:Number(b.atk)||0, hp:Number(b.hp)||0, def:Number(b.def)||0, spd:Number(b.spd)||0,
+      crit:Number(b.crit)||0, critDmg:Number(b.critDmg)||150, eff:Number(b.ea)||0,
+      er:Number(b.er)||0, block:Number(b.block)||0, wp:Number(b.wp)||0, est:false};
+  }
+  var m = roleMedian()[h.role] || {};
+  return {atk:m.atk||0, hp:m.hp||0, def:m.def||0, spd:m.spd||0, crit:m.crit||5,
+    critDmg:m.critDmg||150, eff:m.eff||0, er:m.er||0, block:m.block||0, wp:m.wp||0, est:true};
+}
+
+/* ── 목표 컷 뽑기 (실제 target 문장에서 숫자만) ─────────────────── */
+var CUTLAB = [
+  ['crit', ['치명타 확률','치확']], ['critDmg', ['치명타 피해','치피']],
+  ['eff', ['효과 적중','효적']], ['er', ['효과 저항','효저']],
+  ['block', ['막기 확률','막기']], ['wp', ['약점 공격','약공']],
+  ['spd', ['속공']], ['atk', ['공격력']], ['hp', ['생명력']], ['def', ['방어력']]
+];
+var LAB2KEY = {}, LABLIST = [];
+CUTLAB.forEach(function(g){
+  g[1].forEach(function(l){ LAB2KEY[l] = g[0]; LABLIST.push(l); });
+});
+LABLIST.sort(function(a,b){ return b.length - a.length; });
+var CUTRE = new RegExp('(' + LABLIST.join('|') + ')\\s*(?:최소|최대|은|는|이|가)?\\s*([0-9][0-9,]*(?:\\.[0-9]+)?)\\s*(%p|%)?', 'g');
+var AFTERSKIP = /^(판|명|위|개|성|초월|일|회|번|마리|팀)/;
+
+function cutSentences(texts){
+  var out = {};
+  texts.forEach(function(t){
+    var s = String(t || '').replace(/\s+/g, ' ').trim();
+    if(!s) return;
+    CUTRE.lastIndex = 0;
+    var m;
+    while((m = CUTRE.exec(s))){
+      var key = LAB2KEY[m[1]];
+      if(!key) continue;
+      var after = s.slice(Math.min(s.length, m.index + m[0].length)).replace(/^\s+/, '');
+      if(AFTERSKIP.test(after)) continue;
+      var v = parseFloat(String(m[2]).replace(/,/g, ''));
+      if(!isFinite(v) || v <= 0) continue;
+      var unit = m[3] ? '%' : (PCT[key] ? '%' : '');
+      if(key === 'atk' || key === 'hp' || key === 'def' || key === 'spd') unit = '';
+      var cur = out[key];
+      if(!cur || v > cur.v) out[key] = {v:v, unit:unit, src:s, all:(cur ? cur.all : [])};
+      if(out[key] && !anyIn(s, out[key].all)) out[key].all.push(s);
+    }
+  });
+  return out;
+}
+function modeMatch(modeStr, mode){
+  var s = String(modeStr || '');
+  if(!mode) return true;
+  if(/범용|공통/.test(s)) return true;
+  if(mode === 'gw') return /길드전|공덱|방덱|공격|방어/.test(s);
+  if(mode === 'arena') return /결투장/.test(s);
+  if(mode === 'pve') return /PVE|총력전|레이드|쫄작|보스|파괴신|강림/i.test(s);
+  return false;
+}
+function cuts(hero, mode){
+  var texts = [], g = MODES[hero];
+  if(g && mode && g[mode] && g[mode].target) texts = texts.concat(g[mode].target);
+  if(g && !mode){ ['gw','arena','pve'].forEach(function(m){ if(g[m] && g[m].target) texts = texts.concat(g[m].target); }); }
+  if(g && g.fix) texts.push(g.fix);
+  var h = H[hero] || {};
+  (h.gear || []).forEach(function(gr){
+    if(!gr || !gr.target || !gr.target.length) return;
+    if(mode && !modeMatch(gr.mode, mode)) return;
+    texts = texts.concat(gr.target);
+  });
+  return cutSentences(texts);
+}
+
+/* ── 세트·반지 효과 → 스탯 (실제 문장 파싱) ──────────────────── */
+var FXRULES = [
+  ['dr', /받는 피해 감소\s*([\d.]+)\s*%/],
+  ['bossDmg', /보스 대상 피해량\s*([\d.]+)\s*%/],
+  ['wpDmg', /약점 공격 피해량\s*([\d.]+)\s*%/],
+  ['heal', /받는 회복량\s*([\d.]+)\s*%/],
+  ['appl', /효과 적용 확률\s*([\d.]+)\s*%/],
+  ['blockRed', /막기 피해 감소율\s*([\d.]+)\s*%/],
+  ['pierce', /방어 무시\s*([\d.]+)\s*%/],
+  ['crit', /치명타 확률\s*([\d.]+)\s*%/],
+  ['critDmg', /치명타 피해\s*([\d.]+)\s*%/],
+  ['eff', /효과 적중\s*([\d.]+)\s*%/],
+  ['er', /효과 저항\s*([\d.]+)\s*%/],
+  ['block', /막기 확률\s*([\d.]+)\s*%/],
+  ['wp', /약점 공격 확률\s*([\d.]+)\s*%/],
+  ['atkPct', /(?:모든\s*)?공격력\s*([\d.]+)\s*%/],
+  ['hpPct', /생명력\s*([\d.]+)\s*%/],
+  ['defPct', /방어력\s*([\d.]+)\s*%/],
+  ['dmg', /피해량\s*([\d.]+)\s*%/]
+];
+function fx(text, isRing){
+  var t = String(text || ''), o = {};
+  if(!t) return o;
+  if(isRing && /보호막|부활|불사|권능|회복|면역/.test(t)) return o;
+  FXRULES.forEach(function(r){
+    t = t.replace(new RegExp(r[1].source, 'g'), function(m, v){
+      var n = parseFloat(v);
+      if(isFinite(n)) o[r[0]] = Math.max(o[r[0]] || 0, n);
+      return ' ';
+    });
+  });
+  return o;
+}
+function setObj(name){
+  for(var i=0;i<SETS.length;i++){ if(SETS[i].name === name) return SETS[i]; }
+  return null;
+}
+function setFx(name, piece){
+  var s = setObj(name);
+  if(!s) return {};
+  return fx(piece === 2 ? s.two : s.four, false);
+}
+function ringObj(name){
+  var k = String(name || '').replace(/의? ?반지.*$/, '').replace(/세공.*$/, '').trim();
+  if(RINGINFO[k]) return {name:k, desc:RINGINFO[k].desc, tier:RINGINFO[k].tier};
+  var idx = Object.keys(RINGINFO);
+  for(var i=0;i<idx.length;i++){ if(k && (idx[i].indexOf(k) >= 0 || k.indexOf(idx[i]) >= 0)) return {name:idx[i], desc:RINGINFO[idx[i]].desc, tier:RINGINFO[idx[i]].tier}; }
+  return null;
+}
+function ringFx(name){
+  var r = ringObj(name);
+  return r ? fx(r.desc, true) : {};
+}
+function applyFx(b, f){
+  f = f || {};
+  var o = {};
+  o.atk = Math.round(b.atk * (1 + (f.atkPct || 0) / 100));
+  o.hp = Math.round(b.hp * (1 + (f.hpPct || 0) / 100));
+  o.def = Math.round(b.def * (1 + (f.defPct || 0) / 100));
+  o.spd = Math.round(b.spd);
+  o.crit = clamp((b.crit || 0) + (f.crit || 0), 0, 100);
+  o.critDmg = (b.critDmg || 150) + (f.critDmg || 0);
+  o.eff = clamp((b.eff || 0) + (f.eff || 0), 0, 100);
+  o.er = clamp((b.er || 0) + (f.er || 0), 0, 100);
+  o.block = clamp((b.block || 0) + (f.block || 0), 0, 100);
+  o.wp = clamp((b.wp || 0) + (f.wp || 0), 0, 100);
+  return o;
+}
+function mergeFx(){
+  var out = {};
+  for(var i=0;i<arguments.length;i++){
+    var f = arguments[i] || {};
+    for(var k in f){ if(Object.prototype.hasOwnProperty.call(f, k)) out[k] = (out[k] || 0) + f[k]; }
+  }
+  return out;
+}
+/* 현재 세팅 (data.js 의 modeBuilds) */
+function curSet(hero, mode){
+  var g = MODES[hero];
+  if(!g) return null;
+  var row = (mode && g[mode]) || g.gw || g.arena || g.pve || null;
+  if(!row || !row.sets || !row.sets.length) return null;
+  var raw = String(row.sets[0] || '');
+  var nm = raw.split(/[ (（·,]/)[0].trim();
+  var piece = /2\s*(세트)?/.test(raw) && !/4/.test(raw) ? 2 : 4;
+  var o = setObj(nm);
+  return o ? {name:o.name, piece:piece, raw:raw} : null;
+}
+function curRing(hero, mode){
+  var g = MODES[hero];
+  if(!g) return null;
+  var row = (mode && g[mode]) || g.gw || g.arena || g.pve || null;
+  if(!row || !row.ring) return null;
+  var raw = String(row.ring);
+  var first = raw.split(/[+·,]/)[0].replace(/세공|\(.*?\)/g, '').trim();
+  var r = ringObj(first);
+  return r ? {name:r.name, desc:r.desc, raw:raw} : {name:first, desc:'', raw:raw};
+}
+
+/* ── 킬각 계산 ───────────────────────────────────────────────── */
+function dmgOf(atk, def, coef, amp, dr, crit, critDmg, K){
+  var red = (def > 0 && K > 0) ? def / (def + K) : 0;
+  var base = atk * (coef / 100) * (1 - red);
+  var cm = 1 + (clamp(crit, 0, 100) / 100) * (Math.max(0, critDmg) / 100 - 1);
+  var mult = (1 + amp / 100) * (1 - clamp(dr, 0, 100) / 100);
+  return {avg:base * cm * mult, min:base * mult, max:base * (Math.max(100, critDmg) / 100) * mult};
+}
+function gauge(cls, pct, mark){
+  var w = clamp(pct, 0, 100);
+  return '<div class="gb"><i class="' + cls + '" style="width:' + w.toFixed(1) + '%"></i>' +
+    (mark != null ? '<b style="left:' + clamp(mark, 0, 100).toFixed(1) + '%"></b>' : '') + '</div>';
+}
+
+function killHTML(){
+  var a = H[S.kill.a] ? S.kill.a : pickHero(0);
+  var b = H[S.kill.b] ? S.kill.b : pickHero(1);
+  S.kill.a = a; S.kill.b = b;
+  function heroBox(tag, key, name){
+    var base = heroBase(name), h = H[name] || {};
+    return '<div class="dg-box"><h4>' + tag + '<span>' + (base.est ? '역할군 중앙값 추정' : 'data.js 기본값') + '</span></h4>' +
+      '<div class="dg-hero">' + face(name, 40) +
+        '<div style="min-width:0"><div class="nm">' + E(name) + '</div><div class="rl">' + E(h.role || '') +
+        (h.element ? ' · ' + E(h.element) : '') + '</div></div></div>' +
+      '<div class="dg-hin"><input id="dg-k-' + key + '" list="dg-dl" value="' + E(name) + '" data-dg-hero="' + key +
+        '" autocomplete="off" aria-label="' + tag + ' 영웅"><button class="sw" type="button" data-dg-rand="' + key + '" title="다른 영웅">↺</button></div>' +
+      '<div class="dg-stats3">' +
+        '<div><div class="k">공격력</div><div class="v">' + comma(base.atk) + '</div></div>' +
+        '<div><div class="k">방어력</div><div class="v">' + comma(base.def) + '</div></div>' +
+        '<div><div class="k">생명력</div><div class="v">' + comma(base.hp) + '</div></div>' +
+      '</div>' +
+      '<div class="dg-stats3">' +
+        '<div><div class="k">치확</div><div class="v">' + p1(base.crit) + '%</div></div>' +
+        '<div><div class="k">치피</div><div class="v">' + p1(base.critDmg) + '%</div></div>' +
+        '<div><div class="k">속공</div><div class="v">' + comma(base.spd) + '</div></div>' +
+      '</div></div>';
+  }
+  return '<div class="dg-grid two">' + heroBox('공격자', 'a', a) + heroBox('방어자', 'b', b) + '</div>' +
+    '<div class="dg-box" style="margin-top:12px"><h4>세팅 · 모델<span>직접 조정</span></h4><div class="dg-fields">' +
+      field('k-coef', '스킬 계수 %', 100, '인게임 공개 계수 없음') +
+      field('k-atkadd', '모든 공격력 %', 0, '') +
+      field('k-crit', '치명타 확률 %', 0, '기본값에 더함') +
+      field('k-critdmg', '치명타 피해 %', 0, '기본값에 더함') +
+      field('k-amp', '피해 증폭 %', 0, '복수자·펫 등') +
+      field('k-dr', '받피감 %', 0, '상대 받피감') +
+      field('k-k', '방어 계수 K', 2000, '경감 = 방어/(방어+K)') +
+      field('k-n', '버텨야 할 타수', 1, '생존 컷 기준') +
+    '</div><div class="dg-note"><b>모델</b> — 인게임 피해 공식은 공개되지 않았습니다. 포털은 ' +
+      '<b>피해 = 공격력 × 계수 × (1 − 방어/(방어+K)) × 치명타 배율 × (1+증폭) × (1−받피감)</b> 으로 계산합니다. ' +
+      'K를 낮추면 방어력이 더 강하게 작용합니다. 스탯은 위 영웅의 실제 기본값에서 시작하고, 세팅 수치는 직접 넣습니다.</div></div>' +
+    '<div id="dg-kill-out" style="margin-top:12px"></div>';
+}
+function field(id, label, v, hint){
+  return '<div class="dg-f"><label for="' + id + '">' + E(label) + (hint ? '<i>' + E(hint) + '</i>' : '') +
+    '</label><input id="' + id + '" type="text" inputmode="decimal" value="' + E(v) + '"></div>';
+}
+
+function killCalc(){
+  var a = S.kill.a, b = S.kill.b;
+  if(!H[a] || !H[b]) return;
+  var ba = heroBase(a), bb = heroBase(b);
+  var coef = num(val('k-coef'), 100), add = num(val('k-atkadd'), 0);
+  var crit = clamp(ba.crit + num(val('k-crit'), 0), 0, 100);
+  var cdmg = Math.max(100, ba.critDmg + num(val('k-critdmg'), 0));
+  var amp = num(val('k-amp'), 0), dr = num(val('k-dr'), 0), K = num(val('k-k'), 2000);
+  var need = Math.max(1, Math.round(num(val('k-n'), 1)));
+  var atk = ba.atk * (1 + add / 100);
+  var d1 = dmgOf(atk, bb.def, coef, amp, dr, crit, cdmg, K);
+  var hpB = bb.hp || 1;
+  var hits = Math.ceil(hpB / Math.max(1, d1.avg));
+  var killPct = d1.avg / hpB * 100;
+
+  /* 역방향 — 방어자가 나를 때린다 (방어자 기본 공격력 기준, 받피감은 내 쪽 0) */
+  var atkB = bb.atk, critB = clamp(bb.crit + num(val('k-crit'), 0), 0, 100), cdB = Math.max(100, bb.critDmg + num(val('k-critdmg'), 0));
+  var d2 = dmgOf(atkB, ba.def, coef, 0, 0, critB, cdB, K);
+  var hpA = ba.hp || 1;
+  var survPct = d2.avg > 0 ? hpA / (d2.avg * need) * 100 : 999;
+  var needHp = Math.ceil(d2.avg * need);
+  var rRaw = d2.avg > 0 ? hpA / (need * d2.avg) : 2;
+  var needDef = 0;
+  if(rRaw < 1 && K > 0) needDef = Math.round(K * (1 - rRaw) / rRaw);
+  var dHp = needHp - hpA, dDef = needDef - ba.def;
+
+  var verdict, vcls;
+  if(survPct >= 100){ verdict = need + '타 생존 · ' + (survPct >= 150 ? '여유' : '간신히'); vcls = 'g'; }
+  else { verdict = need + '타 생존 실패 · ' + p1(100 - survPct) + '% 부족'; vcls = 'r2'; }
+
+  var ref = cuts(b, 'gw');
+  var refL = Object.keys(ref).slice(0, 4).map(function(k){
+    return '<div class="dg-cut"><span class="lb">' + E(STATNM[k]) + '</span><span class="vl">' +
+      (PCT[k] ? p1(ref[k].v) + '%' : comma(ref[k].v)) + '</span><span class="sr">' + E(ref[k].src) + '</span></div>';
+  }).join('');
+
+  html('dg-kill-out',
+    '<div class="dg-grid two">' +
+      '<div class="dg-box"><h4>' + E(a) + ' → ' + E(b) + '<span>' + p1(coef) + '% 계수</span></h4>' +
+        '<div class="dg-gauge"><div class="gt"><span>킬각 게이지</span><b>' + clamp(killPct, 0, 999).toFixed(0) + '%</b></div>' +
+          gauge(killPct >= 100 ? '' : 'low', killPct, 100) + '</div>' +
+        '<div class="dg-res">' +
+          '<div class="r"><span class="k">예상 피해 (평균)</span><span class="v">' + comma(d1.avg) + '</span></div>' +
+          '<div class="r"><span class="k">비치명 ~ 치명</span><span class="v">' + comma(d1.min) + ' ~ ' + comma(d1.max) + '</span></div>' +
+          '<div class="r"><span class="k">상대 생명력</span><span class="v">' + comma(hpB) + '</span></div>' +
+          '<div class="r"><span class="k">킬까지</span><span class="v' + (hits <= 1 ? ' g' : '') + '">' + hits + '타<span class="d">약 ' + hits + '턴</span></span></div>' +
+        '</div></div>' +
+      '<div class="dg-box"><h4>' + E(b) + ' → ' + E(a) + '<span>내 생존</span></h4>' +
+        '<div class="dg-gauge"><div class="gt"><span>' + need + '타 생존</span><b>' + (survPct > 999 ? '∞' : p1(survPct) + '%') + '</b></div>' +
+          gauge(survPct >= 100 ? 'cool' : 'low', survPct, 100) + '</div>' +
+        '<div class="dg-res">' +
+          '<div class="r"><span class="k">받는 피해 (평균)</span><span class="v r2">' + comma(d2.avg) + '</span></div>' +
+          '<div class="r"><span class="k">필요 생명력</span><span class="v">' + comma(needHp) +
+            '<span class="d" style="color:' + (dHp > 0 ? '#ff9a8c' : '#8fe0c0') + '">' + (dHp > 0 ? '+' : '') + comma(dHp) + '</span></span></div>' +
+          '<div class="r"><span class="k">필요 방어력</span><span class="v">' + (needDef ? comma(needDef) : '—') +
+            (needDef ? '<span class="d" style="color:' + (dDef > 0 ? '#ff9a8c' : '#8fe0c0') + '">' + (dDef > 0 ? '+' : '') + comma(dDef) + '</span>' : '') + '</span></div>' +
+          '<div class="r"><span class="k">판정</span><span class="v ' + vcls + '">' + E(verdict) + '</span></div>' +
+        '</div></div>' +
+    '</div>' +
+    (refL ? '<div class="dg-box" style="margin-top:12px"><h4>' + E(b) + ' 실측 컷 근거<span>data.js target 문장</span></h4><div class="dg-cuts">' + refL + '</div></div>' : ''));
+}
+
+/* ── 스탯창 진단 ─────────────────────────────────────────────── */
+var ROWLABELS = ['atk','hp','def','spd','crit','critDmg','eff','er','block','wp'];
+function statHTML(){
+  var hero = H[S.stat.hero] ? S.stat.hero : pickHero(0);
+  S.stat.hero = hero;
+  var g = MODES[hero] || {};
+  var modes = ['gw','arena','pve'].filter(function(m){ return !!g[m]; });
+  if(S.stat.mode && modes.indexOf(S.stat.mode) < 0) S.stat.mode = modes[0] || '';
+  if(!modes.length && S.stat.mode) S.stat.mode = '';
+  var base = heroBase(hero);
+  var cut = cuts(hero, S.stat.mode || '');
+  var cutL = Object.keys(cut).map(function(k){
+    return '<div class="dg-cut"><span class="lb">' + E(STATNM[k] || k) + '</span><span class="vl">' +
+      (PCT[k] ? p1(cut[k].v) + '%' : comma(cut[k].v)) + '</span><span class="sr">' + E(cut[k].src) + '</span></div>';
+  }).join('');
+
+  return '<div class="dg-box"><h4>영웅 · 모드<span>' + (base.est ? '기본값 추정' : 'data.js 기본값') + '</span></h4>' +
+    '<div class="dg-hero">' + face(hero, 40) +
+      '<div style="min-width:0;flex:1"><div class="dg-hin"><input id="dg-s-hero" list="dg-dl" value="' + E(hero) +
+      '" autocomplete="off" aria-label="진단할 영웅"></div></div></div>' +
+    '<div class="dg-sub" style="margin:2px 0 0">' +
+      '<button class="dg-chip" type="button" data-dg-mode="" aria-pressed="' + (S.stat.mode === '') + '" title="모든 모드 target 문장">전체</button>' +
+      ['gw','arena','pve'].map(function(m){
+      return '<button class="dg-chip" type="button" data-dg-mode="' + m + '" aria-pressed="' + (S.stat.mode === m) + '"' +
+        (modes.indexOf(m) < 0 ? ' disabled title="이 영웅은 이 모드 실측 세팅이 없습니다"' : '') + '>' + MODENM[m] + '</button>';
+    }).join('') + (modes.length ? '' : '<span class="tiny muted">실측 modeBuilds 없음 — 기본값만</span>') + '</div></div>' +
+
+    '<div class="dg-box" style="margin-top:12px"><h4>스탯창 스샷<span>기기 안에서만 열림 · 외부 전송 0</span></h4>' +
+      '<div class="dg-drop" id="dg-drop" role="button" tabindex="0" aria-label="스탯창 스크린샷 올리기">' +
+        '<div class="ic" aria-hidden="true">📷</div><div class="t">스탯창 스크린샷 올리기</div>' +
+        '<div class="d">눌러서 선택 · 끌어다 놓기 · Ctrl+V<br>줄을 자동으로 찾아 값을 넣을 칸을 만들어 줍니다</div></div>' +
+      '<div id="dg-shot" class="dg-shot"></div>' +
+      '<div id="dg-rows" class="dg-rows"></div>' +
+      '<div class="dg-note">스샷은 캔버스에서 <b>줄 위치</b>만 찾습니다. 숫자는 글꼴 차이로 잘못 읽는 경우가 있어 ' +
+        '<b>확인 입력</b> 방식입니다 — 칸에 보이는 값을 그대로 넣으면 아래 진단이 바로 갱신됩니다.</div>' +
+      '<input type="file" id="dg-file" accept="image/*" hidden></div>' +
+
+    '<div class="dg-box" style="margin-top:12px"><h4>내 스탯<span>기본값에서 시작 · 직접 수정</span></h4>' +
+      '<div class="dg-fields">' + STATS.map(function(s){
+        var k = s[0], v = S.stat.vals[k];
+        if(v == null || v === '') v = (k === 'critDmg' ? base.critDmg : base[k]);
+        if(k === 'crit' && (v == null || v === 0)) v = base.crit;
+        return '<div class="dg-f"><label for="dg-v-' + k + '">' + E(s[1]) + (s[2] ? '<i>' + s[2] + '</i>' : '') +
+          '</label><input id="dg-v-' + k + '" type="text" inputmode="decimal" value="' + E(v == null ? '' : v) + '"></div>';
+      }).join('') + '</div></div>' +
+
+    '<div class="dg-box" style="margin-top:12px"><h4>목표 컷<span>' + E(MODENM[S.stat.mode] || '전체') + ' · data.js target</span></h4>' +
+      (cutL ? '<div class="dg-cuts">' + cutL + '</div>' : '<div class="dg-empty">이 영웅·모드의 목표 컷 문장이 data.js에 없습니다. 진단은 목표 없이 내 값만 보여 줍니다.</div>') +
+    '</div>' +
+    '<div id="dg-stat-out" style="margin-top:12px"></div>';
+}
+
+function statVals(){
+  var o = {};
+  STATS.forEach(function(s){ o[s[0]] = num(val('dg-v-' + s[0]), 0); });
+  return o;
+}
+function statCalc(){
+  var hero = S.stat.hero;
+  var mine = statVals();
+  var cut = cuts(hero, S.stat.mode || '');
+  var keys = Object.keys(cut);
+  if(!keys.length){
+    html('dg-stat-out', '<div class="dg-empty">목표 컷이 없어 비교할 기준이 없습니다. 영웅을 바꾸거나 모드를 골라 보세요.</div>');
+    return;
+  }
+  var miss = 0, rows = '', counted = 0;
+  keys.forEach(function(k){
+    var t = cut[k], v = mine[k] || 0, d = v - t.v;
+    var ok = d >= 0;
+    var known = !!S.stat.touched[k];
+    if(known){ counted++; if(!ok) miss++; }
+    var w = t.v ? clamp(v / t.v * 100, 0, 130) : 100;
+    var mark = t.v ? clamp(100 / 1.3, 0, 100) : 100;
+    rows += '<div class="cr"><span class="k">' + E(STATNM[k] || k) + (known ? '' : '<span class="d" style="color:#5f6879"> 기본</span>') + '</span>' +
+      '<span class="tr"><i class="' + (ok ? 'ok' : 'bad') + '" style="width:' + clamp(w / 1.3, 0, 100).toFixed(1) + '%"></i>' +
+      '<b style="left:' + mark.toFixed(1) + '%"></b></span>' +
+      '<span class="d ' + (ok ? 'g' : 'r2') + '">' + (ok ? '+' : '') + (PCT[k] ? p1(d) : comma(d)) + (PCT[k] ? '%p' : '') + '</span></div>';
+  });
+  /* 가장 큰 부족분 하나에 대해 실제 세트·반지로 해결책 찾기 */
+  var worst = null;
+  keys.forEach(function(k){
+    if(!S.stat.touched[k]) return;
+    var d = (mine[k] || 0) - cut[k].v;
+    if(d >= 0) return;
+    var rel = -d / Math.max(1, cut[k].v);
+    if(!worst || rel > worst.rel) worst = {k:k, d:d, rel:rel};
+  });
+  var fix = '';
+  if(worst){
+    var cand = remedy(worst.k, worst.d);
+    if(cand.length){
+      fix = '<div class="dg-box" style="margin-top:12px"><h4>교체 추천<span>' + E(STATNM[worst.k]) + ' ' +
+        (PCT[worst.k] ? p1(-worst.d) + '%p' : comma(-worst.d)) + ' 부족</span></h4><div class="dg-res">' +
+        cand.slice(0, 3).map(function(c){
+          return '<div class="r"><span class="k">' + E(c.label) + '<span class="d">' + E(c.why) + '</span></span>' +
+            '<span class="v g">' + (PCT[worst.k] ? '+' + p1(c.v) + '%p' : '+' + comma(c.v)) + '</span></div>';
+        }).join('') + '</div><div class="dg-note">data.js 세트 효과·반지 설명에 적힌 실제 수치입니다. 세트를 바꾸면 다른 세트 효과가 빠지는 것도 함께 보세요(샌드박스에서 비교).</div></div>';
+    }
+  }
+  html('dg-stat-out', '<div class="dg-box"><h4>진단<span>' + (counted ? '넣은 값 부족 ' + miss + ' · 확인 ' + counted : '값을 넣으면 부족분이 계산됩니다') + '</span></h4>' +
+    '<div class="dg-cmp">' + rows + '</div>' +
+    '<div class="tiny muted" style="margin-top:7px">금색 선 = 목표 컷 · 막대 = 내 값 / 목표 · <b>기본</b> 표시는 아직 안 넣은 기본 스탯입니다</div></div>' + fix);
+}
+function remedy(key, deficit){
+  var out = [], need = Math.abs(deficit);
+  SETS.forEach(function(s){
+    var f4 = fx(s.four, false), f2 = fx(s.two, false);
+    var v4 = f4[statFxKey(key)] || 0, v2 = f2[statFxKey(key)] || 0;
+    if(v4 >= need) out.push({label:s.name + ' 4세트', v:v4, why:s.four, score:v4});
+    else if(v2 >= need) out.push({label:s.name + ' 2세트', v:v2, why:s.two, score:v2});
+    else if(v4 > 0) out.push({label:s.name + ' 4세트', v:v4, why:s.four, score:v4 - need});
+  });
+  Object.keys(RINGINFO).forEach(function(k){
+    var v = ringFx(k)[statFxKey(key)] || 0;
+    if(v >= need) out.push({label:k + '의 반지', v:v, why:RINGINFO[k].desc, score:v});
+  });
+  out.sort(function(a,b){ return b.score - a.score; });
+  return out;
+}
+function statFxKey(k){
+  return ({atk:'atkPct', hp:'hpPct', def:'defPct', crit:'crit', critDmg:'critDmg', eff:'eff', er:'er', block:'block', wp:'wp', spd:'spd'})[k] || k;
+}
+
+/* ── 스샷 → 줄 찾기 ──────────────────────────────────────────── */
+function loadShot(file){
+  if(!file) return;
+  var fr = new FileReader();
+  fr.onload = function(){
+    var im = new Image();
+    im.onload = function(){ shotReady(im); };
+    im.onerror = function(){ html('dg-rows', '<div class="dg-empty">이미지를 열지 못했습니다. 다른 파일로 해 보세요.</div>'); };
+    im.src = fr.result;
+  };
+  fr.onerror = function(){ html('dg-rows', '<div class="dg-empty">파일을 읽지 못했습니다.</div>'); };
+  fr.readAsDataURL(file);
+}
+function shotReady(im){
+  var W = im.naturalWidth || im.width, Hh = im.naturalHeight || im.height;
+  if(!W || !Hh) return;
+  var maxW = 900, sc = Math.min(1, maxW / W);
+  var cw = Math.round(W * sc), ch = Math.round(Hh * sc);
+  var cv = document.createElement('canvas');
+  cv.width = cw; cv.height = ch;
+  var cx = cv.getContext('2d');
+  cx.drawImage(im, 0, 0, cw, ch);
+  S.stat.cv = cv;
+  var rows = detectRows(cx, cw, ch);
+  S.stat.rows = rows;
+  html('dg-shot', '<canvas id="dg-shot-cv" width="' + cw + '" height="' + ch + '" aria-label="올린 스탯창 스샷"></canvas>' +
+    '<div class="tiny muted" style="margin-top:5px">' + cw + '×' + ch + ' · 줄 ' + rows.length + '개 감지</div>');
+  drawRows(rows, cw, ch);
+}
+function detectRows(cx, W, Hh){
+  var data;
+  try{ data = cx.getImageData(0, 0, W, Hh).data; }catch(e){ return []; }
+  var prof = new Array(Hh);
+  var y, x;
+  for(y = 0; y < Hh; y++){
+    var c = 0, off = y * W * 4;
+    for(x = 0; x < W; x++){
+      var i = off + x * 4, r = data[i], g = data[i+1], b = data[i+2];
+      var mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+      if(mx > 168 && (mx - mn) < 62) c++;
+    }
+    prof[y] = c / W;
+  }
+  var bands = [], inB = false, start = 0, gap = 0;
+  for(y = 0; y < Hh; y++){
+    var on = prof[y] > 0.045;
+    if(on){
+      if(!inB){ inB = true; start = y; }
+      gap = 0;
+    } else if(inB){
+      gap++;
+      if(gap > 3){
+        if(y - gap - start >= 6) bands.push({y:start, h:(y - gap) - start});
+        inB = false;
+      }
+    }
+  }
+  if(inB && Hh - start >= 6) bands.push({y:start, h:Hh - start});
+  /* 너무 큰 덩어리(사진 전체)는 잘라 낸다 */
+  var out = [];
+  bands.forEach(function(b){
+    if(b.h <= 64){ out.push(b); return; }
+    var parts = Math.max(2, Math.min(6, Math.round(b.h / 22)));
+    var step = Math.floor(b.h / parts);
+    for(var k = 0; k < parts; k++) out.push({y:b.y + k * step, h:step});
+  });
+  return out.slice(0, 16);
+}
+function drawRows(rows, W, Hh){
+  if(!rows.length){
+    html('dg-rows', '<div class="dg-empty">글자 줄을 찾지 못했습니다. 스탯창만 잘라 올리거나, 아래 칸에 직접 넣어 주세요.</div>');
+    return;
+  }
+  var box = byId('dg-rows');
+  if(!box) return;
+  box.innerHTML = '<div class="between" style="margin-bottom:2px"><span class="tiny muted">줄을 찾았습니다 · 항목을 고르고 보이는 값을 넣어 주세요</span>' +
+    '<button class="btn ghost tiny-btn" type="button" id="dg-fillorder">순서대로 채우기</button></div>';
+  rows.forEach(function(b, idx){
+    var row = document.createElement('div');
+    row.className = 'dg-row';
+    var cv = document.createElement('canvas');
+    var dw = 360, dh = Math.max(16, Math.round(b.h * (dw / W)));
+    cv.width = dw; cv.height = dh;
+    var cx = cv.getContext('2d');
+    try{ cx.drawImage(S.stat.cv, 0, b.y, W, b.h, 0, 0, dw, dh); }catch(e){}
+    row.appendChild(cv);
+    var sel = document.createElement('select');
+    sel.setAttribute('aria-label', '이 줄의 항목');
+    var opt0 = document.createElement('option');
+    opt0.value = ''; opt0.textContent = '항목 선택';
+    sel.appendChild(opt0);
+    STATS.forEach(function(s){
+      var o = document.createElement('option');
+      o.value = s[0]; o.textContent = s[1];
+      sel.appendChild(o);
+    });
+    var inp = document.createElement('input');
+    inp.type = 'text'; inp.inputMode = 'decimal';
+    inp.placeholder = '값';
+    inp.setAttribute('aria-label', '이 줄의 값');
+    function apply(){
+      var k = sel.value; if(!k) return;
+      var v = num(inp.value, NaN);
+      if(!isFinite(v)) return;
+      var t = byId('dg-v-' + k); if(t){ t.value = v; }
+      S.stat.vals[k] = v;
+      S.stat.touched[k] = 1;
+      statCalc();
+    }
+    sel.addEventListener('change', apply, false);
+    inp.addEventListener('input', apply, false);
+    row.appendChild(sel);
+    row.appendChild(inp);
+    box.appendChild(row);
+  });
+  var fo = byId('dg-fillorder');
+  if(fo) fo.addEventListener('click', function(){
+    var sels = box.querySelectorAll('.dg-row select');
+    for(var i = 0; i < sels.length; i++){ if(ROWLABELS[i]) sels[i].value = ROWLABELS[i]; }
+  }, false);
+}
+
+/* ── 세트·반지 샌드박스 ──────────────────────────────────────── */
+/* 스탯을 올려 주는 반지(행운·수호·적중·저항·집중 등)를 앞에, 나머지는 뒤에 — 실제 ringInfo 순서 그대로 */
+var RINGKEYS = null;
+function ringKeys(){
+  if(RINGKEYS) return RINGKEYS;
+  var statful = [], rest = [];
+  Object.keys(RINGINFO).forEach(function(k){
+    var f = fx(RINGINFO[k].desc, true), n = 0;
+    for(var key in f){ if(Object.prototype.hasOwnProperty.call(f, key)) n++; }
+    if(n) statful.push({k:k, n:n}); else rest.push({k:k, n:0});
+  });
+  statful.sort(function(a, b){ return (b.n - a.n) || a.k.localeCompare(b.k, 'ko'); });
+  RINGKEYS = statful.map(function(x){ return x.k; }).concat(rest.map(function(x){ return x.k; }));
+  return RINGKEYS;
+}
+function sbHTML(){
+  var hero = H[S.sb.hero] ? S.sb.hero : pickHero(0);
+  S.sb.hero = hero;
+  var g = MODES[hero] || {};
+  var modes = ['gw','arena','pve'].filter(function(m){ return !!g[m]; });
+  if(S.sb.mode && S.sb.mode !== '' && modes.indexOf(S.sb.mode) < 0) S.sb.mode = modes[0] || '';
+  var cs = curSet(hero, S.sb.mode) || null;
+  var cr = curRing(hero, S.sb.mode) || null;
+  var key = hero + '|' + (S.sb.mode || '');
+  if(S.sb.init !== key){
+    S.sb.init = key;
+    var cand = SETS.filter(function(s){ return !cs || s.name !== cs.name; });
+    S.sb.set = (cand[0] || SETS[0] || {}).name || '';
+    var rk = Object.keys(RINGINFO).filter(function(k){ return !cr || k !== cr.name; });
+    S.sb.ring = rk[0] || '';
+    S.sb.piece = 4;
+  }
+  return '<div class="dg-box"><h4>영웅 · 모드<span>현재 세팅은 data.js modeBuilds</span></h4>' +
+    '<div class="dg-hero">' + face(hero, 40) + '<div style="min-width:0;flex:1">' +
+      '<div class="dg-hin"><input id="dg-sb-hero" list="dg-dl" value="' + E(hero) + '" autocomplete="off" aria-label="샌드박스 영웅"></div></div></div>' +
+    '<div class="dg-sub" style="margin:2px 0 0">' +
+      '<button class="dg-chip" type="button" data-dg-sbmode="" aria-pressed="' + (S.sb.mode === '') + '">전체</button>' +
+      ['gw','arena','pve'].map(function(m){
+      return '<button class="dg-chip" type="button" data-dg-sbmode="' + m + '" aria-pressed="' + (S.sb.mode === m) + '"' +
+        (modes.indexOf(m) < 0 ? ' disabled title="이 모드 실측 세팅 없음"' : '') + '>' + MODENM[m] + '</button>';
+    }).join('') + '</div>' +
+    '<div class="dg-cuts" style="margin-top:8px">' +
+      '<div class="dg-cut"><span class="lb">현재 세트</span><span class="vl">' + E(cs ? (cs.name + ' ' + cs.piece) : '기록 없음') +
+        '</span><span class="sr">' + E(cs && cs.raw !== (cs.name + ' ' + cs.piece) ? cs.raw : 'data.js modeBuilds') + '</span></div>' +
+      '<div class="dg-cut"><span class="lb">현재 반지</span><span class="vl">' + E(cr ? cr.name : '기록 없음') +
+        '</span><span class="sr">' + E(cr && cr.raw !== cr.name ? cr.raw : 'data.js modeBuilds') + '</span></div>' +
+    '</div></div>' +
+    '<div class="dg-swap" style="margin-top:12px">' +
+      '<div class="dg-box"><h4>교체할 세트<span>2 · 4세트</span></h4><div class="dg-setb" id="dg-sb-sets">' +
+        SETS.map(function(s){
+          return '<button type="button" data-dg-set="' + E(s.name) + '" aria-pressed="' + (S.sb.set === s.name) + '">' +
+            E(s.name) + '<small>' + S.sb.piece + '세트</small></button>';
+        }).join('') + '</div>' +
+        '<div class="dg-sub" style="margin:8px 0 0"><span class="dg-chiplb">세트 수</span>' +
+          '<button class="dg-chip" type="button" data-dg-piece="2" aria-pressed="' + (S.sb.piece === 2) + '">2세트</button>' +
+          '<button class="dg-chip" type="button" data-dg-piece="4" aria-pressed="' + (S.sb.piece === 4) + '">4세트</button></div></div>' +
+      '<div class="dg-box"><h4>교체할 반지<span>items.ringInfo 실제 효과</span></h4><div class="dg-setb" id="dg-sb-rings">' +
+        ringKeys().map(function(k){
+          return '<button type="button" data-dg-ring="' + E(k) + '" aria-pressed="' + (S.sb.ring === k) + '">' + E(k) + '</button>';
+        }).join('') + '</div></div>' +
+    '</div>' +
+    '<div id="dg-sb-out" style="margin-top:12px"></div>';
+}
+function sbCalc(){
+  var hero = S.sb.hero, mode = S.sb.mode;
+  var base = heroBase(hero);
+  var cs = curSet(hero, mode), cr = curRing(hero, mode);
+  var curFx = mergeFx(cs ? setFx(cs.name, cs.piece) : {}, cr ? ringFx(cr.name) : {});
+  var nextFx = mergeFx(setFx(S.sb.set, S.sb.piece), ringFx(S.sb.ring));
+  var A = applyFx(base, curFx), B = applyFx(base, nextFx);
+  var cut = cuts(hero, mode);
+
+  var rows = '', changed = 0, maxAbs = 0, diffs = [];
+  STATS.forEach(function(s){
+    var k = s[0], a = A[k], b = B[k], d = b - a;
+    if(Math.abs(d) < 0.05) return;
+    changed++;
+    maxAbs = Math.max(maxAbs, Math.abs(d) / Math.max(1, a) * 100);
+    diffs.push({k:k, a:a, b:b, d:d, unit:s[2], label:s[1]});
+  });
+  diffs.forEach(function(x){
+    var rel = Math.abs(x.d) / Math.max(1, x.a) * 100;
+    var w = maxAbs ? clamp(rel / maxAbs * 100, 6, 100) : 100;
+    rows += '<div class="cr"><span class="k">' + E(x.label) + '</span>' +
+      '<span class="tr"><i class="' + (x.d > 0 ? 'ok' : 'bad') + '" style="width:' + w.toFixed(1) + '%"></i></span>' +
+      '<span class="d ' + (x.d > 0 ? 'g' : 'r2') + '">' + (x.d > 0 ? '+' : '') +
+      (x.unit === '%' ? p1(x.d) : comma(x.d)) + (x.unit === '%' ? '%p' : '') + '</span></div>';
+  });
+  if(!changed) rows = '<div class="dg-empty">두 세팅의 스탯 차이가 없습니다. 다른 세트나 반지를 골라 보세요.</div>';
+
+  var cutRows = '';
+  Object.keys(cut).forEach(function(k){
+    var t = cut[k], a = A[k] || 0, b = B[k] || 0;
+    var okA = a >= t.v, okB = b >= t.v;
+    if(okA === okB && Math.abs(b - a) < 0.05) return;
+    cutRows += '<div class="dg-cut"><span class="lb">' + E(STATNM[k] || k) + '</span>' +
+      '<span class="vl">' + (PCT[k] ? p1(t.v) + '%' : comma(t.v)) + '</span>' +
+      '<span class="sr">' + (PCT[k] ? p1(a) + '% → ' + p1(b) + '%' : comma(a) + ' → ' + comma(b)) + '</span>' +
+      '<span class="bd' + (okB ? '' : ' miss') + '">' + (okA ? '충족' : '부족') + ' → ' + (okB ? '충족' : '부족') + '</span></div>';
+  });
+  var cutBox;
+  if(cutRows){
+    cutBox = '<div class="dg-box" style="margin-top:12px"><h4>컷 충족 변화<span>목표 컷 = data.js target</span></h4><div class="dg-cuts">' + cutRows + '</div></div>';
+  } else if(!Object.keys(cut).length){
+    cutBox = '<div class="dg-box" style="margin-top:12px"><div class="dg-empty">이 영웅·모드에 목표 컷 문장이 data.js에 없습니다. 스탯 변화만 보여 줍니다.</div></div>';
+  } else if(cs && cs.name === S.sb.set && cr && ringObj(S.sb.ring) && cr.name === ringObj(S.sb.ring).name){
+    cutBox = '<div class="dg-box" style="margin-top:12px"><div class="dg-empty">교체할 세트·반지가 지금 세팅과 같습니다. 다른 세트나 반지를 골라 보세요.</div></div>';
+  } else {
+    cutBox = '<div class="dg-box" style="margin-top:12px"><div class="dg-empty">이 교체로는 목표 컷의 충족 여부가 바뀌지 않습니다.</div></div>';
+  }
+
+  html('dg-sb-out',
+    '<div class="dg-box"><h4>스탯 변화<span>' + E(cr ? cr.name : '반지 없음') + ' → ' + E(S.sb.ring) + '</span></h4>' +
+      '<div class="dg-cmp">' + rows + '</div>' +
+      '<div class="dg-note"><b>' + E(S.sb.set) + ' ' + S.sb.piece + '세트</b> — ' +
+        E((setObj(S.sb.set) || {})[S.sb.piece === 2 ? 'two' : 'four'] || '효과 문장 없음') +
+        (ringObj(S.sb.ring) ? '<br><b>' + E(S.sb.ring) + '의 반지</b> — ' + E(ringObj(S.sb.ring).desc) : '') + '</div></div>' +
+    (cutBox));
+}
+
+/* ── 공통 렌더 ───────────────────────────────────────────────── */
+function face(name, size){
+  try{ if(typeof window.faceHTML === 'function') return window.faceHTML(name, size >= 36 ? 'md' : 'sm', {role:false, el:false}); }catch(e){}
+  return '<span class="pf sm"><i><span class="crest">' + E((name || '?').slice(0, 1)) + '</span></i></span>';
+}
+function render(){
+  var hub = byId('dg-hub');
+  if(!hub) return;
+  if(!byId('dg-dl')){
+    var dl = document.createElement('datalist');
+    dl.id = 'dg-dl';
+    dl.innerHTML = NAMES.map(function(n){ return '<option value="' + E(n) + '"></option>'; }).join('');
+    document.body.appendChild(dl);
+  }
+  hub.innerHTML = '<div class="dg-tools" role="group" aria-label="진단 도구">' + TOOLS.map(function(t){
+    var on = S.open && S.tool === t[0];
+    return '<button class="dg-tool" type="button" data-dg-tool="' + t[0] + '" aria-pressed="' + on + '">' +
+      '<b><span aria-hidden="true">' + t[1] + '</span>' + E(t[2]) + '</b><small>' + E(t[3]) + '</small></button>';
+  }).join('') + '</div>' +
+  (S.open
+    ? '<div class="dg-open"><div class="dg-openhd"><span>data.js 실제 값 · 서버 전송 없음</span>' +
+        '<button class="dg-close" type="button" id="dg-close" aria-label="도구 접기">접기 ✕</button></div>' +
+        '<div class="dg-body" id="dg-body">' + bodyHTML() + '</div></div>'
+    : '<div class="dg-hint">도구를 고르면 아래에 열립니다 · 모든 수치는 data.js 실제 값에서 시작합니다</div>');
+  if(S.open) afterRender();
+}
+function bodyHTML(){
+  if(S.tool === 'kill') return '<div class="dg-grid">' + killHTML() + '</div>';
+  if(S.tool === 'stat') return statHTML();
+  return sbHTML();
+}
+function afterRender(){
+  var body = byId('dg-body');
+  if(!body) return;
+  if(S.tool === 'kill'){
+    killCalc();
+    body.addEventListener('input', function(ev){
+      var t = ev.target;
+      if(!t || !t.id || !/^k-/.test(t.id)) return;
+      killCalc();
+    }, false);
+    body.addEventListener('change', function(ev){
+      var t = ev.target;
+      if(!t || !t.getAttribute || !t.getAttribute('data-dg-hero')) return;
+      var key = t.getAttribute('data-dg-hero'), nm = String(t.value || '').trim();
+      if(!H[nm]){ t.value = key === 'a' ? S.kill.a : S.kill.b; return; }
+      if(key === 'a') S.kill.a = nm; else S.kill.b = nm;
+      render();
+    }, false);
+    body.addEventListener('click', function(ev){
+      var b = ev.target && ev.target.closest ? ev.target.closest('[data-dg-rand]') : null;
+      if(!b) return;
+      var key = b.getAttribute('data-dg-rand');
+      var pool = NAMES.filter(function(n){ return n !== (key === 'a' ? S.kill.b : S.kill.a); });
+      var pick = pool[Math.floor(Math.random() * pool.length)] || NAMES[0];
+      if(key === 'a') S.kill.a = pick; else S.kill.b = pick;
+      render();
+    }, false);
+    return;
+  }
+  if(S.tool === 'stat'){
+    statCalc();
+    var drop = byId('dg-drop'), file = byId('dg-file');
+    if(drop && file){
+      drop.addEventListener('click', function(){ file.click(); }, false);
+      drop.addEventListener('dragover', function(e){ e.preventDefault(); drop.classList.add('on'); }, false);
+      drop.addEventListener('dragleave', function(){ drop.classList.remove('on'); }, false);
+      drop.addEventListener('drop', function(e){
+        e.preventDefault(); drop.classList.remove('on');
+        var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if(f) loadShot(f);
+      }, false);
+      file.addEventListener('change', function(){ if(file.files && file.files[0]) loadShot(file.files[0]); }, false);
+    }
+    if(S.stat.cv && !byId('dg-shot-cv')){
+      shotReady2(S.stat.cv, S.stat.rows);
+    }
+    body.addEventListener('input', function(ev){
+      var t = ev.target;
+      if(!t || !t.id) return;
+      if(t.id.indexOf('dg-v-') === 0){ S.stat.vals[t.id.slice(5)] = parseFloat(String(t.value).replace(/[^0-9.\-]/g, '')) || 0; S.stat.touched[t.id.slice(5)] = 1; statCalc(); }
+    }, false);
+    body.addEventListener('change', function(ev){
+      var t = ev.target;
+      if(t && t.id === 'dg-s-hero'){
+        var nm = String(t.value || '').trim();
+        if(H[nm]){ S.stat.hero = nm; S.stat.vals = {}; S.stat.touched = {}; S.stat.mode = (MODES[nm] && MODES[nm].gw) ? 'gw' : S.stat.mode; render(); }
+        else t.value = S.stat.hero;
+      }
+    }, false);
+    body.addEventListener('click', function(ev){
+      var m = ev.target && ev.target.closest ? ev.target.closest('[data-dg-mode]') : null;
+      if(!m) return;
+      S.stat.mode = m.getAttribute('data-dg-mode');
+      render();
+    }, false);
+    return;
+  }
+  sbCalc();
+  body.addEventListener('change', function(ev){
+    var t = ev.target;
+    if(t && t.id === 'dg-sb-hero'){
+      var nm = String(t.value || '').trim();
+      if(H[nm]){ S.sb.hero = nm; S.sb.set = ''; S.sb.ring = ''; render(); }
+      else t.value = S.sb.hero;
+    }
+  }, false);
+  body.addEventListener('click', function(ev){
+    var el = ev.target && ev.target.closest ? ev.target.closest('[data-dg-set],[data-dg-ring],[data-dg-piece],[data-dg-sbmode]') : null;
+    if(!el) return;
+    if(el.hasAttribute('data-dg-set')) S.sb.set = el.getAttribute('data-dg-set');
+    else if(el.hasAttribute('data-dg-ring')) S.sb.ring = el.getAttribute('data-dg-ring');
+    else if(el.hasAttribute('data-dg-piece')) S.sb.piece = parseInt(el.getAttribute('data-dg-piece'), 10) || 4;
+    else S.sb.mode = el.getAttribute('data-dg-sbmode');
+    render();
+  }, false);
+}
+function shotReady2(cv, rows){
+  html('dg-shot', '<canvas id="dg-shot-cv" width="' + cv.width + '" height="' + cv.height + '" aria-label="올린 스탯창 스샷"></canvas>');
+  drawRows(rows || [], cv.width, cv.height);
+}
+
+/* ── 바깥에서 열기 ───────────────────────────────────────────── */
+function open(tool, hero){
+  if(tool) S.tool = tool;
+  S.open = true;
+  if(hero && H[hero]){
+    S.kill.a = hero; S.stat.hero = hero; S.stat.vals = {}; S.sb.hero = hero; S.sb.set = ''; S.sb.ring = '';
+  }
+  try{
+    if(typeof window.showView === 'function') window.showView('gear');
+    else {
+      /* 상단 탭 버튼을 data-view 값으로 찾아 누른다 (문자열 중복을 만들지 않는다) */
+      var tabs = document.querySelectorAll('.tab'), i;
+      for(i = 0; i < tabs.length; i++){
+        var v = tabs[i].getAttribute('data-view') || '';
+        if(v === 'gear'){ tabs[i].click(); break; }
+      }
+    }
+  }catch(e){}
+  render();
+  try{
+    if(byId('sheet')) byId('sheet').classList.remove('on');
+    if(byId('sheet-bg')) byId('sheet-bg').classList.remove('on');
+    document.body.classList.remove('lock');
+  }catch(e){}
+  try{
+    var hub = byId('dg-sec') || byId('dg-hub');
+    if(hub && hub.scrollIntoView) hub.scrollIntoView({behavior:'smooth', block:'start'});
+  }catch(e){}
+}
+
+/* ── 영웅 상세에서 바로 열기 (openHero 감싸기) ──────────────── */
+function hookHero(){
+  var prev = window.openHero;
+  if(typeof prev !== 'function' || prev.__dg) return;
+  var wrapped = function(name){
+    var r = prev.apply(this, arguments);
+    try{
+      var body = byId('sheet-body');
+      if(body && !body.querySelector('[data-dg-hero-open]')){
+        var row = document.createElement('div');
+        row.className = 'dg-sheet';
+        row.innerHTML = '<button class="btn ghost tiny-btn" type="button" data-dg-hero-open="' + E(name) + '">🧪 이 영웅으로 진단 · 샌드박스</button>';
+        var hd = body.querySelector('.hdetail-hd');
+        if(hd && hd.parentNode) hd.parentNode.insertBefore(row, hd.nextSibling);
+        else body.insertBefore(row, body.firstChild);
+      }
+    }catch(e){}
+    return r;
+  };
+  wrapped.__dg = 1;
+  window.openHero = wrapped;
+}
+
+function boot(){
+  render();
+  hookHero();
+  try{
+    document.addEventListener('click', function(ev){
+      var b = ev.target && ev.target.closest ? ev.target.closest('[data-dg-tool],[data-dg-hero-open]') : null;
+      if(!b) return;
+      if(b.hasAttribute('data-dg-hero-open')){ open('sandbox', b.getAttribute('data-dg-hero-open')); return; }
+      if(b.id === 'dg-close'){ S.open = false; render(); return; }
+      var t = b.getAttribute('data-dg-tool');
+      if(S.open && S.tool === t){ S.open = false; }
+      else { S.tool = t; S.open = true; }
+      render();
+    }, false);
+  }catch(e){}
+}
+
+window.DG = {open:open, render:render, state:S, base:heroBase, cuts:cuts, fx:fx, detectRows:detectRows};
+
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, false);
+else boot();
+})();
+/* diag-end */
+</script>
+
+<script id="metaalertjs">
+/* metaalert-start ════════════════════════════════════════════════════════════
+   🚨 패치노트 해독 · 메타 변동 경보 — 2026-12-17 (5번 기능)
+   · 자료: data.js news.updates(공식 업데이트 요약) · forum.feed(공식 포럼 공지) · events(종료일)
+   · 문장을 상향/하향/신규/변경/종료로 나누고, 문장에 나온 영웅을 실제 도감 177명과 대조한다.
+   · 그 영웅이 내 방어 5팀(defense5.teams) / 파훼덱(guildwar.counters)에 있으면 영향 건수로 센다.
+   · 없는 것은 만들지 않는다 — 밸런스 문구가 없으면 "없음"이라고 적는다.
+   ══════════════════════════════════════════════════════════════════════════ */
+(function(){
+'use strict';
+
+var SENA = window.SENA || {};
+var H = SENA.heroes || {};
+var GW = SENA.guildwar || {};
+var NEWS = SENA.news || {};
+var FORUM = SENA.forum || {};
+var EV = SENA.events || {};
+var NAMES = Object.keys(H).filter(function(n){ return n.length >= 2; });
+
+function E(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+    return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];
+  });
+}
+function byId(id){ try{ return document.getElementById(id); } catch(e){ return null; } }
+function html(id, v){ var e = byId(id); if(e) e.innerHTML = v; }
+function dstr(s){
+  var m = String(s || '').match(/(\d{4})-(\d{2})-(\d{2})/);
+  return m ? (m[2] + '/' + m[3]) : String(s || '');
+}
+function kstToday(){
+  try{
+    var now = new Date(Date.now() + (9 * 60 - new Date().getTimezoneOffset()) * 60000);
+    return now;
+  }catch(e){ return new Date(); }
+}
+
+/* ── 분류 ────────────────────────────────────────────────────── */
+var KW = [
+  ['nerf', /하향|너프|약화|하락|감소|줄이|줄였|너프/],
+  ['buff', /상향|버프|강화|증가|확대|올렸|높였/],
+  ['new', /신규|추가|출시|공개|새로/],
+  ['change', /조정|개편|변경|리메이크|완화|개선|수정|교체/],
+  ['end', /종료|마감|끝|종료됩니다/]
+];
+var TAGNM = {nerf:'하향', buff:'상향', new:'신규', change:'변경', end:'종료'};
+function classify(text){
+  var s = String(text || '');
+  for(var i=0;i<KW.length;i++){ if(KW[i][1].test(s)) return KW[i][0]; }
+  return '';
+}
+/* 영웅 이름 찾기 — 뒤에 조사/비한글이 와야 한다 (긴 이름 속 짧은 이름 오인 방지) */
+function heroesIn(text){
+  var s = String(text || ''), out = [];
+  for(var i=0;i<NAMES.length;i++){
+    var n = NAMES[i];
+    if(s.indexOf(n) < 0) continue;
+    var re = new RegExp(n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') +
+      '(?=$|[^가-힣]|(?:이|가|을|를|은|는|도|와|과|로|의|에|만|께|부터|까지)(?![가-힣]))');
+    if(re.test(s) && out.indexOf(n) < 0) out.push(n);
+  }
+  return out;
+}
+function setsIn(text){
+  var s = String(text || ''), out = [];
+  var sets = (SENA.gearSets && SENA.gearSets.sets) || [];
+  sets.forEach(function(x){ if(x && x.name && s.indexOf(x.name) >= 0) out.push(x.name); });
+  return out;
+}
+/* 내 덱 영향 */
+function impacts(hero){
+  var defTeams = [], cards = [], atkCards = [];
+  var teams = (GW.defense5 && GW.defense5.teams) || [];
+  teams.forEach(function(t){
+    if(t && t.heroes && t.heroes.indexOf(hero) >= 0) defTeams.push(t.rank || (defTeams.length + 1));
+  });
+  (GW.counters || []).forEach(function(c){
+    var d = (c.defense && c.defense.heroes) || [];
+    var a = (c.attack && c.attack.heroes) || [];
+    if(d.indexOf(hero) >= 0) cards.push(c);
+    else if(a.indexOf(hero) >= 0) atkCards.push(c);
+  });
+  return {defTeams:defTeams, defCards:cards.length, atkCards:atkCards.length,
+    samples:cards.slice(0, 3).map(function(c){ return (c.defense.heroes || []).join('·'); })};
+}
+function latest(){
+  var ups = NEWS.updates || [];
+  var cur = null;
+  for(var i=0;i<ups.length;i++){ if(ups[i] && ups[i].current) { cur = ups[i]; break; } }
+  return cur || ups[0] || null;
+}
+
+/* ── 파생 자료 ───────────────────────────────────────────────── */
+function parsed(){
+  var u = latest();
+  if(!u) return {update:null, items:[]};
+  var items = (u.items || []).map(function(t){
+    return {text:String(t), tag:classify(t), heroes:heroesIn(t), sets:setsIn(t)};
+  });
+  return {update:u, items:items};
+}
+function totals(items){
+  var o = {buff:0, nerf:0, new:0, change:0, end:0, heroes:[]};
+  items.forEach(function(it){
+    if(it.tag) o[it.tag]++;
+    it.heroes.forEach(function(h){ if(o.heroes.indexOf(h) < 0) o.heroes.push(h); });
+  });
+  return o;
+}
+function affectedHeroes(){
+  var p = parsed(), out = [];
+  p.items.forEach(function(it){
+    it.heroes.forEach(function(h){
+      var imp = impacts(h);
+      if(!imp.defTeams.length && !imp.defCards && !imp.atkCards) return;
+      var found = null;
+      for(var i=0;i<out.length;i++){ if(out[i].hero === h) found = out[i]; }
+      if(!found){ found = {hero:h, defTeams:[], defCards:0, atkCards:0, tags:[]}; out.push(found); }
+      found.defTeams = found.defTeams.concat(imp.defTeams);
+      found.defCards = Math.max(found.defCards, imp.defCards);
+      found.atkCards = Math.max(found.atkCards, imp.atkCards);
+      if(it.tag && found.tags.indexOf(it.tag) < 0) found.tags.push(it.tag);
+    });
+  });
+  return out;
+}
+
+/* ── 화면 ────────────────────────────────────────────────────── */
+function face(name){
+  try{ if(typeof window.faceHTML === 'function') return window.faceHTML(name, 'xs', {role:false, el:false}); }catch(e){}
+  return '';
+}
+function heroChips(list, hits){
+  return list.map(function(h){
+    var hit = hits && hits.indexOf(h) >= 0;
+    return '<span class="ma-hc' + (hit ? ' hit' : '') + '">' + face(h) + E(h) + '</span>';
+  }).join('');
+}
+function noticeList(){
+  var feed = (FORUM.feed || []).filter(function(f){ return f && (f.bn === '공지사항' || f.bn === '진행중 이벤트'); }).slice(0, 3);
+  if(!feed.length) return '';
+  return '<div class="ma-kv">' + feed.map(function(f){
+    return '<span class="c">' + E(f.bn === '공지사항' ? '📌' : '🎫') + ' <b>' + E(String(f.t || '').slice(0, 34)) + '</b></span>';
+  }).join('') + '</div>';
+}
+function nextUp(){
+  var up = (NEWS.upcoming || [])[0];
+  if(!up) return '';
+  return '<div class="ma-fl"><em>' + E(dstr(up.date)) + '</em><b>다음 · ' + E(up.label) + '</b>' +
+    '<span>' + E((up.items || []).join(' · ')) + '</span></div>';
+}
+
+function render(){
+  var box = byId('ma-box');
+  if(!box) return;
+  var p = parsed();
+  if(!p.update){ box.innerHTML = '<div class="ma-note">업데이트 자료를 아직 받지 못했습니다.</div>'; return; }
+  var t = totals(p.items), aff = affectedHeroes();
+  var allHeroes = [];
+  p.items.forEach(function(it){ it.heroes.forEach(function(h){ if(allHeroes.indexOf(h) < 0) allHeroes.push(h); }); });
+  var hitHeroes = aff.map(function(a){ return a.hero; });
+  var defTeamN = 0, seen = {};
+  aff.forEach(function(a){ a.defTeams.forEach(function(n){ if(!seen[n]){ seen[n] = 1; defTeamN++; } }); });
+  var cardN = 0;
+  aff.forEach(function(a){ cardN = Math.max(cardN, a.defCards + a.atkCards); });
+
+  var itemsHTML = p.items.map(function(it){
+    var tag = it.tag ? '<span class="ma-tag ' + it.tag + '">' + TAGNM[it.tag] + '</span>'
+      : '<span class="ma-tag change" style="opacity:.55">정보</span>';
+    return '<li><div class="top">' + tag + '<span class="ma-tx">' + E(it.text) + '</span></div>' +
+      ((it.heroes.length || it.sets.length) ?
+        '<div class="ma-heroes">' + heroChips(it.heroes, hitHeroes) +
+          it.sets.map(function(s){ return '<span class="ma-hc">' + E(s) + ' 세트</span>'; }).join('') + '</div>' : '') +
+      '</li>';
+  }).join('');
+
+  var alert = (defTeamN || cardN)
+    ? '<div class="ma-alert"><span class="em" aria-hidden="true">⚠️</span><div class="tx">내 덱 영향 있음 · 방어 ' + defTeamN + '팀' +
+      (cardN ? ' · 파훼덱 ' + cardN + '건' : '') + '<span>' + E(aff.map(function(a){ return a.hero; }).join(' · ')) + ' 가 들어간 덱</span></div>' +
+      '<span class="pill2">확인</span></div>'
+    : '<div class="ma-alert ok"><span class="em" aria-hidden="true">✅</span><div class="tx">내 방어 5팀 · 파훼덱에 겹치는 영웅 없음' +
+      '<span>' + (allHeroes.length ? '이번 문장에 나온 영웅 ' + allHeroes.length + '명과 대조' : '이번 업데이트 문장에 영웅 이름 없음') + '</span></div>' +
+      '<span class="pill2">유지</span></div>';
+
+  var flow = (NEWS.updates || []).slice(0, 4).map(function(u){
+    var tot = totals((u.items || []).map(function(x){ return {tag:classify(x), heroes:[], sets:[]}; }));
+    var bits = [];
+    if(tot.buff) bits.push('상향 ' + tot.buff);
+    if(tot.nerf) bits.push('하향 ' + tot.nerf);
+    if(tot.new) bits.push('신규 ' + tot.new);
+    return '<div class="ma-fl' + (u === p.update || u.current ? ' on' : '') + '"><em>' + E(dstr(u.date)) + '</em>' +
+      '<b>' + E(u.headline || u.label || '') + '</b><span>' + E(u.label || '') +
+      (bits.length ? ' · ' + E(bits.join(' · ')) : '') + '</span></div>';
+  }).join('');
+
+  var evSoon = ((EV.events) || []).filter(function(e){
+    var end = Date.parse(String(e.end || '') + 'T23:59:59+09:00');
+    if(!isFinite(end)) return false;
+    var d = (end - Date.now()) / 86400000;
+    return d >= 0 && d <= 4;
+  });
+
+  box.innerHTML =
+    '<div class="ma-hd"><span class="ic" aria-hidden="true">📜</span>' +
+      '<div class="tx"><b>' + E(p.update.label || p.update.headline || '최신 업데이트') + '</b>' +
+        '<span>' + E(dstr(p.update.date)) + ' · ' + E(p.update.headline || '') + ' · 자동 해독 ' + p.items.length + '건</span></div>' +
+      '<span class="n">상향 ' + t.buff + ' · 하향 ' + t.nerf + '</span></div>' +
+    '<ul class="ma-list">' + itemsHTML + '</ul>' + alert +
+    '<div class="ma-flow">' + flow + nextUp() + '</div>' +
+    (evSoon.length ? '<div class="ma-kv">' + evSoon.map(function(e){
+      return '<span class="c">⏳ <b>' + E(e.name) + '</b> ' + E(e.endLabel || dstr(e.end)) + '</span>';
+    }).join('') + '</div>' : '') +
+    noticeList() +
+    '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:11px">' +
+      '<button class="btn ghost tiny-btn" type="button" data-kk="notice">💬 카톡 복사</button>' +
+    '</div>' +
+    '<div class="ma-note">문장 분류는 키워드(상향·하향·신규·변경·종료) 기준입니다. 실제 수치가 적힌 문장만 수치로 보여 주고, ' +
+      '해석이 필요한 문장은 원문 그대로 둡니다. 갱신 ' + E(FORUM.checked || SENA.built || '') + '.</div>';
+}
+
+window.MA = {
+  render:render, parsed:parsed, totals:totals, classify:classify,
+  heroesIn:heroesIn, affected:affectedHeroes, latest:latest,
+  summary:function(){
+    var p = parsed(), t = totals(p.items), aff = affectedHeroes();
+    var defTeamN = 0, seen = {};
+    aff.forEach(function(a){ a.defTeams.forEach(function(n){ if(!seen[n]){ seen[n] = 1; defTeamN++; } }); });
+    return {date:p.update ? p.update.date : '', label:p.update ? (p.update.label || p.update.headline || '') : '',
+      buff:t.buff, nerf:t.nerf, created:t.new, changed:t.change, items:p.items.length,
+      heroes:t.heroes, defTeams:defTeamN, affected:aff};
+  }
+};
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', render, false);
+else render();
+})();
+/* metaalert-end */
+</script>
+
+<script id="kakaojs">
+/* kakao-start ════════════════════════════════════════════════════════════════
+   💬 카톡 1초 오더 · 공지 요약기 — 2026-12-17 (7번 기능)
+   · 3연전 플랜(내 3라운드 공격대) · 파훼덱 카드 · 공지(패치 해독) 세 곳에 버튼을 붙이고,
+     data.js 실제 값으로 3~5줄 요약을 만들어 클립보드에 넣는다.
+   · 복사는 navigator.clipboard → 안 되면 .copyable textarea + execCommand (8번 복사 차단 예외).
+   ══════════════════════════════════════════════════════════════════════════ */
+(function(){
+'use strict';
+
+var SENA = window.SENA || {};
+var GW = SENA.guildwar || {};
+
+function E(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+    return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];
+  });
+}
+function byId(id){ try{ return document.getElementById(id); } catch(e){ return null; } }
+function toastMsg(m){ try{ if(typeof window.toast === 'function') window.toast(m); }catch(e){} }
+function dstr(s){
+  var m = String(s || '').match(/(\d{4})-(\d{2})-(\d{2})/);
+  return m ? (m[2] + '/' + m[3]) : String(s || '');
+}
+function pct(n){ return (Math.round(Number(n) * 10) / 10).toFixed(1); }
+function kstNow(){
+  var d = new Date();
+  try{
+    var s = d.toLocaleString('ko-KR', {timeZone:'Asia/Seoul', hour12:false, month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit'});
+    return s.replace(/\s+/g, ' ');
+  }catch(e){ return ''; }
+}
+function dayName(){
+  try{
+    var s = new Date().toLocaleDateString('ko-KR', {timeZone:'Asia/Seoul', weekday:'short'});
+    return s;
+  }catch(e){ return ''; }
+}
+function phase(){
+  try{ if(typeof window.nextGuildPhase === 'function') return window.nextGuildPhase(); }catch(e){}
+  return null;
+}
+function roundsState(){
+  try{
+    if(typeof gwRounds !== 'undefined' && gwRounds) return gwRounds;
+  }catch(e){}
+  return null;
+}
+function counterOf(cid){
+  try{ if(typeof window.counterById === 'function') return window.counterById(cid); }catch(e){}
+  var list = GW.counters || [];
+  for(var i=0;i<list.length;i++){ if(list[i].id === cid) return list[i]; }
+  return null;
+}
+function skillText(sk, hero){
+  if(!sk) return '';
+  var name = '';
+  try{
+    if(sk.name) name = sk.name;
+    else if(sk.h && typeof window.skillNameOf === 'function') name = window.skillNameOf(sk.h, sk.slot);
+  }catch(e){}
+  if(!name && sk.h) name = sk.h + ' ' + (sk.slot || '') + '스킬';
+  return name;
+}
+
+/* ── 요약 만들기 ─────────────────────────────────────────────── */
+function head(){
+  var ph = phase();
+  return '[벽력 길드전] ' + dstr(new Date().toISOString().slice(0, 10)) + (dayName() ? '(' + dayName() + ')' : '') +
+    (ph ? ' · ' + ph.short + ' (' + ph.detail + ')' : '');
+}
+function roundsText(){
+  var R = roundsState();
+  var lines = [head()];
+  var total = 0, petDup = [], heroDup = [];
+  if(R){
+    for(var r = 1; r <= 3; r++){
+      var list = R[r] || [];
+      total += list.length;
+      if(!list.length){ lines.push(r + 'R — 아직 비어 있음'); continue; }
+      list.forEach(function(e, i){
+        var atk = (e.atk || []).join('·');
+        var def = e.label || '';
+        lines.push(r + 'R' + (list.length > 1 ? '-' + (i + 1) : '') + ' 상대 ' + (def || '기록 없음') +
+          ' → ' + (atk || '공격대 미정') + (e.pet ? ' (펫 ' + e.pet + ')' : ''));
+      });
+    }
+  }
+  if(!total){
+    /* 3연전이 비어 있으면 방어 5팀 + 오늘 상태로 대신한다 */
+    var teams = (GW.defense5 && GW.defense5.teams) || [];
+    lines = [head()];
+    teams.slice(0, 5).forEach(function(t){
+      lines.push('방어 ' + (t.rank || '') + '팀 ' + (t.heroes || []).join('·') +
+        (t.hold != null ? ' (방어 ' + pct(t.hold) + '%)' : '') + (t.pet ? ' · 펫 ' + t.pet : ''));
+    });
+    lines.push('※ 3연전 플랜은 아직 비어 있음 — 파훼덱 카드에서 1R·2R·3R 담기로 채우면 자동 정리됩니다');
+  } else {
+    lines.push('※ 라운드 간 영웅·펫 중복 없이 · 포털 파훼덱 기준');
+  }
+  return lines.join('\n');
+}
+function cardText(cid){
+  var c = counterOf(cid);
+  if(!c) return head() + '\n파훼덱을 찾지 못했습니다.';
+  var d = c.defense || {}, a = c.attack || {};
+  var lines = ['[벽력 파훼덱] ' + dstr(new Date().toISOString().slice(0, 10))];
+  var meta = [];
+  if(d.battles) meta.push(d.battles + '판');
+  if(d.hold != null) meta.push('방어 ' + pct(d.hold) + '%');
+  if(d.type) meta.push(d.type);
+  lines.push('상대 ' + (d.heroes || []).join('·') + (meta.length ? ' (' + meta.join(' · ') + ')' : '') + (d.pet ? ' · 펫 ' + d.pet : ''));
+  lines.push('→ 공격 ' + (a.heroes || []).join('·') + (a.pet ? ' · 펫 ' + a.pet : ''));
+  var sets = [];
+  (c.attackBuild || []).slice(0, 3).forEach(function(b){
+    if(b && b.h) sets.push(b.h + ' ' + (b.set || '세트 미정') + (b.ring ? ' / ' + String(b.ring).split('(')[0].trim() : ''));
+  });
+  if(sets.length) lines.push('세트 ' + sets.join(' · '));
+  var sk = (a.skills || []).map(function(x){ return skillText(x, x.h); }).filter(Boolean);
+  if(sk.length) lines.push('스킬 예약 ' + sk.join(' → '));
+  if(c.tips && c.tips.length) lines.push('핵심 ' + String(c.tips[0]).slice(0, 90));
+  lines.push('※ 포털 길드전 → 파훼덱 찾기');
+  return lines.join('\n');
+}
+function noticeText(){
+  var ph = phase();
+  var lines = ['[벽력 공지] ' + dstr(new Date().toISOString().slice(0, 10)) + ' ' + kstNow().split(' ').slice(-1)[0] +
+    (ph ? ' · 길드전 ' + ph.short : '')];
+  var MA = window.MA;
+  if(MA && typeof MA.summary === 'function'){
+    var s = MA.summary();
+    if(s.label){
+      lines.push('최신 업데이트 ' + dstr(s.date) + ' · ' + s.label);
+      lines.push('해독 ' + s.items + '건 — 상향 ' + s.buff + ' · 하향 ' + s.nerf + ' · 신규 ' + s.created);
+      if(s.defTeams || (s.affected && s.affected.length)){
+        lines.push('내 덱 영향 — 방어 ' + s.defTeams + '팀 · 영웅 ' + (s.heroes || []).slice(0, 4).join('·'));
+      } else {
+        lines.push('내 방어 5팀 · 파훼덱에 겹치는 영웅 없음');
+      }
+    }
+  }
+  var teams = (GW.defense5 && GW.defense5.teams) || [];
+  if(teams.length){
+    lines.push('방어 1팀 ' + (teams[0].heroes || []).join('·') + (teams[0].hold != null ? ' · ' + pct(teams[0].hold) + '%' : ''));
+  }
+  var cp = SENA.coupons || {};
+  if(cp.status) lines.push('쿠폰 ' + String(cp.status).slice(0, 80));
+  var up = ((SENA.news || {}).upcoming || [])[0];
+  if(up) lines.push('다음 ' + dstr(up.date) + ' ' + up.label);
+  lines.push('※ 포털 쿠폰·이벤트 → 패치 해독');
+  return lines.join('\n');
+}
+function build(kind, cid){
+  if(kind === 'rounds') return roundsText();
+  if(kind === 'card') return cardText(cid);
+  return noticeText();
+}
+function title(kind){
+  if(kind === 'rounds') return '3연전 오더';
+  if(kind === 'card') return '파훼덱 공유';
+  return '공지 요약';
+}
+function sub(kind){
+  if(kind === 'rounds') return '내 3라운드 공격대를 단톡방에 그대로 붙일 수 있게 정리했습니다.';
+  if(kind === 'card') return '이 파훼덱의 상대·공격·세트·스킬만 추렸습니다.';
+  return '오늘 바뀐 것(패치 해독)과 길드전 상태를 3~5줄로 정리했습니다.';
+}
+
+/* ── 모달 ────────────────────────────────────────────────────── */
+function modal(){
+  var m = byId('kk');
+  if(m) return m;
+  var bg = document.createElement('div');
+  bg.className = 'kk-bg';
+  bg.id = 'kk-bg';
+  var box = document.createElement('div');
+  box.className = 'kk';
+  box.id = 'kk';
+  box.setAttribute('role', 'dialog');
+  box.setAttribute('aria-modal', 'true');
+  box.setAttribute('aria-hidden', 'true');
+  box.setAttribute('aria-label', '카톡 공지 복사');
+  box.innerHTML = '<div class="kk-panel">' +
+    '<div class="kk-hd"><div class="t"><i aria-hidden="true">💬</i><span id="kk-title">카톡 1초 오더</span></div>' +
+      '<button class="kk-x" type="button" id="kk-x" aria-label="닫기">닫기 ✕</button></div>' +
+    '<div class="kk-sub" id="kk-sub"></div>' +
+    '<textarea class="kk-ta copyable" id="kk-ta" readonly aria-label="카톡에 붙일 문구"></textarea>' +
+    '<div class="kk-ft"><button class="kk-copy" type="button" id="kk-copy">📋 복사</button>' +
+      '<button class="kk-close" type="button" id="kk-close">닫기</button></div>' +
+    '<div class="kk-note">복사가 막히면 문구를 길게 눌러 직접 복사해 주세요. 이 칸은 보안 예외(.copyable)라 복사가 열려 있습니다.</div>' +
+    '</div>';
+  document.body.appendChild(bg);
+  document.body.appendChild(box);
+  bg.addEventListener('click', close, false);
+  byId('kk-x').addEventListener('click', close, false);
+  byId('kk-close').addEventListener('click', close, false);
+  byId('kk-copy').addEventListener('click', copy, false);
+  return box;
+}
+function open(kind, cid){
+  var box = modal();
+  var ta = byId('kk-ta');
+  var t = build(kind, cid);
+  if(ta) ta.value = t;
+  var ti = byId('kk-title');
+  if(ti) ti.textContent = title(kind);
+  var sb = byId('kk-sub');
+  if(sb) sb.textContent = sub(kind);
+  box.setAttribute('aria-hidden', 'false');
+  box.classList.add('on');
+  var bg = byId('kk-bg');
+  if(bg) bg.classList.add('on');
+  try{ if(ta){ ta.scrollTop = 0; ta.setSelectionRange(0, 0); } }catch(e){}
+}
+function close(){
+  var box = byId('kk');
+  if(box){ box.classList.remove('on'); box.setAttribute('aria-hidden', 'true'); }
+  var bg = byId('kk-bg');
+  if(bg) bg.classList.remove('on');
+}
+function copy(){
+  var ta = byId('kk-ta');
+  if(!ta) return;
+  var text = ta.value || '';
+  function done(ok){
+    toastMsg(ok ? '📋 카톡 문구를 복사했어요 · 붙여넣기 하세요' : '복사가 막혔어요 · 문구를 길게 눌러 복사해 주세요');
+    if(ok) close();
+  }
+  function fallback(){
+    try{
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand('copy');
+      done(!!ok);
+    }catch(e){ done(false); }
+  }
+  try{
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ fallback(); });
+      return;
+    }
+  }catch(e){}
+  fallback();
+}
+
+/* ── 버튼 붙이기 ─────────────────────────────────────────────── */
+function stampRounds(){
+  var box = byId('gw-rounds');
+  if(!box || box.querySelector('[data-kk="rounds"]')) return false;
+  var rounds = box.querySelector('.rounds');
+  if(!rounds) return false;
+  var wrap = document.createElement('div');
+  wrap.style.cssText = 'display:flex;justify-content:flex-end;margin:2px 0 8px';
+  wrap.innerHTML = '<button class="kk-btn" type="button" data-kk="rounds">💬 카톡 복사</button>';
+  rounds.parentNode.insertBefore(wrap, rounds);
+  return true;
+}
+function stampCards(){
+  var wrap = byId('gw-cards');
+  if(!wrap) return;
+  var cards = wrap.querySelectorAll('details.gwcard');
+  for(var i=0;i<cards.length;i++){
+    var card = cards[i];
+    var area = card.querySelector('.rdbtns');
+    if(!area || area.querySelector('[data-kk="card"]')) continue;
+    var first = area.querySelector('[data-cid]');
+    var cid = first ? first.getAttribute('data-cid') : '';
+    if(!cid) continue;
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'kk-card';
+    b.setAttribute('data-kk', 'card');
+    b.setAttribute('data-cid', cid);
+    b.setAttribute('title', '이 파훼덱을 카톡 문구로 복사');
+    b.textContent = '💬 카톡';
+    area.appendChild(b);
+  }
+}
+function stamp(){
+  try{ stampRounds(); }catch(e){}
+  try{ stampCards(); }catch(e){}
+}
+function wrapFns(){
+  var r1 = window.renderRounds;
+  if(typeof r1 === 'function' && !r1.__kk){
+    var w1 = function(){
+      var r = r1.apply(this, arguments);
+      try{ stampRounds(); }catch(e){}
+      return r;
+    };
+    w1.__kk = 1;
+    window.renderRounds = w1;
+  }
+  var r2 = window.renderGuildwarCards;
+  if(typeof r2 === 'function' && !r2.__kk){
+    var w2 = function(){
+      var r = r2.apply(this, arguments);
+      setTimeout(stamp, 0);
+      return r;
+    };
+    w2.__kk = 1;
+    window.renderGuildwarCards = w2;
+  }
+}
+
+function boot(){
+  /* 모달 뼈대는 처음 열 때 만든다 — 초기 DOM·검증에 영향 없음 */
+  wrapFns();
+  setTimeout(stamp, 300);
+  try{
+    document.addEventListener('click', function(ev){
+      var t = ev.target;
+      if(!t || !t.closest) return;
+      var b = t.closest('[data-kk]');
+      if(b){
+        ev.preventDefault();
+        open(b.getAttribute('data-kk'), b.getAttribute('data-cid'));
+        return;
+      }
+      if(t.closest('#kk-bg')) close();
+    }, false);
+  }catch(e){}
+  try{
+    document.addEventListener('keydown', function(ev){
+      if(ev && ev.key === 'Escape') close();
+    }, false);
+  }catch(e){}
+}
+window.KK = {open:open, close:close, build:build, copy:copy, stamp:stamp,
+  roundsText:roundsText, cardText:cardText, noticeText:noticeText};
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, false);
+else boot();
+})();
+/* kakao-end */
+</script>
+
 <script id="gearjs">
 /* ═══════════ 장비 판매 프리셋 & 영웅별 전장 세팅 (v9) ═══════════
    자료: D.gearPresets (build_gear.py ← data/gear_sell_rules.json)
@@ -12178,358 +14850,6 @@ else scWire();
   else boot();
 })();
 </script>
-<script id="alivejs">
-/* ═══════════ 177명 살아 움직이는 네모 초상화 — 화면에 보이는 것만 움직인다 ═══════════
-   · 자료: D.alive (build_alive.py → data/alive_sprite.json) — 시트 23장 · 18프레임 · 6fps
-   · 정지 스프라이트(data.js heroes[].sp)는 그대로 두고, 보이는 초상화 위에만 시트 칸을 겹친다.
-   · IntersectionObserver 로 화면에 들어온 것만 시트를 받고, 6fps 타이머 하나로 프레임을 넘긴다.
-     (177장을 한꺼번에 받지 않는다 — 폴더의 시트 23장만, 그것도 필요한 것부터)
-   · 역재생은 프레임 인덱스로 만든다(0→17→0) — 3초 정방향 + 3초 역재생 = 6초 루프. */
-(function(){
-  var A = (window.SENA && window.SENA.alive) || null;
-  if(!A || !A.pos || !A.count) return;
-  var reduced = false;
-  try{ reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
-  if(reduced) return;
-
-  var N = A.frames || 18, FPS = A.fps || 6;
-  var rowsOf = {};
-  (A.sheets || []).forEach(function(s){ rowsOf[s.n] = s.rows; });
-  var loaded = {}, failed = {}, active = [], seen = new WeakSet();
-  var MIN = 44;                 /* 이보다 작은 아이콘은 정지 그림 그대로(목록·칩 렌더 비용 절약) */
-  var raf = 0, last = 0, frame = 0, visible = true;
-
-  function url(n){ return (A.base || 'images/alive/') + 's' + n + '.webp'; }
-
-  function sheetBitmap(n){
-    if(loaded[n]) return loaded[n];
-    if(failed[n] || !rowsOf[n]) return null;
-    var img = new Image();
-    img.decoding = 'async';
-    img.onload = function(){ loaded[n] = img; paintActive(); if(active.length) start(); };
-    img.onerror = function(){ failed[n] = 1; };
-    img.src = url(n);
-    return null;
-  }
-
-  /* box = .aliv span. box.__row · box.__rows 로 칸을 안다. */
-  function paint(box, f){
-    var k = f % (N * 2); if(k >= N) k = N * 2 - 1 - k;   /* 0..17..0 역재생 */
-    var x = N > 1 ? (k / (N - 1)) * 100 : 0;
-    var y = box.__rows > 1 ? (box.__row / (box.__rows - 1)) * 100 : 0;
-    box.style.backgroundPosition = x.toFixed(3) + '% ' + y.toFixed(3) + '%';
-  }
-
-  function paintActive(){
-    /* 모달이 닫혀 사라진 초상화는 목록에서 뺀다(오래 켜 두어도 쌓이지 않게) */
-    for(var i=active.length-1;i>=0;i--){
-      var box = active[i];
-      if(!box.isConnected){ active.splice(i, 1); continue; }
-      if(loaded[box.__sheet]) paint(box, frame);
-    }
-  }
-
-  function tick(t){
-    raf = 0;
-    if(!visible) return;
-    if(t - last < 1000 / FPS - 6){ raf = requestAnimationFrame(tick); return; }
-    last = t; frame = (frame + 1) % (N * 2);
-    paintActive();
-    raf = requestAnimationFrame(tick);
-  }
-
-  function start(){ if(!raf && visible) raf = requestAnimationFrame(tick); }
-  function stop(){ if(raf){ cancelAnimationFrame(raf); raf = 0; } }
-
-  function mount(el){
-    if(el.__aliv || !el.dataset || !el.dataset.face) return;
-    var at = A.pos[el.dataset.face];
-    if(!at) return;
-    var rows = rowsOf[at[0]];
-    if(!rows) return;
-    if(el.getBoundingClientRect().width < MIN) return;   /* 작은 아이콘은 그대로 */
-    var box = document.createElement('span');
-    box.className = 'aliv';
-    box.setAttribute('aria-hidden', 'true');
-    box.__row = at[1]; box.__rows = rows; box.__sheet = at[0];
-    box.style.backgroundImage = 'url("' + url(at[0]) + '")';
-    box.style.backgroundSize = (N * 100) + '% ' + (rows * 100) + '%';
-    paint(box, 0);
-    el.appendChild(box);
-    el.__aliv = box;
-    active.push(box);
-    sheetBitmap(at[0]);
-    var tries = 0;
-    (function wait(){
-      if(loaded[at[0]]){ el.classList.add('alive'); paint(box, frame); start(); return; }
-      if(failed[at[0]] || ++tries > 60){ var i = active.indexOf(box); if(i >= 0) active.splice(i, 1); return; }
-      setTimeout(wait, 120);
-    })();
-  }
-
-  function unmount(el){
-    var box = el.__aliv;
-    if(!box) return;
-    var i = active.indexOf(box);
-    if(i >= 0) active.splice(i, 1);
-    if(box.parentNode) box.parentNode.removeChild(box);
-    el.__aliv = null;
-    el.classList.remove('alive');
-  }
-
-  var io = null;
-  if('IntersectionObserver' in window){
-    io = new IntersectionObserver(function(rows){
-      rows.forEach(function(r){
-        if(r.isIntersecting) mount(r.target);
-        else if(r.target.__aliv) unmount(r.target);
-      });
-    }, {rootMargin: '120px 0px', threshold: 0.01});
-  }
-
-  function watch(root){
-    var list = (root || document).querySelectorAll('.pf[data-face]');
-    for(var i=0;i<list.length;i++){
-      if(seen.has(list[i])) continue;
-      seen.add(list[i]);
-      if(io) io.observe(list[i]); else mount(list[i]);
-    }
-  }
-
-  /* 영웅 상세·다른 탭이 새로 그리는 초상화도 따라간다 */
-  function boot(){
-    watch(document);
-    try{
-      new MutationObserver(function(ms){
-        for(var i=0;i<ms.length;i++){
-          var add = ms[i].addedNodes;
-          for(var j=0;j<add.length;j++){
-            var n = add[j];
-            if(!n || n.nodeType !== 1) continue;
-            if(n.classList && n.classList.contains('pf')){
-              if(!seen.has(n)){ seen.add(n); if(io) io.observe(n); else mount(n); }
-            } else if(n.querySelectorAll) watch(n);
-          }
-        }
-      }).observe(document.body, {childList: true, subtree: true});
-    }catch(e){}
-    document.addEventListener('visibilitychange', function(){
-      visible = !document.hidden;
-      if(visible) start(); else stop();
-    });
-  }
-
-  window.ALIVE = {mount: mount, watch: watch, state: function(){
-    return {heroes: A.count, sheets: (A.sheets || []).length, mounts: active.length,
-            loaded: Object.keys(loaded).filter(function(k){ return !!loaded[k]; }).length,
-            frame: frame};
-  }};
-  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, false);
-  else boot();
-})();
-</script>
-<script id="secjs">
-/* sec-start ══════════════════════════════════════════════════════════════════
-   🔒 길드원 워터마크 · 데이터 보호 — 2026-12-17
-   1) 워터마크: 로그인한 길드원 화면 위에 'BYEOKRYEOK · {닉네임} · {MM-DD}' 대각선 타일을
-      4~5%(CSS opacity .05)로만 깐다. pointer-events:none · aria-hidden · SVG 배경(DOM 텍스트 아님).
-      → 누가 캡처해 밖으로 내보내도 누구 계정인지 남는다. 가독성·터치는 건드리지 않는다.
-   2) 데이터 보호: 67장 파훼덱 원본(counters·matchups·petMatchups·plans)을 런타임에 동결해
-      콘솔·확장으로 값을 바꿔치기하는 변조를 막고, 개수·판수·방어율로 봉인(seal)을 계산해
-      배포본이 손댔는지 확인한다. 기존 도용 방지(도메인 잠금·우클릭/개발자도구·복사)와 함께 동작.
-   ══════════════════════════════════════════════════════════════════════════ */
-(function(){
-'use strict';
-var WM = {el:null, key:'', seal:''};
-var COPY_OK = 'input,textarea,select,option,[contenteditable=""],[contenteditable="true"],.copyable,.copyable *,.code,[data-copy],.senar-uid';
-
-function byId(id){ try{ return document.getElementById(id); }catch(e){ return null; } }
-function authState(){ try{ return (window.SENA_AUTH && window.SENA_AUTH.state) || null; }catch(e){ return null; } }
-function me(){ var S = authState(); return (S && S.me) ? S.me : null; }
-function pad2(n){ return (n < 10 ? '0' : '') + n; }
-function dateStr(d){ return pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
-function nickOf(){
-  var m = me();
-  var n = m ? String(m.nickname || '').replace(/\s+/g, ' ').trim() : '';
-  return n.slice(0, 14);
-}
-function wmText(){
-  var n = nickOf();
-  return n ? ('BYEOKRYEOK · ' + n + ' · ' + dateStr(new Date())) : '';
-}
-function svgEsc(s){
-  return String(s).replace(/[&<>"']/g, function(c){
-    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c];
-  });
-}
-/* 타일 1장: 대각선 두 줄 (한 장을 이어 붙여 화면 전체를 덮는다) */
-function tile(txt){
-  var t = svgEsc(txt);
-  var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="360" height="200">' +
-    '<g transform="rotate(-27 180 100)" fill="#f4dfa8" font-family="Barlow Condensed,Pretendard,-apple-system,sans-serif" ' +
-    'font-size="12.5" font-weight="700" letter-spacing="2.4">' +
-    '<text x="8" y="66">' + t + '</text>' +
-    '<text x="150" y="152">' + t + '</text>' +
-    '</g></svg>';
-  return 'url("data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg) + '")';
-}
-function ensure(){
-  if(WM.el && WM.el.parentNode) return WM.el;
-  var d = byId('byeok-wm');
-  if(!d){
-    d = document.createElement('div');
-    d.id = 'byeok-wm';
-    d.className = 'byeok-wm';
-    d.setAttribute('aria-hidden', 'true');
-    d.setAttribute('data-wm', '');
-    (document.body || document.documentElement).appendChild(d);
-  }
-  WM.el = d;
-  return d;
-}
-function gateClosed(){
-  var g = byId('auth-gate');
-  return !!(g && g.classList && g.classList.contains('off'));
-}
-function sync(){
-  var el = ensure(), m = me();
-  var active = !!(m && String(m.status || 'active') === 'active');
-  var txt = (active && gateClosed()) ? wmText() : '';
-  if(!txt){
-    if(el.classList && el.classList.contains('on')) el.classList.remove('on');
-    WM.key = '';
-    return;
-  }
-  if(WM.key !== txt){
-    WM.key = txt;
-    el.setAttribute('data-wm', txt);
-    try{ el.style.backgroundImage = tile(txt); }catch(e){}
-  }
-  if(!el.classList.contains('on')) el.classList.add('on');
-}
-
-/* ── 데이터 보호 ─────────────────────────────────────────────── */
-function fnv(s){
-  var h = 0x811c9dc5, i;
-  for(i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = (h * 0x01000193) >>> 0; }
-  return ('00000000' + h.toString(16)).slice(-8);
-}
-function sealOf(){
-  var G = (window.SENA || {}).guildwar || {};
-  var acc = 0, heroes = 0, i;
-  var counters = G.counters || [];
-  for(i = 0; i < counters.length; i++){
-    var c = counters[i] || {}, d = c.defense || {}, a = c.attack || {};
-    acc = (acc + ((d.battles || 0) * 31) + Math.round((d.hold || 0) * 10)) >>> 0;
-    heroes += (a.heroes || []).length;
-  }
-  var parts = [counters.length, (G.matchups || []).length, (G.petMatchups || []).length,
-               Object.keys(G.plans || {}).length, acc, heroes];
-  return fnv(parts.join('|'));
-}
-function freezeDeep(o, depth){
-  if(!o || typeof o !== 'object' || Object.isFrozen(o)) return;
-  if(depth > 0){
-    for(var k in o){
-      if(Object.prototype.hasOwnProperty.call(o, k)) freezeDeep(o[k], depth - 1);
-    }
-  }
-  try{ Object.freeze(o); }catch(e){}
-}
-/* 67장 파훼덱 원본만 동결한다 — 화면 캐시(G.__idx·D.__ab)가 붙는 상위 객체는 건드리지 않는다 */
-function lockData(){
-  var G = (window.SENA || {}).guildwar || {};
-  try{
-    freezeDeep(G.counters, 3);
-    freezeDeep(G.matchups, 3);
-    freezeDeep(G.petMatchups, 3);
-    freezeDeep(G.plans, 3);
-  }catch(e){}
-}
-function hardenCopy(){
-  try{
-    document.addEventListener('copy', function(e){
-      var t = e.target, allow = false;
-      try{ allow = !!(t && t.closest && t.closest(COPY_OK)); }catch(x){}
-      if(allow) return;
-      try{
-        if(e.clipboardData) e.clipboardData.setData('text/plain', '⛔ 벽력 길드 전용 포털 · 제작자 서든어택 — 무단 복제·재배포 금지');
-      }catch(x){}
-      if(e.preventDefault) e.preventDefault();
-    }, true);
-  }catch(e){}
-}
-function adminLine(){
-  var box = byId('adm-sec');
-  if(!box) return;
-  var on = !!(WM.el && WM.el.classList && WM.el.classList.contains('on'));
-  box.innerHTML = '<span class="dot" aria-hidden="true"></span>' +
-    '<span>🔒 길드원 워터마크 · 데이터 보호 <b>ON</b></span> ' +
-    '<small>' + (on ? 'BYEOKRYEOK · ' + (nickOf() || '길드원') : '로그인 후 표시') +
-    ' · 봉인 ' + WM.seal + ' · 파훼덱 67장 동결</small>';
-}
-function boot(){
-  ensure();
-  lockData();
-  hardenCopy();
-  WM.seal = sealOf();
-  sync();
-  adminLine();
-  try{
-    if(window.SENA_AUTH && typeof window.SENA_AUTH.refreshAdmin === 'function'){
-      var ra = window.SENA_AUTH.refreshAdmin;
-      window.SENA_AUTH.refreshAdmin = function(a){ var r = ra.apply(this, arguments); try{ adminLine(); }catch(e){} return r; };
-    }
-  }catch(e){}
-  /* 게이트가 닫히거나(로그인) 다시 열리면(로그아웃) 워터마크를 맞춘다 */
-  try{
-    var g = byId('auth-gate');
-    if(g && window.MutationObserver){
-      new MutationObserver(function(){ sync(); adminLine(); })
-        .observe(g, {attributes:true, attributeFilter:['class','aria-hidden']});
-    }
-    var nick = byId('acct-nick');
-    if(nick && window.MutationObserver){
-      new MutationObserver(function(){ sync(); })
-        .observe(nick, {childList:true, characterData:true, subtree:true});
-    }
-  }catch(e){}
-  try{ window.addEventListener('focus', sync); }catch(e){}
-  try{ document.addEventListener('visibilitychange', sync); }catch(e){}
-  /* 로그인/로그아웃 시점을 놓치지 않도록 몇 번만 다시 맞춘다 (타이머 상주 없음) */
-  var ticks = 0;
-  var t = setInterval(function(){
-    sync(); adminLine();
-    if(++ticks >= 6 || WM.key) clearInterval(t);
-  }, 900);
-}
-
-window.BK = {
-  sync: sync, seal: sealOf,
-  verify: function(exp){ return sealOf() === exp; },
-  frozen: function(){
-    var G = (window.SENA || {}).guildwar || {};
-    return !!(Object.isFrozen(G.counters) && Object.isFrozen(G.matchups) && Object.isFrozen(G.petMatchups));
-  },
-  watermark: function(){
-    var el = WM.el || byId('byeok-wm');
-    if(!el) return {exists:false};
-    var cs = null;
-    try{ cs = window.getComputedStyle(el); }catch(e){}
-    return {exists:true, on: el.classList.contains('on'), shown: el.classList.contains('on'),
-      text: el.getAttribute('data-wm') || '', opacity: cs ? cs.opacity : '',
-      pointerEvents: cs ? cs.pointerEvents : '', zIndex: cs ? cs.zIndex : '',
-      ariaHidden: el.getAttribute('aria-hidden'), hasSvg: /data:image\/svg\+xml/.test(el.style.backgroundImage || '')};
-  },
-  admin: adminLine, sealText: function(){ return WM.seal; }
-};
-
-if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, false);
-else boot();
-})();
-/* sec-end */
-</script>
-
 </body>
 <!-- build 2026-12-16 · 🐉 파괴신·강림 탭 (래밍 최신 공략) -->
 </html>
