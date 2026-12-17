@@ -3203,53 +3203,6 @@ input,textarea,select,option,[contenteditable=""],[contenteditable="true"],
   #gw-subnav .gw-scan .gwe{font-size:11.5px}
 }
 </style>
-<style id="pcfit-css">
-/* ══════════════════════════════════════════════════════════════════
-   PC·태블릿 가로 화면 맞춤 (2026-12-16) — 9:16 영상의 뇌신·성채를 자르지 않는다
-   · 세로 화면(aspect-ratio < 1): 기존처럼 화면 가득 object-fit: cover
-   · 가로 화면(aspect-ratio ≥ 1): object-fit: contain + 중앙 정렬로
-     위쪽 뇌신 얼굴부터 아래쪽 불타는 성채까지 한 픽셀도 안 잘리고 화면 높이에 맞춤.
-     좌우 빈 곳은 같은 장면의 포스터를 scale(1.25)·blur(28px)·brightness(.48)·saturate(1.25)로
-     깐 앰비언트 백드롭 + 좌우 페더링 마스크로 시네마틱하게 이어 준다.
-   · 백드롭은 정지 포스터라 추가 video 디코딩·매 프레임 blur 가 없다(GPU 부담 최소).
-   ══════════════════════════════════════════════════════════════════ */
-#auth-gate .gate-bgamb{display:none}
-.bintro .bintro-amb{display:none}
-
-@media (min-aspect-ratio: 1/1){
-  /* 게이트가 떠 있는 동안 좌우 페더링 너머로 뒤의 포털 화면이 비쳐 보이지 않도록 바탕을 불투명하게 */
-  #auth-gate{background:radial-gradient(900px 560px at 50% -10%,rgba(214,168,74,.10),transparent 62%),#04060b}
-
-  /* ── 로그인 게이트 배경 루프 (gate-bg.mp4 · 540×960) ── */
-  #auth-gate .gate-bgamb{display:block;position:fixed;inset:0;z-index:0;pointer-events:none;
-    background:url('gate-bg-poster.webp') center center/cover no-repeat;
-    transform:scale(1.25);transform-origin:50% 50%;
-    filter:blur(28px) brightness(.48) saturate(1.25);
-    -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,0) 10%,#000 24%,#000 76%,rgba(0,0,0,0) 90%);
-    mask-image:linear-gradient(90deg,rgba(0,0,0,0) 10%,#000 24%,#000 76%,rgba(0,0,0,0) 90%)}
-  #auth-gate .gate-bgvid{object-fit:contain;object-position:50% 50%}
-  #auth-gate .gate-bgscrim{background:
-    linear-gradient(90deg,rgba(2,4,8,.62) 0%,rgba(2,4,8,.20) 12%,rgba(2,4,8,0) 26%,rgba(2,4,8,0) 74%,rgba(2,4,8,.20) 88%,rgba(2,4,8,.62) 100%),
-    linear-gradient(180deg,rgba(3,5,10,.22) 0%,rgba(3,5,10,.02) 22%,rgba(3,5,10,.04) 62%,rgba(2,4,8,.44) 100%)}
-
-  /* ── 벽력 시네마 인트로 (intro.mp4 · 720×1280) ── */
-  .bintro .bintro-amb{display:block;position:absolute;inset:0;z-index:0;pointer-events:none;
-    background:url('intro-poster.webp') center center/cover no-repeat;
-    transform:scale(1.25);transform-origin:50% 50%;
-    filter:blur(28px) brightness(.48) saturate(1.25);
-    -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,0) 10%,#000 24%,#000 76%,rgba(0,0,0,0) 90%);
-    mask-image:linear-gradient(90deg,rgba(0,0,0,0) 10%,#000 24%,#000 76%,rgba(0,0,0,0) 90%)}
-  .bintro .bintro-vid{position:relative;z-index:1;width:auto;height:100%;max-width:100%;max-height:100%;
-    object-fit:contain;object-position:50% 50%}
-}
-
-@media (max-aspect-ratio: 1/1){
-  /* ── 세로(폰·세로 태블릿): 기존처럼 세로 꽉 참 ── */
-  #auth-gate .gate-bgamb{display:none}
-  .bintro .bintro-amb{display:none}
-  .bintro .bintro-vid{width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;object-position:50% 40%}
-}
-</style>
 <style id="alivecss">
 /* ═══════════ 살아 움직이는 네모 초상화 (177명) ═══════════
    정지 스프라이트 위에 애니메이션 시트 한 칸을 겹쳐 두고, 화면에 보이는 것만
@@ -3435,6 +3388,53 @@ input,textarea,select,option,[contenteditable=""],[contenteditable="true"],
   .gp-field{grid-template-columns:56px minmax(0,1fr)}
   .gp-heroes{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}
   .gp-head .pf.lg{width:46px;height:46px}
+}
+</style>
+<style id="pcfit-css">
+/* ══════════════════════════════════════════════════════════════════
+   PC·태블릿 가로 화면 맞춤 (2026-12-16) — 9:16 영상의 뇌신·성채를 자르지 않는다
+   · 세로 화면(aspect-ratio < 1): 기존처럼 화면 가득 object-fit: cover
+   · 가로 화면(aspect-ratio ≥ 1): object-fit: contain + 중앙 정렬로
+     위쪽 뇌신 얼굴부터 아래쪽 불타는 성채까지 한 픽셀도 안 잘리고 화면 높이에 맞춤.
+     좌우 빈 곳은 같은 장면의 포스터를 scale(1.25)·blur(28px)·brightness(.48)·saturate(1.25)로
+     깐 앰비언트 백드롭 + 좌우 페더링 마스크로 시네마틱하게 이어 준다.
+   · 백드롭은 정지 포스터라 추가 video 디코딩·매 프레임 blur 가 없다(GPU 부담 최소).
+   ══════════════════════════════════════════════════════════════════ */
+#auth-gate .gate-bgamb{display:none}
+.bintro .bintro-amb{display:none}
+
+@media (min-aspect-ratio: 1/1){
+  /* 게이트가 떠 있는 동안 좌우 페더링 너머로 뒤의 포털 화면이 비쳐 보이지 않도록 바탕을 불투명하게 */
+  #auth-gate{background:radial-gradient(900px 560px at 50% -10%,rgba(214,168,74,.10),transparent 62%),#04060b}
+
+  /* ── 로그인 게이트 배경 루프 (gate-bg.mp4 · 540×960) ── */
+  #auth-gate .gate-bgamb{display:block;position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:url('gate-bg-poster.webp') center center/cover no-repeat;
+    transform:scale(1.25);transform-origin:50% 50%;
+    filter:blur(28px) brightness(.48) saturate(1.25);
+    -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,0) 10%,#000 24%,#000 76%,rgba(0,0,0,0) 90%);
+    mask-image:linear-gradient(90deg,rgba(0,0,0,0) 10%,#000 24%,#000 76%,rgba(0,0,0,0) 90%)}
+  #auth-gate .gate-bgvid{object-fit:contain;object-position:50% 50%}
+  #auth-gate .gate-bgscrim{background:
+    linear-gradient(90deg,rgba(2,4,8,.62) 0%,rgba(2,4,8,.20) 12%,rgba(2,4,8,0) 26%,rgba(2,4,8,0) 74%,rgba(2,4,8,.20) 88%,rgba(2,4,8,.62) 100%),
+    linear-gradient(180deg,rgba(3,5,10,.22) 0%,rgba(3,5,10,.02) 22%,rgba(3,5,10,.04) 62%,rgba(2,4,8,.44) 100%)}
+
+  /* ── 벽력 시네마 인트로 (intro.mp4 · 720×1280) ── */
+  .bintro .bintro-amb{display:block;position:absolute;inset:0;z-index:0;pointer-events:none;
+    background:url('intro-poster.webp') center center/cover no-repeat;
+    transform:scale(1.25);transform-origin:50% 50%;
+    filter:blur(28px) brightness(.48) saturate(1.25);
+    -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,0) 10%,#000 24%,#000 76%,rgba(0,0,0,0) 90%);
+    mask-image:linear-gradient(90deg,rgba(0,0,0,0) 10%,#000 24%,#000 76%,rgba(0,0,0,0) 90%)}
+  .bintro .bintro-vid{position:relative;z-index:1;width:auto;height:100%;max-width:100%;max-height:100%;
+    object-fit:contain;object-position:50% 50%}
+}
+
+@media (max-aspect-ratio: 1/1){
+  /* ── 세로(폰·세로 태블릿): 기존처럼 세로 꽉 참 ── */
+  #auth-gate .gate-bgamb{display:none}
+  .bintro .bintro-amb{display:none}
+  .bintro .bintro-vid{width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;object-position:50% 40%}
 }
 </style>
 </head>
