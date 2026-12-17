@@ -3250,6 +3250,193 @@ input,textarea,select,option,[contenteditable=""],[contenteditable="true"],
   .bintro .bintro-vid{width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;object-position:50% 40%}
 }
 </style>
+<style id="alivecss">
+/* ═══════════ 살아 움직이는 네모 초상화 (177명) ═══════════
+   정지 스프라이트 위에 애니메이션 시트 한 칸을 겹쳐 두고, 화면에 보이는 것만
+   프레임을 넘긴다. 시트는 images/alive/s1~23.webp (2304×1024 · 18프레임 · 8행). */
+
+.pf>.aliv{
+  position:absolute; inset:2px; border-radius:inherit; pointer-events:none;
+  background-repeat:no-repeat; background-color:#080b14;
+  opacity:0; transition:opacity .32s ease;
+}
+.pf.lg>.aliv{inset:2.5px}
+.pf.full>.aliv{inset:2px}
+.pf.alive>.aliv{opacity:1}
+.pf.alive>i>.spr,.pf.alive>i>img,.pf.alive>i>.crest{opacity:0;transition:opacity .32s ease}
+/* 움직임을 줄이도록 설정한 기기에서는 애니메이션을 켜지 않는다(정지 초상화 유지) */
+@media (prefers-reduced-motion: reduce){
+  .pf.alive>.aliv{opacity:0}
+}
+</style>
+<style id="gearcss">
+/* ═══════════ 장비 판매 프리셋 & 전장별 세팅 (v9) ═══════════
+   탭 #v-gear · 카드 #gp-* · 스크립트 scripts/senar-portal/gear.js */
+
+#v-gear .gp-top{position:relative;overflow:hidden}
+#v-gear .gp-top:before{content:"";position:absolute;inset:-40% -20% auto auto;width:320px;height:320px;
+  background:radial-gradient(circle,rgba(245,196,81,.16),transparent 68%);pointer-events:none}
+.gp-eyebrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;margin-bottom:9px}
+.gp-badge{font-size:10.5px;font-weight:800;letter-spacing:.2px;color:#fde68a;
+  background:rgba(245,158,11,.16);border:1px solid rgba(245,208,118,.42);border-radius:999px;padding:3px 9px}
+.gp-slot{font-size:10.5px;font-weight:800;color:#9ec9f5;
+  background:rgba(56,189,248,.13);border:1px solid rgba(96,165,250,.38);border-radius:999px;padding:3px 9px}
+
+.gp-sets{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;margin-bottom:10px}
+.gp-set{display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 1px 4px;
+  background:linear-gradient(180deg,rgba(20,30,54,.9),rgba(9,14,26,.95));
+  border:1px solid rgba(148,163,184,.22);border-radius:10px;cursor:pointer;min-width:0}
+.gp-set-ico{width:24px;height:24px;border-radius:6px;background-image:url("images/items.webp");
+  background-size:1000% 500%;background-repeat:no-repeat}
+.gp-set b{font-size:9px;font-weight:800;color:#c3ccdb;letter-spacing:-.2px;white-space:nowrap}
+.gp-set[aria-pressed="true"]{background:linear-gradient(180deg,rgba(245,208,118,.3),rgba(180,83,9,.22));
+  border-color:#fde047;box-shadow:0 0 0 1px rgba(253,224,71,.35),0 6px 18px -10px rgba(245,208,118,.7)}
+.gp-set[aria-pressed="true"] b{color:#fef08a}
+
+.gp-searchy{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.gp-searchy input{flex:1 1 150px;min-width:0;background:rgba(9,14,28,.9);border:1px solid rgba(96,165,250,.4);
+  border-radius:10px;padding:8px 11px;color:#fff;font-size:12px;font-weight:700;outline:none}
+.gp-searchy input::placeholder{color:#7d8798;font-weight:600}
+.gp-searchy input:focus{border-color:#60a5fa;box-shadow:0 0 0 3px rgba(96,165,250,.16)}
+.gp-tiers{display:flex;gap:4px;flex-shrink:0}
+.gp-t{background:rgba(15,23,42,.9);border:1px solid rgba(148,163,184,.24);border-radius:9px;
+  padding:7px 9px;font-size:11px;font-weight:800;color:#c3ccdb;cursor:pointer;white-space:nowrap}
+.gp-t[aria-pressed="true"]{background:rgba(56,189,248,.22);border-color:#38bdf8;color:#e0f2fe}
+
+.gp-heroes-hd{display:flex;justify-content:space-between;align-items:center;margin:10px 0 5px}
+.gp-heroes-hd span{font-size:10.5px;font-weight:800;color:#94a3b8}
+.gp-heroes-hd b{font-size:10.5px;font-weight:900;color:#fde68a}
+.gp-heroes{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:5px;
+  max-height:186px;overflow-y:auto;padding-right:2px;overscroll-behavior:contain}
+.gp-h{display:flex;align-items:center;gap:5px;padding:3px 7px 3px 3px;min-width:0;
+  background:rgba(18,28,50,.9);border:1px solid rgba(148,163,184,.22);border-radius:999px;cursor:pointer}
+.gp-h .pf{width:24px;height:24px;border-radius:8px}
+.gp-h .pf>i{border-radius:6px}
+.gp-h b{font-size:10px;font-weight:800;color:#e6ecf6;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gp-h[aria-pressed="true"]{background:rgba(245,208,118,.24);border-color:#f5d076}
+.gp-h[aria-pressed="true"] b{color:#fff8dc}
+.gp-empty{font-size:11.5px;color:#8b95a7;padding:10px 2px}
+
+.gp-card{background:linear-gradient(160deg,rgba(22,34,64,.9),rgba(9,14,26,.96));
+  border:1px solid rgba(245,208,118,.34);border-radius:16px;padding:12px;
+  box-shadow:0 16px 34px -22px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.06)}
+.gp-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.gp-head .pf.lg{width:52px;height:52px;border-radius:15px}
+.gp-head .pf.lg>i{border-radius:12px}
+.gp-id{min-width:0;flex:1 1 120px}
+.gp-nm{font-size:15px;font-weight:900;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gp-sub2{font-size:10.5px;font-weight:700;color:#7dd3fc;margin-top:2px}
+.gp-split{font-size:9.5px;font-weight:900;padding:3px 8px;border-radius:999px;
+  background:rgba(16,185,129,.16);border:1px solid rgba(52,211,153,.42);color:#86efac}
+.gp-split.diff{background:rgba(168,85,247,.18);border-color:rgba(192,132,252,.5);color:#e9d5ff}
+
+.gp-modes{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:rgba(6,10,20,.8);
+  border:1px solid rgba(148,163,184,.2);border-radius:11px;padding:4px;margin-top:11px}
+.gp-mode{padding:7px 3px;border-radius:8px;border:1px solid transparent;background:transparent;
+  font-size:11.5px;font-weight:900;color:#94a3b8;cursor:pointer;text-align:center;white-space:nowrap}
+.gp-mode[aria-pressed="true"][data-m="gw"]{background:linear-gradient(90deg,rgba(245,158,11,.28),rgba(217,119,6,.16));
+  border-color:rgba(251,191,36,.6);color:#fef08a}
+.gp-mode[aria-pressed="true"][data-m="arena"]{background:linear-gradient(90deg,rgba(56,189,248,.28),rgba(37,99,235,.18));
+  border-color:rgba(56,189,248,.6);color:#e0f2fe}
+.gp-mode[aria-pressed="true"][data-m="pve"]{background:linear-gradient(90deg,rgba(16,185,129,.28),rgba(5,150,105,.18));
+  border-color:rgba(52,211,153,.6);color:#d1fae5}
+
+.gp-mc{margin-top:9px;background:linear-gradient(135deg,rgba(14,24,48,.92),rgba(7,12,24,.96));
+  border:1px solid rgba(251,191,36,.32);border-radius:12px;padding:9px 11px}
+.gp-mc[data-m="arena"]{border-color:rgba(56,189,248,.36)}
+.gp-mc[data-m="pve"]{border-color:rgba(52,211,153,.36)}
+.gp-mc-hd{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:5px;flex-wrap:wrap}
+.gp-mc-hd b{font-size:11.5px;font-weight:900;color:#fde68a}
+.gp-mc[data-m="arena"] .gp-mc-hd b{color:#7dd3fc}
+.gp-mc[data-m="pve"] .gp-mc-hd b{color:#6ee7b7}
+.gp-mc-hd span{font-size:9.5px;font-weight:800;color:#93a2b8}
+.gp-row{font-size:11px;line-height:1.5;color:#dde5f1;font-weight:600;margin-top:3px}
+.gp-row b{color:#fff;font-weight:900}
+.gp-row em{font-style:normal;color:#9fb0c6}
+
+.gp-cols{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}
+.gp-box{background:rgba(6,10,20,.82);border:1px solid rgba(148,163,184,.18);border-radius:11px;padding:8px 9px;min-width:0}
+.gp-box h4{font-size:10.5px;font-weight:900;color:#fde68a;padding-bottom:4px;margin-bottom:6px;
+  border-bottom:1px solid rgba(148,163,184,.14)}
+.gp-box .lbl2{display:block;font-size:9px;font-weight:800;color:#8f9aab;margin:5px 0 3px}
+.gp-pills{display:flex;flex-wrap:wrap;gap:3px}
+.gp-p{font-size:9.5px;font-weight:800;padding:2px 6px;border-radius:5px;
+  background:rgba(16,185,129,.16);border:1px solid rgba(52,211,153,.36);color:#86efac}
+.gp-p.x{background:rgba(239,68,68,.14);border-color:rgba(248,113,113,.34);color:#fda4af}
+.gp-p.b{background:rgba(245,158,11,.14);border-color:rgba(251,191,36,.34);color:#fde68a}
+
+.gp-trap{margin-top:9px;font-size:10.5px;font-weight:700;line-height:1.5;color:#fde68a;
+  background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.3);border-left:3px solid #fbbf24;
+  padding:6px 9px;border-radius:8px}
+
+/* ── 내 장비 대조 판별기 ── */
+.gp-judge{margin-top:11px;background:linear-gradient(160deg,rgba(12,20,38,.96),rgba(6,10,20,.98));
+  border:1px solid rgba(125,211,252,.32);border-radius:13px;padding:11px}
+.gp-judge-hd{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.gp-judge-hd b{font-size:12px;font-weight:900;color:#bae6fd}
+.gp-judge-hd span{font-size:9.5px;font-weight:700;color:#8f9aab}
+.gp-field{display:grid;grid-template-columns:64px minmax(0,1fr);gap:7px;align-items:center;margin-bottom:7px}
+.gp-field>span{font-size:10px;font-weight:800;color:#93a2b8}
+.gp-seg{display:flex;gap:3px}
+.gp-seg button{flex:1;padding:6px 2px;border-radius:8px;border:1px solid rgba(148,163,184,.24);
+  background:rgba(15,23,42,.9);font-size:10.5px;font-weight:800;color:#c3ccdb;cursor:pointer}
+.gp-seg button[aria-pressed="true"]{background:rgba(96,165,250,.24);border-color:#60a5fa;color:#e0f2fe}
+.gp-sel{width:100%;background:rgba(9,14,28,.95);border:1px solid rgba(148,163,184,.3);border-radius:8px;
+  padding:7px 9px;color:#eef3fa;font-size:11px;font-weight:700}
+.gp-subs{display:flex;flex-wrap:wrap;gap:4px}
+.gp-sub{font-size:9.5px;font-weight:800;padding:4px 7px;border-radius:999px;cursor:pointer;
+  background:rgba(15,23,42,.9);border:1px solid rgba(148,163,184,.24);color:#b7c2d0}
+.gp-sub[aria-pressed="true"]{background:rgba(16,185,129,.22);border-color:#34d399;color:#d1fae5}
+.gp-flags{display:flex;flex-wrap:wrap;gap:6px 12px;margin:2px 0 8px}
+.gp-flags label{display:flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700;color:#b7c2d0;cursor:pointer}
+.gp-flags input{accent-color:#38bdf8;width:14px;height:14px}
+
+.gp-verdict{border-radius:11px;padding:9px 11px;border:1px solid rgba(148,163,184,.25);background:rgba(9,14,28,.9)}
+.gp-verdict .v{font-size:14px;font-weight:900;letter-spacing:.2px}
+.gp-verdict.keep{border-color:rgba(52,211,153,.55);background:rgba(6,78,59,.28)}
+.gp-verdict.keep .v{color:#6ee7b7}
+.gp-verdict.sell{border-color:rgba(248,113,113,.55);background:rgba(69,10,10,.3)}
+.gp-verdict.sell .v{color:#fda4af}
+.gp-verdict.mid{border-color:rgba(251,191,36,.55);background:rgba(69,39,4,.28)}
+.gp-verdict.mid .v{color:#fde68a}
+.gp-verdict ul{list-style:none;margin:5px 0 0;padding:0}
+.gp-verdict li{font-size:10.5px;line-height:1.5;font-weight:700;color:#cfd9e6;margin-top:2px}
+.gp-verdict li.ok:before{content:"✓ ";color:#6ee7b7}
+.gp-verdict li.no:before{content:"✕ ";color:#fda4af}
+.gp-verdict li.mid:before{content:"△ ";color:#fde68a}
+
+.gp-acc{margin-top:10px}
+.gp-acc summary{cursor:pointer;font-size:11px;font-weight:900;color:#e8c66a;list-style:none;
+  padding:8px 10px;border:1px solid rgba(232,198,106,.24);border-radius:10px;background:rgba(245,208,118,.06)}
+.gp-acc summary::-webkit-details-marker{display:none}
+.gp-acc summary:after{content:"›";float:right;color:#8f9aab}
+.gp-acc[open] summary:after{content:"⌄"}
+.gp-acc .body{padding:9px 2px 2px}
+.gp-acc p{font-size:11px;line-height:1.6;color:#b9c4d3;font-weight:600;margin-top:5px}
+.gp-acc p b{color:#e8c66a}
+.gp-note{font-size:10.5px;line-height:1.55;color:#8f9aab;font-weight:600;margin-top:8px}
+
+/* PC 넓은 화면: 왼쪽에 세트·영웅 선택, 오른쪽에 영웅 카드·판별기 (한눈에) */
+@media (min-width:900px){
+  #v-gear.on{display:grid;grid-template-columns:388px minmax(0,1fr);gap:16px;align-items:start}
+  #v-gear .sec{min-width:0}
+  #v-gear .gp-heroes{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));max-height:430px}
+  #v-gear .gp-cols{grid-template-columns:1fr 1fr}
+}
+@media (min-width:900px) and (max-width:1200px){
+  #v-gear.on{grid-template-columns:340px minmax(0,1fr)}
+}
+
+@media (max-width:560px){
+  .gp-sets{gap:3px}
+  .gp-set-ico{width:21px;height:21px}
+  .gp-set b{font-size:8px}
+  .gp-cols{grid-template-columns:1fr}
+  .gp-field{grid-template-columns:56px minmax(0,1fr)}
+  .gp-heroes{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}
+  .gp-head .pf.lg{width:46px;height:46px}
+}
+</style>
 </head>
 <body class="lock">
 <!-- ══════════ 벽력 길드 입장 게이트 · v8 · Supabase 로그인 ══════════ -->
@@ -3470,6 +3657,7 @@ input,textarea,select,option,[contenteditable=""],[contenteditable="true"],
       <button class="tab" role="tab" data-view="codex" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 8.4l3.6 2.4L12 5.2l5.4 5.6L21 8.4l-1.6 9.4H4.6z"/></svg>영웅 도감</button>
       <button class="tab" role="tab" data-view="pets" aria-selected="false"><svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="12" cy="16.4" rx="4.3" ry="3.5"/><ellipse cx="6.5" cy="11.4" rx="2.1" ry="2.6"/><ellipse cx="9.9" cy="7.6" rx="2" ry="2.6"/><ellipse cx="14.3" cy="7.6" rx="2" ry="2.6"/><ellipse cx="17.7" cy="11.4" rx="2.1" ry="2.6"/></svg>펫 도감</button>
       <button class="tab" role="tab" data-view="pve" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c2.6 3.4 5.4 5 5.4 8.6A5.4 5.4 0 0 1 12 17a5.4 5.4 0 0 1-5.4-5.4C6.6 8 9.4 6.4 12 3z"/><path d="M8 21h8"/></svg>총력전 · PVE</button>
+      <button class="tab" role="tab" data-view="gear" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 7.5 8.6 4l3.4 2.6L15.4 4 20 7.5l-1.6 3.2H17V20h-4.2v-5.4h-1.6V20H5.6v-9.3H5.6z"/></svg>장비 판매</button>
       <button class="tab" role="tab" data-view="coupon" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 8.5A2 2 0 0 1 5 7h14a2 2 0 0 1 2 1.5 2.5 2.5 0 0 0 0 7A2 2 0 0 1 19 17H5a2 2 0 0 1-2-1.5 2.5 2.5 0 0 0 0-7z"/><path d="M12 8v8" stroke-dasharray="2 2.5"/></svg>쿠폰 · 이벤트</button>
       <button class="tab tab-admin hid" id="tab-admin" role="tab" data-view="admin" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 18h18M4.5 8.5 7 14h10l2.5-5.5L17 10l-5-6-5 6z"/></svg>👑 관리자</button>
       <i class="tab-ind" id="tab-ind" aria-hidden="true"></i>
@@ -3772,6 +3960,34 @@ input,textarea,select,option,[contenteditable=""],[contenteditable="true"],
     </div>
   </section>
 
+  <!-- ══════════ GEAR PRESET (v9) ══════════ -->
+  <section class="view" id="v-gear" role="tabpanel" aria-label="장비 판매">
+    <div class="sec">
+      <div class="sec-hd"><h2>장비 판매 프리셋</h2><span class="sub" id="gp-sub">101명 실측 · 177명 검색</span></div>
+      <div class="card flat gp-top">
+        <div class="gp-eyebrow">
+          <span class="gp-badge" id="gp-badge">💎 101명 실측 세팅 · 3모드</span>
+          <span class="gp-slot" id="gp-slot">🎰 인게임 판매 프리셋 30칸 기준</span>
+        </div>
+        <div class="gp-sets" id="gp-sets" role="group" aria-label="장비 세트 선택"></div>
+        <div class="gp-searchy">
+          <input id="gp-q" type="search" placeholder="🔍 영웅 검색 — 177명 (기드온, 여포, 세인…)" aria-label="영웅 검색" autocomplete="off">
+          <div class="gp-tiers" id="gp-tiers" role="group" aria-label="판매 강도"></div>
+        </div>
+        <div class="gp-heroes-hd"><span id="gp-list-lbl">세트 사용 영웅</span><b id="gp-list-cnt"></b></div>
+        <div class="gp-heroes" id="gp-heroes"></div>
+        <details class="gp-acc" id="gp-preset-acc">
+          <summary>🎰 인게임 판매 프리셋 30칸 기준 · 배분 예시</summary>
+          <div class="body" id="gp-preset-body"></div>
+        </details>
+      </div>
+    </div>
+    <div class="sec">
+      <div class="sec-hd"><h2>영웅별 전장 세팅</h2><span class="sub">길드전 · 결투장 · PvE</span></div>
+      <div id="gp-detail"></div>
+    </div>
+  </section>
+
   <!-- ══════════ PETS ══════════ -->
   <section class="view" id="v-pets" role="tabpanel" aria-label="펫 도감">
     <div class="sec">
@@ -4068,7 +4284,8 @@ function faceHTML(name, size, opt){
   if(opt.role!==false && h.role && ROLE_GLYPH[h.role]) over+='<span class="rlg" title="'+esc(h.role)+'">'+ROLE_GLYPH[h.role]+'</span>';
   if(opt.tier) over+='<span class="tb'+(opt.tier==='SS'||opt.tier==='S'?' a':'')+'">'+esc(opt.tier)+'</span>';
   const cls='pf '+(size||'sm')+' '+rarityClass(h)+(opt.cls?(' '+opt.cls):'');
-  return '<span class="'+cls+'" role="img" aria-label="'+esc(name)+'"><i>'+inner+'</i>'+over+'</span>';
+  return '<span class="'+cls+'" data-face="'+esc(name)+'" role="img" aria-label="'+esc(name)+'">'
+    +'<i>'+inner+'</i>'+over+'</span>';
 }
 function teamRow(arr,size){
   return '<span class="team">'+(arr||[]).map(n=>faceHTML(n,size||'xs')).join('')+'</span>';
@@ -4217,7 +4434,7 @@ function selectNode(el){ try{ const r=document.createRange(); r.selectNodeConten
   const s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }catch(e){} }
 
 /* ═══════════ 탭 ═══════════ */
-const VIEWS=['home','guildwar','arena','codex','pets','pve','coupon','admin'];
+const VIEWS=['home','guildwar','arena','codex','pets','pve','coupon','admin','gear'];
 function showView(v,push){
   if(VIEWS.indexOf(v)<0) v='home';
   /* 👑 관리자 화면은 관리자에게만 — 주소로 직접 열어도 막는다 */
@@ -10885,6 +11102,601 @@ else scWire();
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wireGwScanTop, false);
   else wireGwScanTop();
   window.__wireGwScanTop=wireGwScanTop;
+})();
+</script>
+<script id="alivejs">
+/* ═══════════ 177명 살아 움직이는 네모 초상화 — 화면에 보이는 것만 움직인다 ═══════════
+   · 자료: D.alive (build_alive.py → data/alive_sprite.json) — 시트 23장 · 18프레임 · 6fps
+   · 정지 스프라이트(data.js heroes[].sp)는 그대로 두고, 보이는 초상화 위에만 시트 칸을 겹친다.
+   · IntersectionObserver 로 화면에 들어온 것만 시트를 받고, 6fps 타이머 하나로 프레임을 넘긴다.
+     (177장을 한꺼번에 받지 않는다 — 폴더의 시트 23장만, 그것도 필요한 것부터)
+   · 역재생은 프레임 인덱스로 만든다(0→17→0) — 3초 정방향 + 3초 역재생 = 6초 루프. */
+(function(){
+  var A = (window.SENA && window.SENA.alive) || null;
+  if(!A || !A.pos || !A.count) return;
+  var reduced = false;
+  try{ reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
+  if(reduced) return;
+
+  var N = A.frames || 18, FPS = A.fps || 6;
+  var rowsOf = {};
+  (A.sheets || []).forEach(function(s){ rowsOf[s.n] = s.rows; });
+  var loaded = {}, failed = {}, active = [], seen = new WeakSet();
+  var MIN = 44;                 /* 이보다 작은 아이콘은 정지 그림 그대로(목록·칩 렌더 비용 절약) */
+  var raf = 0, last = 0, frame = 0, visible = true;
+
+  function url(n){ return (A.base || 'images/alive/') + 's' + n + '.webp'; }
+
+  function sheetBitmap(n){
+    if(loaded[n]) return loaded[n];
+    if(failed[n] || !rowsOf[n]) return null;
+    var img = new Image();
+    img.decoding = 'async';
+    img.onload = function(){ loaded[n] = img; paintActive(); if(active.length) start(); };
+    img.onerror = function(){ failed[n] = 1; };
+    img.src = url(n);
+    return null;
+  }
+
+  /* box = .aliv span. box.__row · box.__rows 로 칸을 안다. */
+  function paint(box, f){
+    var k = f % (N * 2); if(k >= N) k = N * 2 - 1 - k;   /* 0..17..0 역재생 */
+    var x = N > 1 ? (k / (N - 1)) * 100 : 0;
+    var y = box.__rows > 1 ? (box.__row / (box.__rows - 1)) * 100 : 0;
+    box.style.backgroundPosition = x.toFixed(3) + '% ' + y.toFixed(3) + '%';
+  }
+
+  function paintActive(){
+    for(var i=0;i<active.length;i++){
+      if(loaded[active[i].__sheet]) paint(active[i], frame);
+    }
+  }
+
+  function tick(t){
+    raf = 0;
+    if(!visible) return;
+    if(t - last < 1000 / FPS - 6){ raf = requestAnimationFrame(tick); return; }
+    last = t; frame = (frame + 1) % (N * 2);
+    paintActive();
+    raf = requestAnimationFrame(tick);
+  }
+
+  function start(){ if(!raf && visible) raf = requestAnimationFrame(tick); }
+  function stop(){ if(raf){ cancelAnimationFrame(raf); raf = 0; } }
+
+  function mount(el){
+    if(el.__aliv || !el.dataset || !el.dataset.face) return;
+    var at = A.pos[el.dataset.face];
+    if(!at) return;
+    var rows = rowsOf[at[0]];
+    if(!rows) return;
+    if(el.getBoundingClientRect().width < MIN) return;   /* 작은 아이콘은 그대로 */
+    var box = document.createElement('span');
+    box.className = 'aliv';
+    box.setAttribute('aria-hidden', 'true');
+    box.__row = at[1]; box.__rows = rows; box.__sheet = at[0];
+    box.style.backgroundImage = 'url("' + url(at[0]) + '")';
+    box.style.backgroundSize = (N * 100) + '% ' + (rows * 100) + '%';
+    paint(box, 0);
+    el.appendChild(box);
+    el.__aliv = box;
+    active.push(box);
+    sheetBitmap(at[0]);
+    var tries = 0;
+    (function wait(){
+      if(loaded[at[0]]){ el.classList.add('alive'); paint(box, frame); start(); return; }
+      if(failed[at[0]] || ++tries > 60){ var i = active.indexOf(box); if(i >= 0) active.splice(i, 1); return; }
+      setTimeout(wait, 120);
+    })();
+  }
+
+  function unmount(el){
+    var box = el.__aliv;
+    if(!box) return;
+    var i = active.indexOf(box);
+    if(i >= 0) active.splice(i, 1);
+    if(box.parentNode) box.parentNode.removeChild(box);
+    el.__aliv = null;
+    el.classList.remove('alive');
+  }
+
+  var io = null;
+  if('IntersectionObserver' in window){
+    io = new IntersectionObserver(function(rows){
+      rows.forEach(function(r){
+        if(r.isIntersecting) mount(r.target);
+        else if(r.target.__aliv) unmount(r.target);
+      });
+    }, {rootMargin: '120px 0px', threshold: 0.01});
+  }
+
+  function watch(root){
+    var list = (root || document).querySelectorAll('.pf[data-face]');
+    for(var i=0;i<list.length;i++){
+      if(seen.has(list[i])) continue;
+      seen.add(list[i]);
+      if(io) io.observe(list[i]); else mount(list[i]);
+    }
+  }
+
+  /* 영웅 상세·다른 탭이 새로 그리는 초상화도 따라간다 */
+  function boot(){
+    watch(document);
+    try{
+      new MutationObserver(function(ms){
+        for(var i=0;i<ms.length;i++){
+          var add = ms[i].addedNodes;
+          for(var j=0;j<add.length;j++){
+            var n = add[j];
+            if(!n || n.nodeType !== 1) continue;
+            if(n.classList && n.classList.contains('pf')){
+              if(!seen.has(n)){ seen.add(n); if(io) io.observe(n); else mount(n); }
+            } else if(n.querySelectorAll) watch(n);
+          }
+        }
+      }).observe(document.body, {childList: true, subtree: true});
+    }catch(e){}
+    document.addEventListener('visibilitychange', function(){
+      visible = !document.hidden;
+      if(visible) start(); else stop();
+    });
+  }
+
+  window.ALIVE = {mount: mount, watch: watch, state: function(){
+    return {heroes: A.count, sheets: (A.sheets || []).length, mounts: active.length,
+            loaded: Object.keys(loaded).filter(function(k){ return !!loaded[k]; }).length,
+            frame: frame};
+  }};
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, false);
+  else boot();
+})();
+</script>
+<script id="gearjs">
+/* ═══════════ 장비 판매 프리셋 & 영웅별 전장 세팅 (v9) ═══════════
+   자료: D.gearPresets (build_gear.py ← data/gear_sell_rules.json)
+     · modes  — 101명 실측 modeBuilds (gw / arena / pve)
+     · sets   — 9세트 주옵 keep / boundary / sell
+     · traps  — 영웅별 함정·예외 32명
+     · tiers  — 초보(라이트) / 중급(표준) / 고급(빡빡)
+     · preset — 인게임 판매 프리셋 30칸 기준
+   화면: 177명 전체 검색 → 영웅 카드(3모드 전환 + 킵/판매 기준 + 내 장비 대조 판별기) */
+(function(){
+  var G = (window.SENA && window.SENA.gearPresets) || null;
+  if(!G || !G.modes) return;
+  var HH = (window.SENA && window.SENA.heroes) || {};
+  var TIERS = ['초보', '중급', '고급'];
+  var MODES = [['gw', '⚔️ 길드전'], ['arena', '🏆 결투장'], ['pve', '🐉 PvE']];
+  var MODE_NM = {gw: '길드전', arena: '결투장', pve: 'PvE'};
+  var state = {set: G.setOrder[0], tier: '중급', hero: '', mode: 'gw', q: '',
+               part: 'weapon', main: '', subs: [], flags: {star6: 1, born4: 1, spd16: 0, enh15: 0}};
+
+  function $(s){ return document.querySelector(s); }
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function face(n, size){ return (typeof faceHTML === 'function') ? faceHTML(n, size || 'xs', {role: false}) : ''; }
+
+  /* 옵션 이름 비교용 — 괄호 설명을 빼고 숫자·%·공백을 지운다. '(깡)'은 뜻이 달라 살린다. */
+  function norm(s){
+    return String(s || '').replace(/\(깡\)/g, '깡').replace(/\([^)]*\)/g, '')
+      .replace(/×\s*\d+/g, '').replace(/\d+(\.\d+)?\s*%/g, '').replace(/%/g, '')
+      .replace(/\d+/g, '').replace(/\s+/g, '').trim();
+  }
+  function setOfMode(hero, mode){
+    var M = G.modes[hero];
+    return M ? (M[mode] || null) : null;
+  }
+  function sideHas(side){ return !!(side && side.sets && side.sets.length); }
+
+  /* ── 세트 스트립 · 강도 · 영웅 목록 ── */
+  function renderSets(){
+    var el = $('#gp-sets'); if(!el) return;
+    el.innerHTML = G.setOrder.map(function(name){
+      var c = (G.setCoords || {})[name] || [0, 0];
+      var pos = (c[0] / 9 * 100).toFixed(2) + '% ' + (c[1] / 4 * 100).toFixed(2) + '%';
+      return '<button class="gp-set" type="button" data-set="' + esc(name) + '" aria-pressed="' +
+        (name === state.set) + '"><span class="gp-set-ico" style="background-position:' + pos +
+        '" aria-hidden="true"></span><b>' + esc(name) + '</b></button>';
+    }).join('');
+    el.querySelectorAll('.gp-set').forEach(function(b){
+      b.onclick = function(){ pickSet(b.dataset.set); };
+    });
+  }
+  function renderTiers(){
+    var el = $('#gp-tiers'); if(!el) return;
+    el.innerHTML = TIERS.map(function(t){
+      return '<button class="gp-t" type="button" data-t="' + t + '" aria-pressed="' + (t === state.tier) +
+        '" title="' + esc((G.tiers[t] || {}).rule || '') + '">' + t + '</button>';
+    }).join('');
+    el.querySelectorAll('.gp-t').forEach(function(b){
+      b.onclick = function(){ state.tier = b.dataset.t; renderTiers(); renderDetail(); };
+    });
+  }
+  function setUsers(name){
+    var out = [];
+    var s = G.sets[name] || {};
+    (s.users || []).forEach(function(h){ if(HH[h] && out.indexOf(h) < 0) out.push(h); });
+    Object.keys(G.modes).forEach(function(h){
+      if(out.indexOf(h) >= 0) return;
+      var M = G.modes[h];
+      var hit = ['gw', 'arena', 'pve'].some(function(m){
+        var side = M[m];
+        return side && (side.sets || []).some(function(x){ return String(x).indexOf(name) >= 0; });
+      });
+      if(hit && HH[h]) out.push(h);
+    });
+    return out;
+  }
+  function listHeroes(){
+    var q = state.q.trim();
+    if(q){
+      return Object.keys(HH).filter(function(n){ return n.indexOf(q) >= 0; });
+    }
+    return setUsers(state.set);
+  }
+  function renderHeroes(){
+    var el = $('#gp-heroes'); if(!el) return;
+    var list = listHeroes();
+    if(!state.hero && list.length) state.hero = list[0];
+    $('#gp-list-lbl').textContent = state.q.trim() ? ('검색 결과 · 전체 177명 중') : (state.set + ' 세트 사용 영웅');
+    $('#gp-list-cnt').textContent = list.length + '명';
+    if(!list.length){
+      el.innerHTML = '<div class="gp-empty">조건에 맞는 영웅이 없습니다. 세트를 바꾸거나 이름을 지워 보세요.</div>';
+      return;
+    }
+    el.innerHTML = list.map(function(n){
+      return '<button class="gp-h" type="button" data-hero="' + esc(n) + '" aria-pressed="' +
+        (n === state.hero) + '">' + face(n, 'xs') + '<b>' + esc(n) + '</b></button>';
+    }).join('');
+    el.querySelectorAll('.gp-h').forEach(function(b){
+      b.onclick = function(){ pickHero(b.dataset.hero); };
+    });
+  }
+
+  /* ── 선택 ── */
+  function pickSet(name){
+    if(!G.sets[name]) return;
+    state.set = name;
+    var list = setUsers(name);
+    if(list.length && list.indexOf(state.hero) < 0) state.hero = list[0];
+    state.main = '';
+    state.subs = [];
+    renderSets(); renderHeroes(); renderDetail();
+  }
+  function heroSet(name){
+    /* 이 영웅이 실제로 쓰는 세트 — 3모드 세팅 문장에서 먼저, 없으면 세트별 사용 영웅 목록에서 */
+    var M = G.modes[name], m, st, i, sn;
+    if(M){
+      var order = ['gw', 'arena', 'pve'];
+      for(i = 0; i < order.length; i++){
+        var side = M[order[i]];
+        if(side && side.sets){
+          for(var j = 0; j < side.sets.length; j++){
+            for(var k = 0; k < G.setOrder.length; k++){
+              if(String(side.sets[j]).indexOf(G.setOrder[k]) >= 0) return G.setOrder[k];
+            }
+          }
+        }
+      }
+    }
+    for(i = 0; i < G.setOrder.length; i++){
+      if(((G.sets[G.setOrder[i]] || {}).users || []).indexOf(name) >= 0) return G.setOrder[i];
+    }
+    return '';
+  }
+  function pickHero(name){
+    state.hero = name;
+    /* 고른 영웅이 지금 세트를 쓰지 않으면 그 영웅의 세트로 따라간다(177명 검색·직접 선택 모두) */
+    if(setUsers(state.set).indexOf(name) < 0){
+      var hs = heroSet(name);
+      if(hs && hs !== state.set) state.set = hs;
+    }
+    var M = G.modes[name];
+    if(M){
+      /* 그 모드에 세팅이 없으면(PvE 전용 등) 있는 모드로 자동 전환 — v7 검수에서 잡은 버그 */
+      if(!sideHas(M[state.mode])){
+        var pick = MODES.map(function(m){ return m[0]; }).filter(function(m){ return sideHas(M[m]); })[0];
+        if(pick) state.mode = pick;
+      }
+    }
+    state.main = '';
+    state.subs = [];
+    renderSets(); renderHeroes(); renderDetail();
+  }
+  function pickMode(m){
+    state.mode = m;
+    state.main = '';
+    state.subs = [];
+    renderDetail();
+  }
+
+  /* ── 상세 카드 ── */
+  function modeLabel(m){ return m === 'gw' ? '⚔️ 길드전' : (m === 'arena' ? '🏆 결투장' : '🐉 PvE'); }
+  function modeNote(hero, m){
+    var M = G.modes[hero];
+    if(!M) return '실측 세팅 자료가 없는 영웅입니다 — 세트 기준과 역할 기본값으로 판정합니다.';
+    if(m === 'pve') return '이 영웅은 PvE 전용입니다. 파괴신·강림·공성전에서 쓰는 세팅입니다.';
+    return '이 영웅은 PvE(파괴신·강림·공성전) 전용입니다. 🐉 PvE 탭을 보세요.';
+  }
+  function row(k, v){ return v ? '<div class="gp-row"><b>' + k + '</b> ' + v + '</div>' : ''; }
+
+  function renderDetail(){
+    var box = $('#gp-detail'); if(!box) return;
+    var hero = state.hero && HH[state.hero] ? state.hero : (listHeroes()[0] || Object.keys(HH)[0]);
+    if(!hero) return;
+    state.hero = hero;
+    var M = G.modes[hero] || null;
+    var side = setOfMode(hero, state.mode);
+    var traps = (G.traps || {})[hero] || [];
+    var trap = traps.filter(function(t){
+      return (t.sets || []).some(function(s){ return state.set.indexOf(s) >= 0 || s === state.set; });
+    })[0] || traps[0];
+    var S = G.sets[state.set] || {};
+    var split = M ? !!M.split : false;
+
+    var mc = sideHas(side) ? (
+      '<div class="gp-mc" data-m="' + state.mode + '">' +
+        '<div class="gp-mc-hd"><b>' + modeLabel(state.mode) + ' · ' + esc(hero) + ' 실전 세팅</b>' +
+          '<span>' + (state.mode === 'pve' ? '파괴신 · 강림 · 공성' : (split ? '전장별로 다름' : '전장 공통')) + '</span></div>' +
+        row('세트', esc((side.sets || []).join(' / '))) +
+        row('무기', esc((side.weapon || []).join(' · '))) +
+        row('방어구', esc((side.armor || []).join(' · '))) +
+        row('반지', esc(side.ring || '')) +
+        row('조율', esc(side.tune || '')) +
+        row('부옵', esc((side.subs || []).slice(0, 4).join(' > '))) +
+        row('목표', esc((side.target || []).slice(0, 2).join(' · '))) +
+        (side.note ? '<div class="gp-row"><em>' + esc(side.note) + '</em></div>' : '') +
+      '</div>'
+    ) : (
+      '<div class="gp-mc" data-m="' + state.mode + '">' +
+        '<div class="gp-mc-hd"><b>' + modeLabel(state.mode) + ' · ' + esc(hero) + '</b><span>' +
+          (M ? '이 전장 미출전' : '자료 없음') + '</span></div>' +
+        '<div class="gp-row"><em>' + esc(side && side.note ? side.note : modeNote(hero, state.mode)) + '</em></div>' +
+        (M && M.pveAlt ? '<div class="gp-row"><b>PvE 대안</b> ' + esc(M.pveAlt) + '</div>' : '') +
+      '</div>'
+    );
+
+    var w = (S.weapon || {}), a = (S.armor || {});
+    function pills(arr, cls){ return (arr || []).map(function(x){ return '<span class="gp-p ' + (cls || '') + '">' + esc(x) + '</span>'; }).join(''); }
+
+    box.innerHTML =
+      '<div class="gp-card">' +
+        '<div class="gp-head">' +
+          face(hero, 'lg') +
+          '<div class="gp-id"><div class="gp-nm">' + esc(hero) + ' · ' + esc(state.set) + ' 세트</div>' +
+            '<div class="gp-sub2">' + esc((HH[hero] || {}).role || (M ? M.role : '') || '역할 미확인') + ' · ' +
+              (M ? '101명 실측' : '역할 기본값') + ' · ' + (S.identity ? esc(S.identity.split('.')[0]) : '') + '</div></div>' +
+          '<span class="gp-split' + (split ? ' diff' : '') + '">' + (split ? '⚡ 전장별 다름' : '✓ 전장 공통') + '</span>' +
+        '</div>' +
+        '<div class="gp-modes" role="group" aria-label="전장 선택">' +
+          MODES.map(function(m){
+            var has = sideHas(setOfMode(hero, m[0]));
+            return '<button class="gp-mode" type="button" data-m="' + m[0] + '" aria-pressed="' +
+              (state.mode === m[0]) + '">' + m[1] + (has ? '' : ' <small style="opacity:.5">·</small>') + '</button>';
+          }).join('') +
+        '</div>' +
+        mc +
+        '<div class="gp-cols">' +
+          '<div class="gp-box"><h4>⚔️ ' + esc(state.set) + ' 무기 주옵</h4>' +
+            '<span class="lbl2">킵</span><div class="gp-pills">' + pills(w.keep) + '</div>' +
+            '<span class="lbl2">경계</span><div class="gp-pills">' + (pills(w.boundary, 'b') || '<span class="gp-p">없음</span>') + '</div>' +
+            '<span class="lbl2">판매</span><div class="gp-pills">' + pills(w.sell, 'x') + '</div></div>' +
+          '<div class="gp-box"><h4>🛡️ ' + esc(state.set) + ' 방어구 주옵</h4>' +
+            '<span class="lbl2">킵</span><div class="gp-pills">' + pills(a.keep) + '</div>' +
+            '<span class="lbl2">경계</span><div class="gp-pills">' + (pills(a.boundary, 'b') || '<span class="gp-p">없음</span>') + '</div>' +
+            '<span class="lbl2">판매</span><div class="gp-pills">' + pills(a.sell, 'x') + '</div></div>' +
+        '</div>' +
+        (trap ? '<div class="gp-trap">📌 ' + esc(hero) + ' 예외: ' + esc(trap.mains) + ' — ' + esc(trap.reason) + '</div>' : '') +
+        judgeHTML(hero, S, side) +
+        '<div class="gp-note">' + esc(((G.meta && G.meta.note) || '').slice(0, 0)) +
+          '세트 주옵은 9세트 공통 기준이고, 부옵 판정은 이 영웅의 ' + modeLabel(state.mode) + ' 부옵 순위를 봅니다. ' +
+          '자료가 없는 영웅은 값을 지어내지 않고 세트 기준만 적용합니다.</div>' +
+      '</div>';
+
+    box.querySelectorAll('.gp-mode').forEach(function(b){
+      b.onclick = function(){ pickMode(b.dataset.m); };
+    });
+    wireJudge(box, hero, S);
+  }
+
+  /* ── 내 장비 대조 판별기 ── */
+  function judgeHTML(hero, S, side){
+    var opts = G.options || {};
+    var part = state.part;
+    var mains = part === 'weapon' ? (opts.weapon || []) : (opts.armor || []);
+    if(!state.main || mains.indexOf(state.main) < 0){
+      /* 기본 주옵은 그 세트의 킵 주옵 — 목록 맨 앞(기본 능력치)이 아니라 */
+      var keep = (S[part] || {}).keep || [];
+      state.main = keep.filter(function(k){ return mains.indexOf(k) >= 0; })[0] || mains[1] || mains[0] || '';
+    }
+    var subs = opts.sub || [];
+    return '<div class="gp-judge" id="gp-judge">' +
+      '<div class="gp-judge-hd"><b>🔎 내 장비 대조 판별기</b><span>' + esc(state.tier) +
+        ' 기준 · ' + esc((G.tiers[state.tier] || {}).rule || '') + '</span></div>' +
+      '<div class="gp-field"><span>부위</span><div class="gp-seg" role="group" aria-label="부위">' +
+        '<button type="button" data-part="weapon" aria-pressed="' + (part === 'weapon') + '">무기</button>' +
+        '<button type="button" data-part="armor" aria-pressed="' + (part === 'armor') + '">방어구</button></div></div>' +
+      '<div class="gp-field"><span>주옵</span><select class="gp-sel" id="gp-main" aria-label="주옵 선택">' +
+        mains.map(function(o){ return '<option value="' + esc(o) + '"' + (o === state.main ? ' selected' : '') + '>' + esc(o) + '</option>'; }).join('') +
+        '</select></div>' +
+      '<div class="gp-field" style="align-items:start"><span style="padding-top:6px">부옵</span><div class="gp-subs" id="gp-subs">' +
+        subs.map(function(o){ return '<button type="button" class="gp-sub" data-sub="' + esc(o) + '" aria-pressed="' +
+          (state.subs.indexOf(o) >= 0) + '">' + esc(o) + '</button>'; }).join('') +
+        '</div></div>' +
+      '<div class="gp-flags">' +
+        '<label><input type="checkbox" data-f="star6"' + (state.flags.star6 ? ' checked' : '') + '>6성</label>' +
+        '<label><input type="checkbox" data-f="born4"' + (state.flags.born4 ? ' checked' : '') + '>태생 4옵</label>' +
+        '<label><input type="checkbox" data-f="spd16"' + (state.flags.spd16 ? ' checked' : '') + '>부옵 속공 16+</label>' +
+        '<label><input type="checkbox" data-f="enh15"' + (state.flags.enh15 ? ' checked' : '') + '>15강 완료</label>' +
+      '</div>' +
+      '<div id="gp-verdict"></div></div>';
+  }
+
+  function wireJudge(box, hero, S){
+    var part = state.part;
+    box.querySelectorAll('[data-part]').forEach(function(b){
+      b.onclick = function(){ state.part = b.dataset.part; state.main = ''; renderDetail(); };
+    });
+    var sel = $('#gp-main');
+    if(sel) sel.onchange = function(){ state.main = sel.value; paintVerdict(hero, S); };
+    box.querySelectorAll('.gp-sub').forEach(function(b){
+      b.onclick = function(){
+        var v = b.dataset.sub, i = state.subs.indexOf(v);
+        if(i >= 0) state.subs.splice(i, 1);
+        else if(state.subs.length < 4) state.subs.push(v);      /* 부옵은 최대 4줄 */
+        b.setAttribute('aria-pressed', String(state.subs.indexOf(v) >= 0));
+        paintVerdict(hero, S);
+      };
+    });
+    box.querySelectorAll('[data-f]').forEach(function(b){
+      b.onchange = function(){ state.flags[b.dataset.f] = b.checked ? 1 : 0; paintVerdict(hero, S); };
+    });
+    paintVerdict(hero, S);
+  }
+
+  /* 판정 — 세트 주옵(킵/경계/판매) + 이 영웅 부옵 유효 줄 수 + 강도 + 예외 */
+  function judge(hero, S){
+    var part = state.part, main = state.main, f = state.flags;
+    var P = S[part] || {};
+    var side = setOfMode(hero, state.mode) || {};
+    var out = [];
+    var v = 'keep';
+
+    if(!f.star6){
+      return {v: 'sell', why: [['no', '6성 미만 — 판매 프리셋 대상이 아닙니다.']]};
+    }
+    if(main && (P.keep || []).some(function(x){ return norm(x) === norm(main); })){
+      out.push(['ok', '주옵 ' + main + ' — ' + state.set + ' ' + (part === 'weapon' ? '무기' : '방어구') + ' 킵 기준']);
+    } else if(main && (P.boundary || []).some(function(x){ return norm(x) === norm(main); })){
+      v = 'mid';
+      out.push(['mid', '주옵 ' + main + ' — 경계. 다른 세트가 더 잘 맞습니다.']);
+    } else if(main && (P.sell || []).some(function(x){ return norm(x) === norm(main); })){
+      v = 'sell';
+      out.push(['no', '주옵 ' + main + ' — ' + state.set + '에서는 쓰지 않는 주옵입니다(판매).']);
+    } else if(main){
+      v = 'mid';
+      out.push(['mid', '주옵 ' + main + ' — 세트 기준에 없는 주옵입니다(경계).']);
+    }
+    if(f.spd16){
+      v = 'keep';
+      out.push(['ok', '부옵 속공 16 이상 — 어떤 경우에도 보호합니다.']);
+    }
+
+    /* 유효 부옵: 그 세트 킵 주옵 + 이 영웅의 그 모드 부옵 순위 + 속공 */
+    var valid = {};
+    ((S.weapon || {}).keep || []).concat((S.armor || {}).keep || [], side.subs || [], ['속공'])
+      .forEach(function(x){ valid[norm(x)] = 1; });
+    var nValid = state.subs.filter(function(s){ return valid[norm(s)]; }).length;
+    if(state.subs.length){
+      out.push([nValid >= 3 ? 'ok' : (nValid === 2 ? 'mid' : 'no'),
+                '유효 부옵 ' + nValid + '줄 / 고른 ' + state.subs.length + '줄' +
+                (nValid < state.subs.length ? ' — ' + state.subs.filter(function(s){ return !valid[norm(s)]; }).join(' · ') + '은(는) 이 세트·영웅에서 유효옵이 아닙니다.' : '')]);
+    }
+
+    /* 강도: 초보는 4옵 보호, 중급은 유효 3줄, 고급은 선봉장 4옵도 판매 */
+    var tierSell = false;
+    if(state.tier === '초보') tierSell = !f.born4 && nValid < 2;
+    else if(state.tier === '중급') tierSell = !f.born4 && nValid < 3;
+    else tierSell = nValid < 3;
+
+    if(tierSell && !f.spd16){
+      if(v !== 'sell'){
+        v = (state.tier === '초보' && nValid === 1) ? 'mid' : 'sell';
+      }
+      out.push([v === 'sell' ? 'no' : 'mid',
+        state.tier + ' 기준 — ' + ((G.tiers[state.tier] || {}).rule || '유효 부옵 부족') + ' → ' +
+        (f.born4 ? '태생 4옵이어도 ' : '') + '이 조건이면 팝니다.']);
+    } else if(v !== 'sell'){
+      if(state.tier === '초보' && f.born4) out.push(['ok', '초보 기준 — 태생 4옵은 부옵과 상관없이 보호합니다.']);
+      if(state.tier === '중급' && f.born4) out.push(['ok', '중급 기준 — 태생 4옵은 보호하고 3옵은 잡옵으로 봅니다.']);
+      if(state.tier === '고급' && nValid >= 3) out.push(['ok', '고급 기준 — 유효 부옵 3줄을 넘겼습니다.']);
+    }
+    if(f.enh15 && state.tier === '고급'){
+      out.push(['mid', '15강 완료 — 유효옵 2가지에 강화 3개 미만이면 판매합니다.']);
+    }
+
+    /* 영웅 예외(함정) — 세트가 맞고 주옵 문장에 이 주옵이 들어 있으면 킵으로 올린다 */
+    var traps = (G.traps || {})[hero] || [];
+    var t = traps.filter(function(t){
+      return (t.sets || []).some(function(s){ return state.set.indexOf(s) >= 0 || s === state.set; }) &&
+             norm(t.mains).indexOf(norm(main)) >= 0 && norm(main);
+    })[0];
+    if(t){
+      v = 'keep';
+      out.push(['ok', '이 영웅 예외 — ' + t.reason]);
+    }
+    return {v: v, why: out};
+  }
+
+  function paintVerdict(hero, S){
+    var el = $('#gp-verdict'); if(!el) return;
+    var r = judge(hero, S);
+    var nm = r.v === 'keep' ? '킵 — 보관' : (r.v === 'sell' ? '판매' : '경계 — 직접 확인');
+    var cls = r.v === 'keep' ? 'keep' : (r.v === 'sell' ? 'sell' : 'mid');
+    el.innerHTML = '<div class="gp-verdict ' + cls + '" role="status"><div class="v">' + nm + '</div><ul>' +
+      r.why.map(function(w){ return '<li class="' + w[0] + '">' + esc(w[1]) + '</li>'; }).join('') +
+      '</ul></div>';
+    el.__verdict = r.v;
+  }
+
+  /* ── 30칸 프리셋 기준 ── */
+  function renderPreset(){
+    var el = $('#gp-preset-body'); if(!el) return;
+    var P = G.preset || {};
+    var slots = P.slots || 30;
+    var alloc = '세트별 무기 ' + G.setOrder.length + '칸 + 방어구 ' + G.setOrder.length + '칸 = ' + (G.setOrder.length * 2) +
+      '칸 · 속공 16 보호 2칸 · 잡옵 정리 2칸(5성 이하·태생 2옵) · 여유 ' + (slots - G.setOrder.length * 2 - 4) + '칸';
+    el.innerHTML =
+      '<p><b>' + slots + '칸</b> — ' + esc(P.scope || '') + '</p>' +
+      '<p>' + esc(P.unit || '') + '</p>' +
+      '<p><b>배분 예시</b> — ' + esc(alloc) + ' = ' + slots + '칸. 무기·방어구가 따로라 같은 세트도 두 칸을 씁니다.</p>' +
+      '<p>' + esc(P.subCount || '') + '</p>' +
+      '<p>' + esc(P.naming || '') + '</p>' +
+      (P.history ? '<p>' + esc(P.history) + '</p>' : '') +
+      ((P.operator || []).length ? '<p><b>운영 팁</b><br>' + P.operator.map(esc).join('<br>') + '</p>' : '');
+  }
+
+  function render(){
+    renderSets(); renderTiers(); renderHeroes(); renderDetail(); renderPreset();
+  }
+
+  var qEl = $('#gp-q');
+  if(qEl){
+    qEl.addEventListener('input', function(){
+      state.q = qEl.value;
+      var list = listHeroes();
+      if(list.length && list.indexOf(state.hero) < 0){
+        /* 검색 결과가 있으면 첫 영웅으로 — 세트도 그 영웅이 쓰는 세트로 */
+        state.hero = list[0];
+        var M = G.modes[state.hero];
+        if(M && !sideHas(M[state.mode])){
+          var pick = MODES.map(function(m){ return m[0]; }).filter(function(m){ return sideHas(M[m]); })[0];
+          if(pick) state.mode = pick;
+        }
+        state.main = ''; state.subs = [];
+      }
+      renderHeroes(); renderDetail();
+    });
+  }
+
+  window.GP = {state: state, render: render, pickHero: pickHero, pickSet: pickSet, pickMode: pickMode,
+               judge: function(){ return judge(state.hero, G.sets[state.set] || {}); },
+               list: listHeroes, users: setUsers, norm: norm};
+
+  function boot(){
+    if(!document.getElementById('gp-sets')) return;
+    if(!state.hero){
+      var first = setUsers(state.set);
+      state.hero = first[0] || Object.keys(HH)[0] || '';
+      var M = G.modes[state.hero];
+      if(M && !sideHas(M[state.mode])){
+        var pick = MODES.map(function(m){ return m[0]; }).filter(function(m){ return sideHas(M[m]); })[0];
+        if(pick) state.mode = pick;
+      }
+    }
+    render();
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, false);
+  else boot();
 })();
 </script>
 </body>
