@@ -14303,13 +14303,25 @@ function copy(){
       done(!!ok);
     }catch(e){ done(false); }
   }
+  /* 미니앱 화면(앱 WebView)에는 navigator.clipboard 가 없거나 거부된다 → execCommand 를 먼저 시도하고,
+     그것도 막히면 클립보드 API 로 한 번 더, 그래도 안 되면 길게 눌러 복사하도록 안내한다. */
+  function viaClipboard(){
+    try{
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(false); });
+        return;
+      }
+    }catch(e){}
+    done(false);
+  }
   try{
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ fallback(); });
-      return;
-    }
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    var ok = document.execCommand && document.execCommand('copy');
+    if(ok){ done(true); return; }
   }catch(e){}
-  fallback();
+  viaClipboard();
 }
 
 /* ── 버튼 붙이기 ─────────────────────────────────────────────── */
