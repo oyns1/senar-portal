@@ -3203,53 +3203,6 @@ input,textarea,select,option,[contenteditable=""],[contenteditable="true"],
   #gw-subnav .gw-scan .gwe{font-size:11.5px}
 }
 </style>
-<style id="pcfit-css">
-/* ══════════════════════════════════════════════════════════════════
-   PC·태블릿 가로 화면 맞춤 (2026-12-16) — 9:16 영상의 뇌신·성채를 자르지 않는다
-   · 세로 화면(aspect-ratio < 1): 기존처럼 화면 가득 object-fit: cover
-   · 가로 화면(aspect-ratio ≥ 1): object-fit: contain + 중앙 정렬로
-     위쪽 뇌신 얼굴부터 아래쪽 불타는 성채까지 한 픽셀도 안 잘리고 화면 높이에 맞춤.
-     좌우 빈 곳은 같은 장면의 포스터를 scale(1.25)·blur(28px)·brightness(.48)·saturate(1.25)로
-     깐 앰비언트 백드롭 + 좌우 페더링 마스크로 시네마틱하게 이어 준다.
-   · 백드롭은 정지 포스터라 추가 video 디코딩·매 프레임 blur 가 없다(GPU 부담 최소).
-   ══════════════════════════════════════════════════════════════════ */
-#auth-gate .gate-bgamb{display:none}
-.bintro .bintro-amb{display:none}
-
-@media (min-aspect-ratio: 1/1){
-  /* 게이트가 떠 있는 동안 좌우 페더링 너머로 뒤의 포털 화면이 비쳐 보이지 않도록 바탕을 불투명하게 */
-  #auth-gate{background:radial-gradient(900px 560px at 50% -10%,rgba(214,168,74,.10),transparent 62%),#04060b}
-
-  /* ── 로그인 게이트 배경 루프 (gate-bg.mp4 · 540×960) ── */
-  #auth-gate .gate-bgamb{display:block;position:fixed;inset:0;z-index:0;pointer-events:none;
-    background:url('gate-bg-poster.webp') center center/cover no-repeat;
-    transform:scale(1.25);transform-origin:50% 50%;
-    filter:blur(28px) brightness(.48) saturate(1.25);
-    -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,0) 10%,#000 24%,#000 76%,rgba(0,0,0,0) 90%);
-    mask-image:linear-gradient(90deg,rgba(0,0,0,0) 10%,#000 24%,#000 76%,rgba(0,0,0,0) 90%)}
-  #auth-gate .gate-bgvid{object-fit:contain;object-position:50% 50%}
-  #auth-gate .gate-bgscrim{background:
-    linear-gradient(90deg,rgba(2,4,8,.62) 0%,rgba(2,4,8,.20) 12%,rgba(2,4,8,0) 26%,rgba(2,4,8,0) 74%,rgba(2,4,8,.20) 88%,rgba(2,4,8,.62) 100%),
-    linear-gradient(180deg,rgba(3,5,10,.22) 0%,rgba(3,5,10,.02) 22%,rgba(3,5,10,.04) 62%,rgba(2,4,8,.44) 100%)}
-
-  /* ── 벽력 시네마 인트로 (intro.mp4 · 720×1280) ── */
-  .bintro .bintro-amb{display:block;position:absolute;inset:0;z-index:0;pointer-events:none;
-    background:url('intro-poster.webp') center center/cover no-repeat;
-    transform:scale(1.25);transform-origin:50% 50%;
-    filter:blur(28px) brightness(.48) saturate(1.25);
-    -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,0) 10%,#000 24%,#000 76%,rgba(0,0,0,0) 90%);
-    mask-image:linear-gradient(90deg,rgba(0,0,0,0) 10%,#000 24%,#000 76%,rgba(0,0,0,0) 90%)}
-  .bintro .bintro-vid{position:relative;z-index:1;width:auto;height:100%;max-width:100%;max-height:100%;
-    object-fit:contain;object-position:50% 50%}
-}
-
-@media (max-aspect-ratio: 1/1){
-  /* ── 세로(폰·세로 태블릿): 기존처럼 세로 꽉 참 ── */
-  #auth-gate .gate-bgamb{display:none}
-  .bintro .bintro-amb{display:none}
-  .bintro .bintro-vid{width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;object-position:50% 40%}
-}
-</style>
 <style id="gearcss">
 /* ═══════════ 장비 판매 프리셋 & 전장별 세팅 (v9) ═══════════
    탭 #v-gear · 카드 #gp-* · 스크립트 scripts/senar-portal/gear.js */
@@ -3435,6 +3388,184 @@ input,textarea,select,option,[contenteditable=""],[contenteditable="true"],
 /* 움직임을 줄이도록 설정한 기기에서는 애니메이션을 켜지 않는다(정지 초상화 유지) */
 @media (prefers-reduced-motion: reduce){
   .pf.alive>.aliv{opacity:0}
+}
+</style>
+<style id="scmcss">
+/* ══════════════════════════════════════════════════════════════════
+   📸 다중 스샷 일괄(2~5장) · 겹침 없는 3연전 플랜 · 2026-12-17
+   승인 시안: scratch/sena/ultra_frames/01_multi_scan.png
+   · 기존 1장 모드(#sc-body 의 .sc-*)는 그대로 두고, 모드 스위치 + 3연전 화면만 얹는다.
+   · 색은 기존 스캐너(시안 블루 #38bdf8 · 골드 #f5c451)를 그대로 쓴다.
+   ══════════════════════════════════════════════════════════════════ */
+/* ── 모드 전환 스위치 (모달 상단 · 두 모드 모두에서 보인다) ── */
+.scm-modes{display:flex;align-items:stretch;gap:5px;margin:0 0 10px;padding:4px;border-radius:11px;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+.scm-mode{flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:4px;
+  font-family:inherit;font-size:11.5px;font-weight:800;letter-spacing:-.02em;color:#a9b8cf;white-space:nowrap;
+  background:transparent;border:1px solid transparent;border-radius:8px;padding:7px 4px;cursor:pointer;
+  transition:color .15s,background .15s,border-color .15s;-webkit-tap-highlight-color:transparent}
+.scm-mode small{font-size:9.5px;font-weight:800;color:#7f8ea6}
+.scm-mode:hover{color:#e6eefb}
+.scm-mode.on{color:#04121f;background:linear-gradient(135deg,#7dd3fc,#38bdf8);border-color:rgba(125,211,252,.9);
+  box-shadow:0 6px 16px -10px rgba(56,189,248,.9)}
+.scm-mode.on small{color:#0b3b52}
+.scm-mode:focus-visible{outline:2px solid rgba(125,211,252,.85);outline-offset:2px}
+
+/* ── 다시 올리기 · 판독 중 미리보기 ── */
+.scm-redrop{display:flex;align-items:center;justify-content:center;gap:6px;margin:0 0 9px;padding:8px;
+  border:1.5px dashed rgba(125,211,252,.42);border-radius:10px;background:rgba(56,189,248,.06);
+  font-size:11px;font-weight:800;color:#9ed4f5;cursor:pointer}
+.scm-redrop:hover{border-color:#7dd3fc;color:#d6efff}
+.scm-redrop:focus-visible{outline:2px solid rgba(125,211,252,.8);outline-offset:2px}
+.scm-thumbs{display:flex;gap:5px;justify-content:center;margin-bottom:8px;flex-wrap:wrap}
+.scm-thumbs img{width:56px;height:38px;object-fit:cover;border-radius:6px;opacity:.8;
+  border:1px solid rgba(255,255,255,.16)}
+
+/* ── 라운드 카드 (1R · 2R · 3R) ── */
+.scm-rounds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:11px}
+.scm-rc{min-width:0;background:rgba(255,255,255,.045);border:1px solid rgba(245,196,81,.3);border-radius:11px;
+  padding:7px 5px 6px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.scm-rc.bad{border-color:rgba(248,113,113,.4);background:rgba(239,68,68,.07)}
+.scm-rc-hd{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-bottom:5px}
+.scm-rno{font-size:11px;font-weight:900;color:#111827;background:linear-gradient(90deg,#fbbf24,#fcd34d);
+  border-radius:5px;padding:2px 5px;line-height:1.2}
+.scm-rc-tag{font-size:8.5px;font-weight:800;color:#93a3bb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scm-faces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;justify-items:center}
+.scm-f{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;line-height:0;
+  border-radius:9px;-webkit-tap-highlight-color:transparent}
+.scm-f .pf{width:100%;max-width:34px;height:auto;aspect-ratio:1/1;border-radius:9px;padding:1.5px}
+.scm-f .pf>i{border-radius:7px}
+.scm-f:hover .pf,.scm-f:focus-visible .pf{box-shadow:0 0 0 2px rgba(125,211,252,.85),0 6px 14px -10px #000}
+.scm-f:focus-visible{outline:0}
+.scm-rc-ft{margin-top:5px;text-align:center;font-size:9px;font-weight:800;color:#4ade80}
+.scm-rc-bad{margin:6px 0 2px;text-align:center;font-size:9.5px;font-weight:800;color:#fecaca;line-height:1.45}
+.scm-rc-bad span{display:block;font-size:8.5px;font-weight:600;color:#e8a4a4}
+.scm-swapwrap{margin:0 0 11px}
+
+/* ── 3연전 플랜 ── */
+.sc-plan{background:linear-gradient(135deg,rgba(245,196,81,.11),rgba(15,23,42,.96));
+  border:1px solid rgba(245,196,81,.42);border-radius:14px;padding:11px 10px 10px;
+  box-shadow:0 18px 44px -30px rgba(245,196,81,.5),inset 0 1px 0 rgba(255,255,255,.06)}
+.sc-plan.empty .sc-why{margin-top:4px}
+.sc-plan-hd{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.sc-plan-hd b{font-size:12.5px;font-weight:900;color:#f6e8c4;letter-spacing:-.02em}
+.scm-pill{display:inline-block;font-size:9.5px;font-weight:900;white-space:nowrap;border-radius:6px;padding:3px 7px;
+  letter-spacing:-.01em}
+.scm-pill.ok{color:#052e1b;background:linear-gradient(90deg,#4ade80,#86efac)}
+.scm-pill.warn{color:#3a1a05;background:linear-gradient(90deg,#fbbf24,#fcd34d);max-width:100%;
+  overflow:hidden;text-overflow:ellipsis}
+.scm-rows{display:flex;flex-direction:column;gap:6px;margin-bottom:9px}
+.scm-row{display:flex;align-items:center;gap:6px;min-width:0;background:rgba(7,11,20,.62);
+  border:1px solid rgba(245,196,81,.2);border-radius:10px;padding:6px 7px}
+.scm-r{flex:0 0 auto;font-size:10.5px;font-weight:900;color:#111827;background:linear-gradient(90deg,#fbbf24,#fcd34d);
+  border-radius:5px;padding:2px 5px;line-height:1.3}
+.scm-row .team{flex:0 0 auto;display:inline-flex;gap:2px}
+.scm-row .team .pf{width:28px;height:28px;border-radius:9px;padding:1.5px}
+.scm-row .team .pf>i{border-radius:7px}
+.scm-nm{flex:1 1 auto;min-width:0;font-size:10.5px;font-weight:800;color:#e6eefb;line-height:1.3;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.scm-nm em{display:block;font-style:normal;font-size:8.5px;font-weight:700;color:#93a3bb;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.scm-pet{flex:0 0 auto;font-size:9.5px;font-weight:800;color:#ffe2a1;background:rgba(245,196,81,.14);
+  border:1px solid rgba(245,196,81,.3);border-radius:6px;padding:2px 5px;white-space:nowrap}
+.scm-w{flex:0 0 auto;font-size:12px;font-weight:900;color:#4ade80;letter-spacing:-.02em}
+.scm-go{flex:0 0 auto;font-family:inherit;font-size:10px;font-weight:800;color:#cbd5e1;background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.14);border-radius:6px;padding:3px 5px;line-height:1;cursor:pointer}
+.scm-go:hover{color:#fff;border-color:rgba(125,211,252,.5)}
+.scm-total{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 9px;border-radius:11px;
+  background:rgba(7,11,20,.72);border:1px solid rgba(245,196,81,.26)}
+.scm-tt{min-width:0}
+.scm-tt b{display:block;font-size:11px;font-weight:900;color:#f6e8c4;letter-spacing:-.02em}
+.scm-tt small{display:block;font-size:9px;font-weight:700;color:#93a3bb;line-height:1.4;margin-top:2px}
+.scm-tv{flex:0 0 auto;font-size:26px;font-weight:900;color:#ffe2a1;line-height:1;letter-spacing:-.03em;
+  text-shadow:0 0 22px rgba(245,196,81,.35)}
+.scm-tv small{font-size:12px;font-weight:800;margin-left:1px}
+.scm-warnline{margin-top:7px;font-size:9.5px;font-weight:700;color:#fcd34d;line-height:1.5}
+.scm-log{margin-top:8px;font-size:9px;font-weight:700;color:#7f8ca3;line-height:1.6;letter-spacing:-.01em}
+.scm-log b{color:#b9c8dd}
+
+@media (max-width:380px){
+  .scm-mode{font-size:11px;padding:6px 3px}
+  .scm-mode small{display:none}
+  .scm-rc-tag{display:none}
+  .scm-row .team .pf{width:24px;height:24px}
+  .scm-tv{font-size:22px}
+}
+@media (prefers-reduced-motion:reduce){
+  .scm-mode,.scm-redrop{transition:none}
+}
+</style>
+<style id="seccss">
+/* ══════════════════════════════════════════════════════════════════
+   🔒 길드원 워터마크 · 데이터 보호 · 2026-12-17
+   승인 시안: scratch/sena/ultra_frames/08_watermark.png
+   · 로그인한 길드원 화면 위에 BYEOKRYEOK · 닉네임 · 날짜 대각선 워터마크를 5%로만 깐다.
+   · position:fixed + pointer-events:none → 터치·스크롤·선택을 전혀 막지 않는다.
+   · 글자는 DOM 텍스트가 아니라 SVG 배경 → 복사·드래그로 긁히지 않는다.
+   ══════════════════════════════════════════════════════════════════ */
+.byeok-wm{position:fixed;inset:0;z-index:2;display:none;pointer-events:none;
+  opacity:.05;background-repeat:repeat;background-position:0 0;background-size:360px 200px;
+  contain:layout paint;-webkit-user-select:none;-moz-user-select:none;user-select:none;
+  transition:opacity .35s ease}
+.byeok-wm.on{display:block}
+@media print{.byeok-wm{opacity:.09}}
+
+/* 👑 관리자 탭 안 보안 상태 1줄 (일반 길드원 화면에는 나오지 않는다) */
+.admsec{display:flex;align-items:center;flex-wrap:nowrap;gap:6px;margin-top:9px;padding:8px 11px;border-radius:10px;
+  font-size:11px;font-weight:800;color:#d6e8d2;background:rgba(74,222,128,.08);
+  border:1px solid rgba(74,222,128,.3);letter-spacing:-.01em;line-height:1.4;min-width:0}
+.admsec>span:nth-child(2){flex:0 0 auto;white-space:nowrap}
+.admsec .dot{flex:0 0 auto;width:7px;height:7px;border-radius:50%;background:#4ade80;
+  box-shadow:0 0 9px rgba(74,222,128,.9)}
+.admsec b{color:#f4dfa8;font-weight:900}
+.admsec small{font-size:9.5px;font-weight:700;color:#9fb7a9;letter-spacing:0;min-width:0;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+</style>
+<style id="pcfit-css">
+/* ══════════════════════════════════════════════════════════════════
+   PC·태블릿 가로 화면 맞춤 (2026-12-16) — 9:16 영상의 뇌신·성채를 자르지 않는다
+   · 세로 화면(aspect-ratio < 1): 기존처럼 화면 가득 object-fit: cover
+   · 가로 화면(aspect-ratio ≥ 1): object-fit: contain + 중앙 정렬로
+     위쪽 뇌신 얼굴부터 아래쪽 불타는 성채까지 한 픽셀도 안 잘리고 화면 높이에 맞춤.
+     좌우 빈 곳은 같은 장면의 포스터를 scale(1.25)·blur(28px)·brightness(.48)·saturate(1.25)로
+     깐 앰비언트 백드롭 + 좌우 페더링 마스크로 시네마틱하게 이어 준다.
+   · 백드롭은 정지 포스터라 추가 video 디코딩·매 프레임 blur 가 없다(GPU 부담 최소).
+   ══════════════════════════════════════════════════════════════════ */
+#auth-gate .gate-bgamb{display:none}
+.bintro .bintro-amb{display:none}
+
+@media (min-aspect-ratio: 1/1){
+  /* 게이트가 떠 있는 동안 좌우 페더링 너머로 뒤의 포털 화면이 비쳐 보이지 않도록 바탕을 불투명하게 */
+  #auth-gate{background:radial-gradient(900px 560px at 50% -10%,rgba(214,168,74,.10),transparent 62%),#04060b}
+
+  /* ── 로그인 게이트 배경 루프 (gate-bg.mp4 · 540×960) ── */
+  #auth-gate .gate-bgamb{display:block;position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:url('gate-bg-poster.webp') center center/cover no-repeat;
+    transform:scale(1.25);transform-origin:50% 50%;
+    filter:blur(28px) brightness(.48) saturate(1.25);
+    -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,0) 10%,#000 24%,#000 76%,rgba(0,0,0,0) 90%);
+    mask-image:linear-gradient(90deg,rgba(0,0,0,0) 10%,#000 24%,#000 76%,rgba(0,0,0,0) 90%)}
+  #auth-gate .gate-bgvid{object-fit:contain;object-position:50% 50%}
+  #auth-gate .gate-bgscrim{background:
+    linear-gradient(90deg,rgba(2,4,8,.62) 0%,rgba(2,4,8,.20) 12%,rgba(2,4,8,0) 26%,rgba(2,4,8,0) 74%,rgba(2,4,8,.20) 88%,rgba(2,4,8,.62) 100%),
+    linear-gradient(180deg,rgba(3,5,10,.22) 0%,rgba(3,5,10,.02) 22%,rgba(3,5,10,.04) 62%,rgba(2,4,8,.44) 100%)}
+
+  /* ── 벽력 시네마 인트로 (intro.mp4 · 720×1280) ── */
+  .bintro .bintro-amb{display:block;position:absolute;inset:0;z-index:0;pointer-events:none;
+    background:url('intro-poster.webp') center center/cover no-repeat;
+    transform:scale(1.25);transform-origin:50% 50%;
+    filter:blur(28px) brightness(.48) saturate(1.25);
+    -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,0) 10%,#000 24%,#000 76%,rgba(0,0,0,0) 90%);
+    mask-image:linear-gradient(90deg,rgba(0,0,0,0) 10%,#000 24%,#000 76%,rgba(0,0,0,0) 90%)}
+  .bintro .bintro-vid{position:relative;z-index:1;width:auto;height:100%;max-width:100%;max-height:100%;
+    object-fit:contain;object-position:50% 50%}
+}
+
+@media (max-aspect-ratio: 1/1){
+  /* ── 세로(폰·세로 태블릿): 기존처럼 세로 꽉 참 ── */
+  #auth-gate .gate-bgamb{display:none}
+  .bintro .bintro-amb{display:none}
+  .bintro .bintro-vid{width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;object-position:50% 40%}
 }
 </style>
 </head>
@@ -4118,6 +4249,7 @@ input,textarea,select,option,[contenteditable=""],[contenteditable="true"],
     <div class="sec">
       <div class="sec-hd"><h2>👑 제작자 관리 콘솔</h2><span class="sub" id="adm-sub">관리자 전용</span></div>
       <div class="admkpis" id="adm-kpi"></div>
+      <div class="admsec" id="adm-sec" role="status" aria-live="polite"><span class="dot" aria-hidden="true"></span><span>🔒 길드원 워터마크 · 데이터 보호 <b>ON</b></span></div>
     </div>
     <div class="sec hid" id="adm-pending-sec">
       <div class="sec-hd"><h2>⏳ 가입 승인 대기</h2><span class="sub" id="adm-pend-sub">—</span></div>
@@ -4154,10 +4286,15 @@ input,textarea,select,option,[contenteditable=""],[contenteditable="true"],
       <div class="sc-title"><i aria-hidden="true">📸</i><span>상대 덱 스샷 자동 인식</span></div>
       <button class="sc-x" id="sc-close" type="button" aria-label="닫기">닫기 ✕</button>
     </div>
+    <div class="scm-modes" id="scm-modes" role="group" aria-label="스캔 모드">
+      <button class="scm-mode on" id="scm-mode-one" type="button" aria-pressed="true" data-scm-mode="one"><span aria-hidden="true">🖼️</span>1장 빠르게</button>
+      <button class="scm-mode" id="scm-mode-multi" type="button" aria-pressed="false" data-scm-mode="multi"><span aria-hidden="true">📸</span>3연전 일괄 <small>2~5장</small></button>
+    </div>
     <div id="sc-body"></div>
   </div>
 </div>
 <input type="file" id="sc-file" accept="image/*" hidden>
+<input type="file" id="sc-files" accept="image/*" multiple hidden aria-hidden="true">
 <!-- sc-modal-end -->
 <div class="pick-bg" id="pick-bg"></div>
 <div class="pick" id="pick" role="dialog" aria-modal="true" aria-label="영웅 선택" aria-hidden="true">
@@ -10857,6 +10994,7 @@ function scSwapGridHTML(q){
   }).join('');
 }
 function scRender(){
+  if(SCS.mode==='multi' && typeof SCM!=='undefined'){ SCM.render(); return; }
   var body=elById('sc-body'); if(!body) return;
   var html='';
   if(SCS.busy){
@@ -10897,6 +11035,7 @@ function scRender(){
 /* ── 6. 파일 처리 · 분석 ────────────────────────────────────────── */
 function scHandleFile(file){
   if(!file) return;
+  if(SCS.mode==='multi' && typeof SCM!=='undefined'){ SCM.load([file]); return; }
   if(!/^image\//.test(file.type||'')){
     SCS.err='이미지 파일(JPG · PNG · WebP)만 올릴 수 있습니다.'; SCS.res=null; scRender(); return;
   }
@@ -11052,34 +11191,521 @@ function scWire(){
     body.addEventListener('drop', function(e){
       e.preventDefault(); e.stopPropagation();
       var d=elById('sc-drop'); if(d) d.classList.remove('drg');
-      var f=e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
-      if(f) scHandleFile(f);
+      var dfl=e.dataTransfer && e.dataTransfer.files;
+      if(!dfl || !dfl.length) return;
+      if(SCS.mode==='multi' && typeof SCM!=='undefined' && dfl.length>1){ SCM.load(dfl); return; }
+      scHandleFile(dfl[0]);
     });
   }
   /* 클립보드 붙여넣기 (Ctrl+V) */
   document.addEventListener('paste', function(e){
     if(!SCS.open) return;
     var cd=e.clipboardData; if(!cd) return;
-    var f=null, i;
+    var f=null, i, fs=[];
     if(cd.items){
       for(i=0;i<cd.items.length;i++){
         var it=cd.items[i];
         if(it && it.kind==='file' && /^image\//.test(it.type||'')){
-          f=it.getAsFile(); if(f) break;
+          var g2=it.getAsFile(); if(g2){ fs.push(g2); if(!f) f=g2; }
         }
       }
     }
-    if(f){ e.preventDefault(); scHandleFile(f); }
+    if(f){ e.preventDefault();
+      if(SCS.mode==='multi' && typeof SCM!=='undefined' && fs.length>1) SCM.load(fs);
+      else scHandleFile(f); }
   });
   document.addEventListener('keydown', function(e){
     if(SCS.open && e.key==='Escape'){ scClose(); }
   });
 }
 
+/* scm-start ══════════════════════════════════════════════════════════════════
+   📸 다중 스샷 일괄(2~5장) · 겹침 없는 3연전 플랜 — 2026-12-17
+   · 기존 1장 모드(scRender)는 그대로 둔다. SCS.mode==='multi' 일 때만 이 화면을 그린다.
+   · 인식: 이미 있는 Canvas 엔진(scDetect → scoreCard → scDecide)을 장마다 그대로 재사용한다.
+     (새 라이브러리·외부 요청 0건, 이미지는 브라우저 안에서만 처리)
+   · 플랜: 67장 파훼덱의 실전 전적(gwRecommend().list)을 라운드마다 후보로 뽑아,
+     앞 라운드에서 쓴 아군 영웅 3명 + 펫 1마리를 뺀 나머지 중 종합 승률이 가장 높은
+     N연전 조합을 탐색한다. 완전 무중복이 불가능하면 겹치는 영웅만 경고로 알린다.
+   ══════════════════════════════════════════════════════════════════════════ */
+var SCM = (function(){
+'use strict';
+
+var MAXF = 5;        /* 한 번에 올리는 스샷 수 상한 */
+var MAXC = 8;        /* 라운드마다 플랜 후보로 남기는 파훼덱 수 */
+var MAXP = 2;        /* 라운드마다 시도하는 펫 수 (1순위 + 중복 회피 대안) */
+var NODECAP = 300000; /* 탐색 상한 (모바일 렉 방지) */
+var M = {busy:false, idx:0, total:0, err:'', swap:'', plan:null, nodes:0, trim:''};
+var RD = SCS.rounds = SCS.rounds || [];
+if(!SCS.mode) SCS.mode = 'one';
+
+function on(){ return SCS.mode === 'multi'; }
+
+/* ── 모드 전환 ─────────────────────────────────────────────── */
+function modeBtns(){
+  var one = elById('scm-mode-one'), many = elById('scm-mode-multi'), multi = on();
+  if(one){ one.className = 'scm-mode' + (multi ? '' : ' on'); one.setAttribute('aria-pressed', String(!multi)); }
+  if(many){ many.className = 'scm-mode' + (multi ? ' on' : ''); many.setAttribute('aria-pressed', String(multi)); }
+}
+function setMode(m){
+  var v = (m === 'multi') ? 'multi' : 'one';
+  M.swap = ''; M.err = '';
+  SCS.mode = v;
+  modeBtns();
+  scRender();
+}
+
+/* ── 파일 입력(여러 장) ──────────────────────────────────────── */
+function filesInput(){
+  var i = elById('sc-files');
+  if(!i){
+    i = document.createElement('input');
+    i.type = 'file'; i.id = 'sc-files'; i.accept = 'image/*'; i.multiple = true;
+    i.hidden = true; i.setAttribute('aria-hidden', 'true');
+    var host = elById('sc-file');
+    (host && host.parentNode ? host.parentNode : document.body).appendChild(i);
+  }
+  if(!i.dataset.scmBound){
+    i.dataset.scmBound = '1';
+    i.addEventListener('change', function(){
+      var fs = i.files ? Array.prototype.slice.call(i.files) : [];
+      try{ i.value = ''; }catch(e){}
+      if(fs.length) load(fs);
+    });
+  }
+  return i;
+}
+
+/* ── 순차 판독 ─────────────────────────────────────────────── */
+function load(files){
+  var arr = [], i, f;
+  for(i = 0; i < (files ? files.length : 0); i++){
+    f = files[i];
+    if(!f) continue;
+    if(!/^image\//.test(f.type || '') || f.size > 25 * 1024 * 1024) continue;
+    arr.push(f);
+  }
+  if(arr.length > MAXF) arr = arr.slice(0, MAXF);
+  for(i = 0; i < RD.length; i++){
+    try{ if(RD[i].url) URL.revokeObjectURL(RD[i].url); }catch(e){}
+  }
+  RD.length = 0;
+  M.plan = null; M.swap = ''; M.err = '';
+  M.trim = (files && files.length > MAXF) ? '스샷은 한 번에 ' + MAXF + '장까지 판독합니다 — 앞 ' + MAXF + '장으로 계산했습니다.' : '';
+  if(!arr.length){
+    M.busy = false; M.total = 0;
+    M.err = '이미지 파일(JPG · PNG · WebP · 25MB 이하)만 올릴 수 있습니다.';
+    scRender(); return;
+  }
+  M.busy = true; M.total = arr.length; M.idx = 0;
+  scRender();
+  var at = 0;
+  function step(){
+    if(at >= arr.length){ M.busy = false; makePlan(); scRender(); return; }
+    M.idx = at + 1; scRender();
+    var file = arr[at], url = URL.createObjectURL(file);
+    var nm = String(file.name || '').replace(/\.[a-z0-9]+$/i, '');
+    var im = new Image();
+    im.onload = function(){
+      scInit().then(function(){
+        var r = scAnalyze(im);
+        if(r.ok){
+          RD.push({url:url, name:nm, heroes:r.heroes.slice(), pcts:r.pcts.slice(),
+                   slotScores:r.slotScores, res:r});
+        }else{
+          RD.push({url:url, name:nm, failed:true, err:r.err || '상대 방어팀 3명을 찾지 못했습니다.'});
+        }
+        at++; setTimeout(step, 16);
+      }).catch(function(e){
+        RD.push({url:url, name:nm, failed:true, err:'인식 준비 오류: ' + ((e && e.message) || '알 수 없음')});
+        at++; setTimeout(step, 16);
+      });
+    };
+    im.onerror = function(){
+      RD.push({url:url, name:nm, failed:true, err:'이미지를 열지 못했습니다.'});
+      at++; setTimeout(step, 16);
+    };
+    im.src = url;
+  }
+  step();
+}
+
+/* ── 펫 사다리 (1순위 → 중복 회피 대안) ─────────────────────── */
+var PETORDER = null;
+function petOrder(){
+  if(PETORDER) return PETORDER;
+  var names = (D.pets || []).map(function(p){ return p.name; }).filter(Boolean);
+  var cnt = {};
+  ((D.guildwar || {}).counters || []).forEach(function(c){
+    var s = String((c.attack || {}).pet || '');
+    names.forEach(function(n){ if(n && s.indexOf(n) >= 0) cnt[n] = (cnt[n] || 0) + 0.5; });
+  });
+  ((D.guildwar || {}).petMatchups || []).forEach(function(r){
+    if(r && r.ap) cnt[r.ap] = (cnt[r.ap] || 0) + 1;
+  });
+  PETORDER = Object.keys(cnt).sort(function(a, b){ return cnt[b] - cnt[a]; });
+  return PETORDER;
+}
+function petLadder(rec){
+  var out = [];
+  function add(p, pen, basis){
+    if(!p) return;
+    for(var i = 0; i < out.length; i++){ if(out[i].pet === p) return; }
+    out.push({pet:p, pen:pen, basis:basis || '중복 회피'});
+  }
+  var pr = rec && rec.petRec;
+  var basis = pr ? ({record:'실전 기록', plan:'리플레이', infer:'추론'}[pr.basis] || '추론') : '추론';
+  add(pr && pr.pet, 0, basis);
+  add('루', 1.2); add('파이크', 1.5);
+  petOrder().forEach(function(p, i){ add(p, 2.4 + Math.min(6, i * 0.2)); });
+  return out;
+}
+
+/* ── 라운드별 파훼덱 후보 ───────────────────────────────────── */
+function candsFor(heroes){
+  var rec = gwRecommend(heroes, '');
+  var all = (rec.list || []).slice().sort(function(a, b){
+    return (b.est - a.est) || (b.weight - a.weight);
+  });
+  var out = [], seen = {}, i, c, k;
+  for(i = 0; i < all.length && out.length < MAXC; i++){
+    c = all[i];
+    if(!c || !c.deck || c.deck.length !== 3) continue;
+    if(c.est < 45) continue;                     /* 근거가 너무 약한 후보는 뺀다 */
+    k = gwKey(c.deck);
+    if(seen[k]) continue;
+    seen[k] = 1;
+    out.push(c);
+  }
+  if(!out.length){                               /* 전부 약해도 최소 3개는 남긴다 */
+    for(i = 0; i < all.length && out.length < 3; i++){
+      c = all[i];
+      if(!c || !c.deck || c.deck.length !== 3) continue;
+      k = gwKey(c.deck);
+      if(seen[k]) continue;
+      seen[k] = 1;
+      out.push(c);
+    }
+  }
+  return {rec:rec, cands:out, pets:petLadder(rec)};
+}
+
+/* ── 겹침 없는 N연전 조합 탐색 ──────────────────────────────── */
+function makePlan(){
+  M.plan = null; M.nodes = 0;
+  var pools = [], i;
+  for(i = 0; i < RD.length; i++){
+    if(!RD[i] || !RD[i].res) continue;
+    var p = candsFor(RD[i].heroes);
+    p.ri = i;
+    if(p.cands.length) pools.push(p);
+  }
+  if(!pools.length) return;
+
+  var best = null, usedH = {}, usedP = {};
+  function dfs(k, acc, score){
+    if(++M.nodes > NODECAP) return;
+    if(k === pools.length){
+      if(!best || score > best.score) best = {score:score, picks:acc.slice()};
+      return;
+    }
+    var p = pools[k], ci, h, pi, pt, clash, pn;
+    for(ci = 0; ci < p.cands.length; ci++){
+      var c = p.cands[ci];
+      clash = false;
+      for(h = 0; h < 3; h++){ if(usedH[c.deck[h]]){ clash = true; break; } }
+      if(clash) continue;
+      pn = 0;
+      for(pi = 0; pi < p.pets.length && pn < MAXP; pi++){
+        pt = p.pets[pi];
+        if(usedP[pt.pet]) continue;
+        pn++;
+        for(h = 0; h < 3; h++) usedH[c.deck[h]] = 1;
+        usedP[pt.pet] = 1;
+        acc.push({ri:p.ri, c:c, pet:pt});
+        dfs(k + 1, acc, score + (c.est - pt.pen));
+        acc.pop();
+        for(h = 0; h < 3; h++) delete usedH[c.deck[h]];
+        delete usedP[pt.pet];
+      }
+    }
+  }
+  dfs(0, [], 0);
+
+  if(!best){                                     /* 완전 무중복이 불가능 → 겹침 최소 + 감점 */
+    var best2 = null, hs = {}, ps = {};
+    function dfs2(k, acc, score){
+      if(++M.nodes > NODECAP) return;
+      if(k === pools.length){
+        if(!best2 || score > best2.score) best2 = {score:score, picks:acc.slice()};
+        return;
+      }
+      var p = pools[k], ci, h, pi, pt, dup, d2;
+      for(ci = 0; ci < p.cands.length; ci++){
+        var c = p.cands[ci];
+        dup = 0;
+        for(h = 0; h < 3; h++){ if(hs[c.deck[h]]) dup++; }
+        for(pi = 0; pi < p.pets.length && pi < MAXP; pi++){
+          pt = p.pets[pi];
+          d2 = dup + (ps[pt.pet] ? 1 : 0);
+          for(h = 0; h < 3; h++) hs[c.deck[h]] = (hs[c.deck[h]] || 0) + 1;
+          ps[pt.pet] = (ps[pt.pet] || 0) + 1;
+          acc.push({ri:p.ri, c:c, pet:pt});
+          dfs2(k + 1, acc, score + (c.est - pt.pen - 9 * d2));
+          acc.pop();
+          for(h = 0; h < 3; h++){ if(--hs[c.deck[h]] <= 0) delete hs[c.deck[h]]; }
+          if(--ps[pt.pet] <= 0) delete ps[pt.pet];
+        }
+      }
+    }
+    dfs2(0, [], 0);
+    best = best2;
+  }
+  if(!best) return;
+
+  var picks = best.picks.map(function(p){
+    var win = Math.max(5, Math.min(90, p.c.est - p.pet.pen));
+    var ev = p.c.ev || [], sample = 0, i;
+    for(i = 0; i < ev.length; i++){ if(ev[i] && ev[i].g > sample) sample = ev[i].g; }
+    return {ri:p.ri, deck:p.c.deck.slice(), kind:p.c.kind, est:p.c.est, win:win,
+            pet:p.pet.pet, petBasis:p.pet.basis, weight:p.c.weight, sample:sample};
+  });
+  var dupH = {}, dupP = {}, dups = [];
+  picks.forEach(function(p){
+    p.deck.forEach(function(h){ if(dupH[h]){ if(dups.indexOf(h) < 0) dups.push(h); } else dupH[h] = 1; });
+    if(dupP[p.pet]){ if(dups.indexOf(p.pet + ' (펫)') < 0) dups.push(p.pet + ' (펫)'); } else dupP[p.pet] = 1;
+  });
+  var total = picks.reduce(function(s, p){ return s + p.win; }, 0) / picks.length;
+  M.plan = {picks:picks, total:total, dups:dups, nodes:M.nodes, n:picks.length,
+            fails:RD.length - picks.length, cands:((D.guildwar || {}).counters || []).length};
+}
+
+/* ── 화면 ─────────────────────────────────────────────────── */
+function dropHTML2(){
+  return '<div class="sc-drop scm-drop" id="scm-drop" role="button" tabindex="0" aria-label="스크린샷 여러 장 선택">' +
+    '<div class="sc-dico" aria-hidden="true">📸</div>' +
+    '<div class="sc-dt">스샷 2~5장 한 번에 올리기</div>' +
+    '<div class="sc-dd">눌러서 여러 장 선택 · 끌어다 놓기 · <b>Ctrl+V</b></div>' +
+    '<div class="sc-dn">올린 순서대로 <b>1R → 2R → 3R</b>. 길드전 리플레이 <b>아래쪽 상대 팀 3명</b>을 장마다 읽습니다<br>이미지는 브라우저 안에서만 분석되고 서버로 전송하지 않습니다</div>' +
+  '</div>';
+}
+function reDropHTML(){
+  return '<div class="scm-redrop" id="scm-drop" role="button" tabindex="0">📸 스샷 다시 올리기 (2~5장 · 끌어다 놓기 · Ctrl+V)</div>';
+}
+function busyHTML(){
+  var thumbs = RD.map(function(r){
+    return r.url ? '<img src="' + esc(r.url) + '" alt="">' : '';
+  }).join('');
+  return (thumbs ? '<div class="scm-thumbs">' + thumbs + '</div>' : '') +
+    '<div class="sc-busy"><span class="sp" aria-hidden="true"></span>' +
+    '<div>스샷 ' + (M.idx || 1) + ' / ' + (M.total || 1) + ' 판독 중…</div>' +
+    '<span class="sm">브라우저 안에서만 분석합니다 (서버 전송 없음)</span></div>';
+}
+function roundsHTML(){
+  var cards = RD.map(function(r, i){
+    var head = '<div class="scm-rc-hd"><b class="scm-rno">' + (i + 1) + 'R</b>' +
+      '<span class="scm-rc-tag">상대 방어덱</span></div>';
+    if(r.failed){
+      return '<div class="scm-rc bad">' + head + '<div class="scm-rc-bad">판독 실패<span>' +
+        esc(r.err || '') + '</span></div></div>';
+    }
+    var faces = r.heroes.map(function(h, j){
+      return '<button class="scm-f" type="button" data-scm-swap="' + i + ':' + j + '" title="틀리면 탭해서 교체" ' +
+        'aria-label="' + esc(h) + ' 교체">' + faceHTML(h, 'xs', {role:false, el:false}) + '</button>';
+    }).join('');
+    return '<div class="scm-rc">' + head +
+      '<div class="scm-faces">' + faces + '</div>' +
+      '<div class="scm-rc-ft">✓ 3명 인식</div></div>';
+  }).join('');
+  var swp = '';
+  if(M.swap){
+    var sp = M.swap.split(':');
+    swp = '<div class="scm-swapwrap">' + swapHTML(+sp[0], +sp[1]) + '</div>';
+  }
+  return '<div class="scm-rounds">' + cards + '</div>' + swp;
+}
+function swapHTML(ri, si){
+  var rd = RD[ri];
+  if(!rd || !rd.slotScores || !rd.heroes[si]) return '';
+  var hs = rd.slotScores[si], names = SCN.heroNames, cur = rd.heroes[si];
+  var ord = [], k;
+  for(k = 0; k < names.length; k++) ord.push(k);
+  ord.sort(function(a, b){ return hs[b] - hs[a]; });
+  var cands = ord.filter(function(x){ return names[x] !== cur; }).slice(0, 5).map(function(x){
+    var n = names[x];
+    return '<button class="sc-cand" type="button" data-scm-pick="' + ri + ':' + si + '" data-scm-hero="' +
+      esc(n) + '">' + faceHTML(n, 'xs', {role:false, el:false}) +
+      '<span class="nm">' + esc(n) + '</span><em>' + pctOf(hs[x]) + '%</em></button>';
+  }).join('');
+  return '<div class="sc-swapp" id="scm-swapp">' +
+    '<div class="sc-swph"><span>' + (ri + 1) + 'R ' + (si + 1) + '번째 — 틀렸다면 여기서 바로</span>' +
+      '<button class="sc-swx" type="button" data-scm-swap="' + ri + ':' + si + '">닫기 ✕</button></div>' +
+    '<div class="sc-swsub">비슷한 후보 TOP 5</div><div class="sc-cands">' + cands + '</div>' +
+    '<div class="sc-swsub">전체 영웅 검색</div>' +
+    '<input class="sc-sq" id="scm-swq" type="search" placeholder="영웅 이름 · 칭호로 찾기" autocomplete="off" aria-label="교체할 영웅 검색">' +
+    '<div class="sc-sgrid" id="scm-sgrid"></div></div>';
+}
+function swapGrid(ri, si, q){
+  var rd = RD[ri];
+  if(!rd || !rd.slotScores) return '<div class="sc-hempty">교체할 라운드를 찾지 못했습니다.</div>';
+  var names = SCN.heroNames, qq = String(q || '').trim().toLowerCase();
+  var list = names.slice();
+  if(qq) list = list.filter(function(n){
+    var h = H[n] || {};
+    return (n + ' ' + (h.title || '') + ' ' + (h.role || '')).toLowerCase().indexOf(qq) >= 0;
+  });
+  list.sort(function(a, b){
+    var sa = parseInt((H[a] || {}).arena || '0', 10) || 0, sb = parseInt((H[b] || {}).arena || '0', 10) || 0;
+    return sb - sa;
+  });
+  if(!list.length) return '<div class="sc-hempty">맞는 영웅이 없습니다. 다른 이름으로 찾아보세요.</div>';
+  return list.slice(0, 60).map(function(n){
+    return '<button class="sc-hpick" type="button" data-scm-pick="' + ri + ':' + si + '" data-scm-hero="' +
+      esc(n) + '">' + faceHTML(n, 'xs', {role:false, el:false}) +
+      '<span class="nm">' + esc(n) + '</span></button>';
+  }).join('');
+}
+function planHTML(){
+  var pl = M.plan;
+  var lab = pl ? (pl.n >= 2 ? pl.n + '연전' : '1판') : '3연전';
+  if(!pl){
+    return '<div class="sc-plan empty"><div class="sc-plan-hd"><b>N연전 공략 플랜</b></div>' +
+      '<div class="sc-why">판독된 스샷이 없어 플랜을 만들지 못했습니다. 스샷을 다시 올려 주세요.</div></div>';
+  }
+  var rows = pl.picks.map(function(p){
+    return '<div class="scm-row">' +
+      '<b class="scm-r">' + (p.ri + 1) + 'R</b>' +
+      '<span class="team">' + p.deck.map(function(n){ return faceHTML(n, 'xs', {role:false, el:false}); }).join('') + '</span>' +
+      '<span class="scm-nm">' + esc(p.deck.join(' · ')) + '<em>' + esc(kindTag(p.kind)) +
+        (p.sample ? ' · ' + p.sample + '판' : '') + '</em></span>' +
+      '<span class="scm-pet" title="공격 펫 근거: ' + esc(p.petBasis) + '">🐾 ' + esc(p.pet) + '</span>' +
+      '<b class="scm-w">' + gwPct(p.win) + '</b>' +
+      '<button class="scm-go" type="button" data-scm-go="' + p.ri + '" aria-label="' + (p.ri + 1) + 'R 추천덱 상세 보기">↗</button>' +
+    '</div>';
+  }).join('');
+  var pill = pl.dups.length
+    ? '<span class="scm-pill warn">⚠ 겹침 ' + pl.dups.length + ' · ' + esc(pl.dups.join(' · ')) + '</span>'
+    : '<span class="scm-pill ok">아군 영웅·펫 중복 0</span>';
+  return '<div class="sc-plan">' +
+    '<div class="sc-plan-hd"><b>' + esc(lab) + ' 공략 플랜</b>' + pill + '</div>' +
+    '<div class="scm-rows">' + rows + '</div>' +
+    '<div class="scm-total"><div class="scm-tt"><b>' + esc(lab) + ' 종합 예상 승률</b>' +
+      '<small>파훼덱 ' + pl.cands + '장 대조 · 겹침 없는 최적 조합 · ' +
+      Number(pl.nodes).toLocaleString('en-US') + '조합 탐색</small></div>' +
+      '<div class="scm-tv">' + pl.total.toFixed(1) + '<small>%</small></div></div>' +
+    (M.trim ? '<div class="scm-warnline">' + esc(M.trim) + '</div>' : '') +
+    (pl.fails > 0 ? '<div class="scm-warnline">스샷 ' + pl.fails + '장을 판독하지 못해 ' +
+      (pl.n >= 2 ? pl.n + '연전' : '1판') + ' 기준으로 계산했습니다.</div>' : '') +
+    '<div class="scm-log">📷 ' + pl.n + '장 일괄 판독 · 영웅 ' + (pl.n * 3) + '명 · <b>서버 전송 0건</b> · ' +
+      '펫은 앞 라운드와 겹치지 않게 대안(루·파이크 등)으로 자동 배정</div>' +
+    '</div>';
+}
+function kindTag(k){
+  return {exact:'상대 그대로 3/3 전적', exactPet:'상대 3명+펫 전적', near:'2/3 겹치는 전적',
+    arch:'같은 유형 전적', overall:'전체 실전 상위'}[k] || '실전 전적';
+}
+
+function render(){
+  var body = elById('sc-body'); if(!body) return;
+  modeBtns();
+  var html = '';
+  if(M.busy){ body.innerHTML = busyHTML(); return; }
+  if(!RD.length){
+    html += dropHTML2();
+    if(M.err) html += '<div class="sc-err"><b>인식하지 못했어요</b>' + esc(M.err) + '</div>';
+    html += '<div class="sc-note">스샷 2~5장을 한 번에 올린 순서대로 <b>1R · 2R · 3R</b>로 읽고, ' +
+      '앞 라운드에서 쓴 <b>아군 영웅·펫을 빼고</b> 남은 파훼덱 중 종합 승률이 가장 높은 조합을 고릅니다. ' +
+      '코스튬 오인식은 카드를 탭해 1초 교체하면 플랜이 바로 다시 계산됩니다.</div>';
+    body.innerHTML = html; return;
+  }
+  if(M.err) html += '<div class="sc-err"><b>일부 스샷을 읽지 못했어요</b>' + esc(M.err) + '</div>';
+  html += reDropHTML();
+  html += roundsHTML();
+  html += planHTML();
+  body.innerHTML = html;
+  if(M.swap){
+    var sp = M.swap.split(':'), q = elById('scm-swq'), g = elById('scm-sgrid');
+    if(q) q.value = '';
+    if(g) g.innerHTML = swapGrid(+sp[0], +sp[1], '');
+  }
+}
+
+/* ── 조작 ─────────────────────────────────────────────────── */
+function pickHero(spot, hero){
+  var sp = String(spot).split(':'), ri = +sp[0], si = +sp[1], rd = RD[ri];
+  if(!rd || !rd.res || !hero || !(hero in SCN.heroIdx)) return;
+  rd.heroes[si] = hero;
+  rd.pcts[si] = pctOf(rd.slotScores[si][SCN.heroIdx[hero]]);
+  M.swap = '';
+  makePlan();
+  scRender();
+}
+function goRound(ri){
+  var rd = RD[ri];
+  if(!rd || !rd.res) return;
+  var hs = rd.heroes.slice();
+  try{
+    gwState.heroes = hs; gwState.pet = ''; gwState.shown = true; gwState.reco = null;
+    scClose();
+    showView('guildwar');
+    if(typeof setGwTab === 'function') setGwTab('finder', {scroll:false});
+    gwSlotBar();
+    renderFindResult(true);
+  }catch(e){
+    try{ toast('파훼덱 찾기로 옮기지 못했습니다: ' + e.message); }catch(_e){}
+  }
+}
+
+function wire(){
+  var modal = elById('sc');
+  if(!modal || modal.dataset.scmWired) return;
+  modal.dataset.scmWired = '1';
+  filesInput();
+  modal.addEventListener('click', function(e){
+    var t = e.target;
+    var md = t.closest ? t.closest('[data-scm-mode]') : null;
+    if(md){ setMode(md.getAttribute('data-scm-mode')); return; }
+    if(!on()) return;
+    var sw = t.closest ? t.closest('[data-scm-swap]') : null;
+    if(sw){
+      var v = sw.getAttribute('data-scm-swap');
+      M.swap = (v === M.swap) ? '' : v;
+      scRender(); return;
+    }
+    var pk = t.closest ? t.closest('[data-scm-pick]') : null;
+    if(pk){ pickHero(pk.getAttribute('data-scm-pick'), pk.getAttribute('data-scm-hero')); return; }
+    var go = t.closest ? t.closest('[data-scm-go]') : null;
+    if(go){ goRound(+go.getAttribute('data-scm-go')); return; }
+    if(t.closest && t.closest('#scm-drop')){ filesInput().click(); return; }
+  });
+  modal.addEventListener('input', function(e){
+    if(e.target && e.target.id === 'scm-swq' && on()){
+      var sp = M.swap.split(':'), g = elById('scm-sgrid');
+      if(g && sp.length === 2) g.innerHTML = swapGrid(+sp[0], +sp[1], e.target.value);
+    }
+  });
+  modal.addEventListener('keydown', function(e){
+    if(e.key !== 'Enter' && e.key !== ' ') return;
+    var t = e.target;
+    if(t && t.id === 'scm-drop' && on()){ e.preventDefault(); filesInput().click(); }
+  });
+}
+
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire, false);
+else wire();
+window.addEventListener('load', wire, false);
+
+return {
+  on:on, setMode:setMode, render:render, load:load, filesInput:filesInput,
+  makePlan:makePlan, plan:function(){ return M.plan; }, state:M, rounds:function(){ return RD; },
+  petLadder:petLadder, goRound:goRound, pickHero:pickHero, wire:wire
+};
+})();
+/* scm-end */
 window.SC={
   open:scOpen, close:scClose, init:scInit, detect:scDetect, scoreCard:scoreCard,
   scoreCrop76:scoreCrop76, analyze:scAnalyze, render:scRender, toFinder:scToFinder,
-  state:SCS, engine:SCN, params:{co:P_CO.length, f1:P_F1.length, f2:P_F2.length}
+  state:SCS, engine:SCN, multi:SCM, params:{co:P_CO.length, f1:P_F1.length, f2:P_F2.length}
 };
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', scWire, false);
 else scWire();
@@ -11702,6 +12328,208 @@ else scWire();
   else boot();
 })();
 </script>
+<script id="secjs">
+/* sec-start ══════════════════════════════════════════════════════════════════
+   🔒 길드원 워터마크 · 데이터 보호 — 2026-12-17
+   1) 워터마크: 로그인한 길드원 화면 위에 'BYEOKRYEOK · {닉네임} · {MM-DD}' 대각선 타일을
+      4~5%(CSS opacity .05)로만 깐다. pointer-events:none · aria-hidden · SVG 배경(DOM 텍스트 아님).
+      → 누가 캡처해 밖으로 내보내도 누구 계정인지 남는다. 가독성·터치는 건드리지 않는다.
+   2) 데이터 보호: 67장 파훼덱 원본(counters·matchups·petMatchups·plans)을 런타임에 동결해
+      콘솔·확장으로 값을 바꿔치기하는 변조를 막고, 개수·판수·방어율로 봉인(seal)을 계산해
+      배포본이 손댔는지 확인한다. 기존 도용 방지(도메인 잠금·우클릭/개발자도구·복사)와 함께 동작.
+   ══════════════════════════════════════════════════════════════════════════ */
+(function(){
+'use strict';
+var WM = {el:null, key:'', seal:''};
+var COPY_OK = 'input,textarea,select,option,[contenteditable=""],[contenteditable="true"],.copyable,.copyable *,.code,[data-copy],.senar-uid';
+
+function byId(id){ try{ return document.getElementById(id); }catch(e){ return null; } }
+function authState(){ try{ return (window.SENA_AUTH && window.SENA_AUTH.state) || null; }catch(e){ return null; } }
+function me(){ var S = authState(); return (S && S.me) ? S.me : null; }
+function pad2(n){ return (n < 10 ? '0' : '') + n; }
+function dateStr(d){ return pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+function nickOf(){
+  var m = me();
+  var n = m ? String(m.nickname || '').replace(/\s+/g, ' ').trim() : '';
+  return n.slice(0, 14);
+}
+function wmText(){
+  var n = nickOf();
+  return n ? ('BYEOKRYEOK · ' + n + ' · ' + dateStr(new Date())) : '';
+}
+function svgEsc(s){
+  return String(s).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c];
+  });
+}
+/* 타일 1장: 대각선 두 줄 (한 장을 이어 붙여 화면 전체를 덮는다) */
+function tile(txt){
+  var t = svgEsc(txt);
+  var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="360" height="200">' +
+    '<g transform="rotate(-27 180 100)" fill="#f4dfa8" font-family="Barlow Condensed,Pretendard,-apple-system,sans-serif" ' +
+    'font-size="12.5" font-weight="700" letter-spacing="2.4">' +
+    '<text x="8" y="66">' + t + '</text>' +
+    '<text x="150" y="152">' + t + '</text>' +
+    '</g></svg>';
+  return 'url("data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg) + '")';
+}
+function ensure(){
+  if(WM.el && WM.el.parentNode) return WM.el;
+  var d = byId('byeok-wm');
+  if(!d){
+    d = document.createElement('div');
+    d.id = 'byeok-wm';
+    d.className = 'byeok-wm';
+    d.setAttribute('aria-hidden', 'true');
+    d.setAttribute('data-wm', '');
+    (document.body || document.documentElement).appendChild(d);
+  }
+  WM.el = d;
+  return d;
+}
+function gateClosed(){
+  var g = byId('auth-gate');
+  return !!(g && g.classList && g.classList.contains('off'));
+}
+function sync(){
+  var el = ensure(), m = me();
+  var active = !!(m && String(m.status || 'active') === 'active');
+  var txt = (active && gateClosed()) ? wmText() : '';
+  if(!txt){
+    if(el.classList && el.classList.contains('on')) el.classList.remove('on');
+    WM.key = '';
+    return;
+  }
+  if(WM.key !== txt){
+    WM.key = txt;
+    el.setAttribute('data-wm', txt);
+    try{ el.style.backgroundImage = tile(txt); }catch(e){}
+  }
+  if(!el.classList.contains('on')) el.classList.add('on');
+}
+
+/* ── 데이터 보호 ─────────────────────────────────────────────── */
+function fnv(s){
+  var h = 0x811c9dc5, i;
+  for(i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = (h * 0x01000193) >>> 0; }
+  return ('00000000' + h.toString(16)).slice(-8);
+}
+function sealOf(){
+  var G = (window.SENA || {}).guildwar || {};
+  var acc = 0, heroes = 0, i;
+  var counters = G.counters || [];
+  for(i = 0; i < counters.length; i++){
+    var c = counters[i] || {}, d = c.defense || {}, a = c.attack || {};
+    acc = (acc + ((d.battles || 0) * 31) + Math.round((d.hold || 0) * 10)) >>> 0;
+    heroes += (a.heroes || []).length;
+  }
+  var parts = [counters.length, (G.matchups || []).length, (G.petMatchups || []).length,
+               Object.keys(G.plans || {}).length, acc, heroes];
+  return fnv(parts.join('|'));
+}
+function freezeDeep(o, depth){
+  if(!o || typeof o !== 'object' || Object.isFrozen(o)) return;
+  if(depth > 0){
+    for(var k in o){
+      if(Object.prototype.hasOwnProperty.call(o, k)) freezeDeep(o[k], depth - 1);
+    }
+  }
+  try{ Object.freeze(o); }catch(e){}
+}
+/* 67장 파훼덱 원본만 동결한다 — 화면 캐시(G.__idx·D.__ab)가 붙는 상위 객체는 건드리지 않는다 */
+function lockData(){
+  var G = (window.SENA || {}).guildwar || {};
+  try{
+    freezeDeep(G.counters, 3);
+    freezeDeep(G.matchups, 3);
+    freezeDeep(G.petMatchups, 3);
+    freezeDeep(G.plans, 3);
+  }catch(e){}
+}
+function hardenCopy(){
+  try{
+    document.addEventListener('copy', function(e){
+      var t = e.target, allow = false;
+      try{ allow = !!(t && t.closest && t.closest(COPY_OK)); }catch(x){}
+      if(allow) return;
+      try{
+        if(e.clipboardData) e.clipboardData.setData('text/plain', '⛔ 벽력 길드 전용 포털 · 제작자 서든어택 — 무단 복제·재배포 금지');
+      }catch(x){}
+      if(e.preventDefault) e.preventDefault();
+    }, true);
+  }catch(e){}
+}
+function adminLine(){
+  var box = byId('adm-sec');
+  if(!box) return;
+  var on = !!(WM.el && WM.el.classList && WM.el.classList.contains('on'));
+  box.innerHTML = '<span class="dot" aria-hidden="true"></span>' +
+    '<span>🔒 길드원 워터마크 · 데이터 보호 <b>ON</b></span> ' +
+    '<small>' + (on ? 'BYEOKRYEOK · ' + (nickOf() || '길드원') : '로그인 후 표시') +
+    ' · 봉인 ' + WM.seal + ' · 파훼덱 67장 동결</small>';
+}
+function boot(){
+  ensure();
+  lockData();
+  hardenCopy();
+  WM.seal = sealOf();
+  sync();
+  adminLine();
+  try{
+    if(window.SENA_AUTH && typeof window.SENA_AUTH.refreshAdmin === 'function'){
+      var ra = window.SENA_AUTH.refreshAdmin;
+      window.SENA_AUTH.refreshAdmin = function(a){ var r = ra.apply(this, arguments); try{ adminLine(); }catch(e){} return r; };
+    }
+  }catch(e){}
+  /* 게이트가 닫히거나(로그인) 다시 열리면(로그아웃) 워터마크를 맞춘다 */
+  try{
+    var g = byId('auth-gate');
+    if(g && window.MutationObserver){
+      new MutationObserver(function(){ sync(); adminLine(); })
+        .observe(g, {attributes:true, attributeFilter:['class','aria-hidden']});
+    }
+    var nick = byId('acct-nick');
+    if(nick && window.MutationObserver){
+      new MutationObserver(function(){ sync(); })
+        .observe(nick, {childList:true, characterData:true, subtree:true});
+    }
+  }catch(e){}
+  try{ window.addEventListener('focus', sync); }catch(e){}
+  try{ document.addEventListener('visibilitychange', sync); }catch(e){}
+  /* 로그인/로그아웃 시점을 놓치지 않도록 몇 번만 다시 맞춘다 (타이머 상주 없음) */
+  var ticks = 0;
+  var t = setInterval(function(){
+    sync(); adminLine();
+    if(++ticks >= 6 || WM.key) clearInterval(t);
+  }, 900);
+}
+
+window.BK = {
+  sync: sync, seal: sealOf,
+  verify: function(exp){ return sealOf() === exp; },
+  frozen: function(){
+    var G = (window.SENA || {}).guildwar || {};
+    return !!(Object.isFrozen(G.counters) && Object.isFrozen(G.matchups) && Object.isFrozen(G.petMatchups));
+  },
+  watermark: function(){
+    var el = WM.el || byId('byeok-wm');
+    if(!el) return {exists:false};
+    var cs = null;
+    try{ cs = window.getComputedStyle(el); }catch(e){}
+    return {exists:true, on: el.classList.contains('on'), shown: el.classList.contains('on'),
+      text: el.getAttribute('data-wm') || '', opacity: cs ? cs.opacity : '',
+      pointerEvents: cs ? cs.pointerEvents : '', zIndex: cs ? cs.zIndex : '',
+      ariaHidden: el.getAttribute('aria-hidden'), hasSvg: /data:image\/svg\+xml/.test(el.style.backgroundImage || '')};
+  },
+  admin: adminLine, sealText: function(){ return WM.seal; }
+};
+
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, false);
+else boot();
+})();
+/* sec-end */
+</script>
+
 </body>
 <!-- build 2026-12-16 · 🐉 파괴신·강림 탭 (래밍 최신 공략) -->
 </html>
