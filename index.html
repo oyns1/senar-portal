@@ -11232,7 +11232,7 @@ var SCM = (function(){
 'use strict';
 
 var MAXF = 5;        /* 한 번에 올리는 스샷 수 상한 */
-var MAXC = 8;        /* 라운드마다 플랜 후보로 남기는 파훼덱 수 */
+var MAXC = 12;       /* 라운드마다 플랜 후보로 남기는 파훼덱 수 */
 var MAXP = 2;        /* 라운드마다 시도하는 펫 수 (1순위 + 중복 회피 대안) */
 var NODECAP = 300000; /* 탐색 상한 (모바일 렉 방지) */
 var M = {busy:false, idx:0, total:0, err:'', swap:'', plan:null, nodes:0, trim:''};
