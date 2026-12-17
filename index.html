@@ -3203,25 +3203,6 @@ input,textarea,select,option,[contenteditable=""],[contenteditable="true"],
   #gw-subnav .gw-scan .gwe{font-size:11.5px}
 }
 </style>
-<style id="alivecss">
-/* ═══════════ 살아 움직이는 네모 초상화 (177명) ═══════════
-   정지 스프라이트 위에 애니메이션 시트 한 칸을 겹쳐 두고, 화면에 보이는 것만
-   프레임을 넘긴다. 시트는 images/alive/s1~23.webp (2304×1024 · 18프레임 · 8행). */
-
-.pf>.aliv{
-  position:absolute; inset:2px; border-radius:inherit; pointer-events:none;
-  background-repeat:no-repeat; background-color:#080b14;
-  opacity:0; transition:opacity .32s ease;
-}
-.pf.lg>.aliv{inset:2.5px}
-.pf.full>.aliv{inset:2px}
-.pf.alive>.aliv{opacity:1}
-.pf.alive>i>.spr,.pf.alive>i>img,.pf.alive>i>.crest{opacity:0;transition:opacity .32s ease}
-/* 움직임을 줄이도록 설정한 기기에서는 애니메이션을 켜지 않는다(정지 초상화 유지) */
-@media (prefers-reduced-motion: reduce){
-  .pf.alive>.aliv{opacity:0}
-}
-</style>
 <style id="pcfit-css">
 /* ══════════════════════════════════════════════════════════════════
    PC·태블릿 가로 화면 맞춤 (2026-12-16) — 9:16 영상의 뇌신·성채를 자르지 않는다
@@ -3435,6 +3416,25 @@ input,textarea,select,option,[contenteditable=""],[contenteditable="true"],
   .gp-field{grid-template-columns:56px minmax(0,1fr)}
   .gp-heroes{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}
   .gp-head .pf.lg{width:46px;height:46px}
+}
+</style>
+<style id="alivecss">
+/* ═══════════ 살아 움직이는 네모 초상화 (177명) ═══════════
+   정지 스프라이트 위에 애니메이션 시트 한 칸을 겹쳐 두고, 화면에 보이는 것만
+   프레임을 넘긴다. 시트는 images/alive/s1~23.webp (2304×1024 · 18프레임 · 8행). */
+
+.pf>.aliv{
+  position:absolute; inset:2px; border-radius:inherit; pointer-events:none;
+  background-repeat:no-repeat; background-color:#080b14;
+  opacity:0; transition:opacity .32s ease;
+}
+.pf.lg>.aliv{inset:2.5px}
+.pf.full>.aliv{inset:2px}
+.pf.alive>.aliv{opacity:1}
+.pf.alive>i>.spr,.pf.alive>i>img,.pf.alive>i>.crest{opacity:0;transition:opacity .32s ease}
+/* 움직임을 줄이도록 설정한 기기에서는 애니메이션을 켜지 않는다(정지 초상화 유지) */
+@media (prefers-reduced-motion: reduce){
+  .pf.alive>.aliv{opacity:0}
 }
 </style>
 </head>
@@ -11105,153 +11105,6 @@ else scWire();
   window.__wireGwScanTop=wireGwScanTop;
 })();
 </script>
-<script id="alivejs">
-/* ═══════════ 177명 살아 움직이는 네모 초상화 — 화면에 보이는 것만 움직인다 ═══════════
-   · 자료: D.alive (build_alive.py → data/alive_sprite.json) — 시트 23장 · 18프레임 · 6fps
-   · 정지 스프라이트(data.js heroes[].sp)는 그대로 두고, 보이는 초상화 위에만 시트 칸을 겹친다.
-   · IntersectionObserver 로 화면에 들어온 것만 시트를 받고, 6fps 타이머 하나로 프레임을 넘긴다.
-     (177장을 한꺼번에 받지 않는다 — 폴더의 시트 23장만, 그것도 필요한 것부터)
-   · 역재생은 프레임 인덱스로 만든다(0→17→0) — 3초 정방향 + 3초 역재생 = 6초 루프. */
-(function(){
-  var A = (window.SENA && window.SENA.alive) || null;
-  if(!A || !A.pos || !A.count) return;
-  var reduced = false;
-  try{ reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
-  if(reduced) return;
-
-  var N = A.frames || 18, FPS = A.fps || 6;
-  var rowsOf = {};
-  (A.sheets || []).forEach(function(s){ rowsOf[s.n] = s.rows; });
-  var loaded = {}, failed = {}, active = [], seen = new WeakSet();
-  var MIN = 44;                 /* 이보다 작은 아이콘은 정지 그림 그대로(목록·칩 렌더 비용 절약) */
-  var raf = 0, last = 0, frame = 0, visible = true;
-
-  function url(n){ return (A.base || 'images/alive/') + 's' + n + '.webp'; }
-
-  function sheetBitmap(n){
-    if(loaded[n]) return loaded[n];
-    if(failed[n] || !rowsOf[n]) return null;
-    var img = new Image();
-    img.decoding = 'async';
-    img.onload = function(){ loaded[n] = img; paintActive(); if(active.length) start(); };
-    img.onerror = function(){ failed[n] = 1; };
-    img.src = url(n);
-    return null;
-  }
-
-  /* box = .aliv span. box.__row · box.__rows 로 칸을 안다. */
-  function paint(box, f){
-    var k = f % (N * 2); if(k >= N) k = N * 2 - 1 - k;   /* 0..17..0 역재생 */
-    var x = N > 1 ? (k / (N - 1)) * 100 : 0;
-    var y = box.__rows > 1 ? (box.__row / (box.__rows - 1)) * 100 : 0;
-    box.style.backgroundPosition = x.toFixed(3) + '% ' + y.toFixed(3) + '%';
-  }
-
-  function paintActive(){
-    for(var i=0;i<active.length;i++){
-      if(loaded[active[i].__sheet]) paint(active[i], frame);
-    }
-  }
-
-  function tick(t){
-    raf = 0;
-    if(!visible) return;
-    if(t - last < 1000 / FPS - 6){ raf = requestAnimationFrame(tick); return; }
-    last = t; frame = (frame + 1) % (N * 2);
-    paintActive();
-    raf = requestAnimationFrame(tick);
-  }
-
-  function start(){ if(!raf && visible) raf = requestAnimationFrame(tick); }
-  function stop(){ if(raf){ cancelAnimationFrame(raf); raf = 0; } }
-
-  function mount(el){
-    if(el.__aliv || !el.dataset || !el.dataset.face) return;
-    var at = A.pos[el.dataset.face];
-    if(!at) return;
-    var rows = rowsOf[at[0]];
-    if(!rows) return;
-    if(el.getBoundingClientRect().width < MIN) return;   /* 작은 아이콘은 그대로 */
-    var box = document.createElement('span');
-    box.className = 'aliv';
-    box.setAttribute('aria-hidden', 'true');
-    box.__row = at[1]; box.__rows = rows; box.__sheet = at[0];
-    box.style.backgroundImage = 'url("' + url(at[0]) + '")';
-    box.style.backgroundSize = (N * 100) + '% ' + (rows * 100) + '%';
-    paint(box, 0);
-    el.appendChild(box);
-    el.__aliv = box;
-    active.push(box);
-    sheetBitmap(at[0]);
-    var tries = 0;
-    (function wait(){
-      if(loaded[at[0]]){ el.classList.add('alive'); paint(box, frame); start(); return; }
-      if(failed[at[0]] || ++tries > 60){ var i = active.indexOf(box); if(i >= 0) active.splice(i, 1); return; }
-      setTimeout(wait, 120);
-    })();
-  }
-
-  function unmount(el){
-    var box = el.__aliv;
-    if(!box) return;
-    var i = active.indexOf(box);
-    if(i >= 0) active.splice(i, 1);
-    if(box.parentNode) box.parentNode.removeChild(box);
-    el.__aliv = null;
-    el.classList.remove('alive');
-  }
-
-  var io = null;
-  if('IntersectionObserver' in window){
-    io = new IntersectionObserver(function(rows){
-      rows.forEach(function(r){
-        if(r.isIntersecting) mount(r.target);
-        else if(r.target.__aliv) unmount(r.target);
-      });
-    }, {rootMargin: '120px 0px', threshold: 0.01});
-  }
-
-  function watch(root){
-    var list = (root || document).querySelectorAll('.pf[data-face]');
-    for(var i=0;i<list.length;i++){
-      if(seen.has(list[i])) continue;
-      seen.add(list[i]);
-      if(io) io.observe(list[i]); else mount(list[i]);
-    }
-  }
-
-  /* 영웅 상세·다른 탭이 새로 그리는 초상화도 따라간다 */
-  function boot(){
-    watch(document);
-    try{
-      new MutationObserver(function(ms){
-        for(var i=0;i<ms.length;i++){
-          var add = ms[i].addedNodes;
-          for(var j=0;j<add.length;j++){
-            var n = add[j];
-            if(!n || n.nodeType !== 1) continue;
-            if(n.classList && n.classList.contains('pf')){
-              if(!seen.has(n)){ seen.add(n); if(io) io.observe(n); else mount(n); }
-            } else if(n.querySelectorAll) watch(n);
-          }
-        }
-      }).observe(document.body, {childList: true, subtree: true});
-    }catch(e){}
-    document.addEventListener('visibilitychange', function(){
-      visible = !document.hidden;
-      if(visible) start(); else stop();
-    });
-  }
-
-  window.ALIVE = {mount: mount, watch: watch, state: function(){
-    return {heroes: A.count, sheets: (A.sheets || []).length, mounts: active.length,
-            loaded: Object.keys(loaded).filter(function(k){ return !!loaded[k]; }).length,
-            frame: frame};
-  }};
-  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, false);
-  else boot();
-})();
-</script>
 <script id="gearjs">
 /* ═══════════ 장비 판매 프리셋 & 영웅별 전장 세팅 (v9) ═══════════
    자료: D.gearPresets (build_gear.py ← data/gear_sell_rules.json)
@@ -11695,6 +11548,156 @@ else scWire();
     }
     render();
   }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, false);
+  else boot();
+})();
+</script>
+<script id="alivejs">
+/* ═══════════ 177명 살아 움직이는 네모 초상화 — 화면에 보이는 것만 움직인다 ═══════════
+   · 자료: D.alive (build_alive.py → data/alive_sprite.json) — 시트 23장 · 18프레임 · 6fps
+   · 정지 스프라이트(data.js heroes[].sp)는 그대로 두고, 보이는 초상화 위에만 시트 칸을 겹친다.
+   · IntersectionObserver 로 화면에 들어온 것만 시트를 받고, 6fps 타이머 하나로 프레임을 넘긴다.
+     (177장을 한꺼번에 받지 않는다 — 폴더의 시트 23장만, 그것도 필요한 것부터)
+   · 역재생은 프레임 인덱스로 만든다(0→17→0) — 3초 정방향 + 3초 역재생 = 6초 루프. */
+(function(){
+  var A = (window.SENA && window.SENA.alive) || null;
+  if(!A || !A.pos || !A.count) return;
+  var reduced = false;
+  try{ reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
+  if(reduced) return;
+
+  var N = A.frames || 18, FPS = A.fps || 6;
+  var rowsOf = {};
+  (A.sheets || []).forEach(function(s){ rowsOf[s.n] = s.rows; });
+  var loaded = {}, failed = {}, active = [], seen = new WeakSet();
+  var MIN = 44;                 /* 이보다 작은 아이콘은 정지 그림 그대로(목록·칩 렌더 비용 절약) */
+  var raf = 0, last = 0, frame = 0, visible = true;
+
+  function url(n){ return (A.base || 'images/alive/') + 's' + n + '.webp'; }
+
+  function sheetBitmap(n){
+    if(loaded[n]) return loaded[n];
+    if(failed[n] || !rowsOf[n]) return null;
+    var img = new Image();
+    img.decoding = 'async';
+    img.onload = function(){ loaded[n] = img; paintActive(); if(active.length) start(); };
+    img.onerror = function(){ failed[n] = 1; };
+    img.src = url(n);
+    return null;
+  }
+
+  /* box = .aliv span. box.__row · box.__rows 로 칸을 안다. */
+  function paint(box, f){
+    var k = f % (N * 2); if(k >= N) k = N * 2 - 1 - k;   /* 0..17..0 역재생 */
+    var x = N > 1 ? (k / (N - 1)) * 100 : 0;
+    var y = box.__rows > 1 ? (box.__row / (box.__rows - 1)) * 100 : 0;
+    box.style.backgroundPosition = x.toFixed(3) + '% ' + y.toFixed(3) + '%';
+  }
+
+  function paintActive(){
+    /* 모달이 닫혀 사라진 초상화는 목록에서 뺀다(오래 켜 두어도 쌓이지 않게) */
+    for(var i=active.length-1;i>=0;i--){
+      var box = active[i];
+      if(!box.isConnected){ active.splice(i, 1); continue; }
+      if(loaded[box.__sheet]) paint(box, frame);
+    }
+  }
+
+  function tick(t){
+    raf = 0;
+    if(!visible) return;
+    if(t - last < 1000 / FPS - 6){ raf = requestAnimationFrame(tick); return; }
+    last = t; frame = (frame + 1) % (N * 2);
+    paintActive();
+    raf = requestAnimationFrame(tick);
+  }
+
+  function start(){ if(!raf && visible) raf = requestAnimationFrame(tick); }
+  function stop(){ if(raf){ cancelAnimationFrame(raf); raf = 0; } }
+
+  function mount(el){
+    if(el.__aliv || !el.dataset || !el.dataset.face) return;
+    var at = A.pos[el.dataset.face];
+    if(!at) return;
+    var rows = rowsOf[at[0]];
+    if(!rows) return;
+    if(el.getBoundingClientRect().width < MIN) return;   /* 작은 아이콘은 그대로 */
+    var box = document.createElement('span');
+    box.className = 'aliv';
+    box.setAttribute('aria-hidden', 'true');
+    box.__row = at[1]; box.__rows = rows; box.__sheet = at[0];
+    box.style.backgroundImage = 'url("' + url(at[0]) + '")';
+    box.style.backgroundSize = (N * 100) + '% ' + (rows * 100) + '%';
+    paint(box, 0);
+    el.appendChild(box);
+    el.__aliv = box;
+    active.push(box);
+    sheetBitmap(at[0]);
+    var tries = 0;
+    (function wait(){
+      if(loaded[at[0]]){ el.classList.add('alive'); paint(box, frame); start(); return; }
+      if(failed[at[0]] || ++tries > 60){ var i = active.indexOf(box); if(i >= 0) active.splice(i, 1); return; }
+      setTimeout(wait, 120);
+    })();
+  }
+
+  function unmount(el){
+    var box = el.__aliv;
+    if(!box) return;
+    var i = active.indexOf(box);
+    if(i >= 0) active.splice(i, 1);
+    if(box.parentNode) box.parentNode.removeChild(box);
+    el.__aliv = null;
+    el.classList.remove('alive');
+  }
+
+  var io = null;
+  if('IntersectionObserver' in window){
+    io = new IntersectionObserver(function(rows){
+      rows.forEach(function(r){
+        if(r.isIntersecting) mount(r.target);
+        else if(r.target.__aliv) unmount(r.target);
+      });
+    }, {rootMargin: '120px 0px', threshold: 0.01});
+  }
+
+  function watch(root){
+    var list = (root || document).querySelectorAll('.pf[data-face]');
+    for(var i=0;i<list.length;i++){
+      if(seen.has(list[i])) continue;
+      seen.add(list[i]);
+      if(io) io.observe(list[i]); else mount(list[i]);
+    }
+  }
+
+  /* 영웅 상세·다른 탭이 새로 그리는 초상화도 따라간다 */
+  function boot(){
+    watch(document);
+    try{
+      new MutationObserver(function(ms){
+        for(var i=0;i<ms.length;i++){
+          var add = ms[i].addedNodes;
+          for(var j=0;j<add.length;j++){
+            var n = add[j];
+            if(!n || n.nodeType !== 1) continue;
+            if(n.classList && n.classList.contains('pf')){
+              if(!seen.has(n)){ seen.add(n); if(io) io.observe(n); else mount(n); }
+            } else if(n.querySelectorAll) watch(n);
+          }
+        }
+      }).observe(document.body, {childList: true, subtree: true});
+    }catch(e){}
+    document.addEventListener('visibilitychange', function(){
+      visible = !document.hidden;
+      if(visible) start(); else stop();
+    });
+  }
+
+  window.ALIVE = {mount: mount, watch: watch, state: function(){
+    return {heroes: A.count, sheets: (A.sheets || []).length, mounts: active.length,
+            loaded: Object.keys(loaded).filter(function(k){ return !!loaded[k]; }).length,
+            frame: frame};
+  }};
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, false);
   else boot();
 })();
