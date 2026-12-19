@@ -4226,7 +4226,7 @@ input,textarea,select,option,[contenteditable=""],[contenteditable="true"],
     </div>
 
     <div class="sec">
-      <div class="sec-hd"><h2>최신 업데이트</h2><span class="sub">공식 포럼</span></div>
+      <div class="sec-hd"><h2>최신 업데이트</h2><span class="sub">공식 포럼 · 방송</span></div>
       <div class="split">
         <div class="card" id="home-news"></div>
         <div class="card" id="home-upcoming"></div>
@@ -5022,11 +5022,12 @@ function renderHome(){
 
   const nl=(D.news&&D.news.updates)||[];
   $('#home-news').innerHTML='<div class="between" style="margin-bottom:4px"><b class="small" style="color:#f0dca6">업데이트 노트</b>'+
-    '<span class="tiny muted">공식 포럼</span></div>'+
+    '<span class="tiny muted">공식 업데이트 · 방송</span></div>'+
     nl.map(u=>'<div class="ev"><div class="ev-hd"><span class="tag">'+u.date.slice(5).replace('-','/')+'</span><b>'+esc(u.label)+'</b>'+
-      (u.current?'<span class="tag gold">현재</span>':'')+'</div>'+
+      (u.current?'<span class="tag gold">'+(u.preview?'예고':'현재')+'</span>':'')+'</div>'+
       '<div class="ev-desc">'+esc(u.headline)+'</div>'+
-      '<div class="ev-rw">'+u.items.slice(0,3).map(i=>'<span>'+esc(i.length>34?i.slice(0,34)+'…':i)+'</span>').join('')+'</div></div>').join('');
+      '<div class="ev-rw">'+u.items.slice(0,3).map(i=>'<span>'+esc(i.length>34?i.slice(0,34)+'…':i)+'</span>').join('')+'</div>'+
+      (u.link?'<div style="margin-top:7px"><a class="btn ghost tiny-btn" href="'+esc(u.link)+'" target="_blank" rel="noopener">▶ '+esc(u.linkLabel||'다시보기')+'</a></div>':'')+'</div>').join('');
   const up=(D.news&&D.news.upcoming)||[];
   $('#home-upcoming').innerHTML='<div class="between" style="margin-bottom:4px"><b class="small" style="color:#f0dca6">다가오는 일정</b>'+
     '<span class="tiny muted">KST</span></div>'+
@@ -13867,9 +13868,10 @@ function kstToday(){
 
 /* ── 분류 ────────────────────────────────────────────────────── */
 var KW = [
+  /* 신규 영웅·각성 소개 문장에 섞인 '감소·버프' 같은 스킬 설명보다 발표 자체를 먼저 본다 */
+  ['new', /신규|추가|출시|공개|새로/],
   ['nerf', /하향|너프|약화|하락|감소|줄이|줄였|너프/],
   ['buff', /상향|버프|강화|증가|확대|올렸|높였/],
-  ['new', /신규|추가|출시|공개|새로/],
   ['change', /조정|개편|변경|리메이크|완화|개선|수정|교체/],
   ['end', /종료|마감|끝|종료됩니다/]
 ];
@@ -14035,7 +14037,10 @@ function render(){
       '<div class="tx"><b>' + E(p.update.label || p.update.headline || '최신 업데이트') + '</b>' +
         '<span>' + E(dstr(p.update.date)) + ' · ' + E(p.update.headline || '') + ' · 자동 해독 ' + p.items.length + '건</span></div>' +
       '<span class="n">상향 ' + t.buff + ' · 하향 ' + t.nerf + '</span></div>' +
-    '<ul class="ma-list">' + itemsHTML + '</ul>' + alert +
+    '<ul class="ma-list">' + itemsHTML + '</ul>' +
+    (p.update.link ? '<div style="margin-top:9px"><a class="btn ghost tiny-btn" href="' + E(p.update.link) +
+      '" target="_blank" rel="noopener">▶ ' + E(p.update.linkLabel || '다시보기') + '</a></div>' : '') +
+    alert +
     '<div class="ma-flow">' + flow + nextUp() + '</div>' +
     (evSoon.length ? '<div class="ma-kv">' + evSoon.map(function(e){
       return '<span class="c">⏳ <b>' + E(e.name) + '</b> ' + E(e.endLabel || dstr(e.end)) + '</span>';
