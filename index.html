@@ -4730,7 +4730,7 @@ const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'
 const GROUP_HUE = {sn:38,snold:4,dark:268,four:22,fourold:174,crow:210,lumi:150,hidden:96,
   celest:46,unknown:300,penta:258,bound:190,abyss:286,evan:205,adv:170,terra:120,cross:52,
   shadow:250,forest:132,mine:196,desert:18,grave:232,ruins:88,snow:198,purg:352,moon:220,
-  west:44,east:8,sanct:270,three:34,shinji:158,special:0,solo:216,knives:344,etc:0};
+  west:44,east:8,sanct:270,three:34,shinji:158,special:0,solo:216,knives:344,etc:0,timesplit:290};
 const hue = g => GROUP_HUE[g]!=null?GROUP_HUE[g]:200;
 const groupName = k => { const g=(D.groups||[]).find(x=>x.key===k); return g?g.name:''; };
 
@@ -4750,7 +4750,7 @@ const IC = {
   paw:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><ellipse cx="12" cy="16.4" rx="4.3" ry="3.5"/><ellipse cx="6.5" cy="11.4" rx="2.1" ry="2.6"/><ellipse cx="9.9" cy="7.6" rx="2" ry="2.6"/><ellipse cx="14.3" cy="7.6" rx="2" ry="2.6"/><ellipse cx="17.7" cy="11.4" rx="2.1" ry="2.6"/></svg>',
   gear:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.7 2.1 3.4-.3 1 3.2 3 1.7-1.4 3.1 1.4 3.1-3 1.7-1 3.2-3.4-.3-2.7 2.1-2.7-2.1-3.4.3-1-3.2-3-1.7L4 12.4 2.6 9.3l3-1.7 1-3.2 3.4.3z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12.4" r="2.9" fill="currentColor"/></svg>'
 };
-const ROLE_GLYPH = {'공격형':IC.sword,'마법형':IC.staff,'방어형':IC.shield,'지원형':IC.star,'만능형':IC.dia,'재료':IC.spark};
+const ROLE_GLYPH = {'공격형':IC.sword,'마법형':IC.staff,'방어형':IC.shield,'지원형':IC.star,'만능형':IC.dia,'혼돈형':IC.spark,'재료':IC.spark};
 
 /* ═══════════ 초상화 ═══════════ */
 function sprStyle(h){
@@ -5596,7 +5596,7 @@ function openPicker(mode, i){
       '<button class="fchip" data-petclear="1" aria-pressed="false">전체·무관 (펫 없음)</button>';
     renderPetGrid();
   }else{
-    $('#pick-roles').innerHTML=['전체','공격형','마법형','만능형','방어형','지원형'].map(r=>
+    $('#pick-roles').innerHTML=['전체','공격형','마법형','만능형','방어형','지원형','혼돈형'].map(r=>
       '<button class="fchip" data-pr="'+(r==='전체'?'':r)+'" aria-pressed="'+(r==='전체')+'">'+r+'</button>').join('');
     renderPickGrid();
   }
@@ -6580,7 +6580,7 @@ function renderBuilder(){
     const p=$('#deck-picker'); p.style.display='block';
     p.innerHTML='<div class="filters" id="dp-role" style="margin-top:0"></div><div class="hgrid" id="dp-grid" style="max-height:320px;overflow:auto;padding:10px 2px 2px"></div>';
     let role='';
-    $('#dp-role').innerHTML=['전체','공격형','마법형','만능형','방어형','지원형'].map(r=>'<button class="fchip" aria-pressed="'+(r===role)+'" data-r="'+r+'">'+r+'</button>').join('');
+    $('#dp-role').innerHTML=['전체','공격형','마법형','만능형','방어형','지원형','혼돈형'].map(r=>'<button class="fchip" aria-pressed="'+(r===role)+'" data-r="'+r+'">'+r+'</button>').join('');
     function paint(){
       const list=Object.keys(H).filter(n=>!role||H[n].role===role).filter(n=>H[n].detail||H[n].role);
       $('#dp-grid').innerHTML=list.slice(0,90).map(n=>'<button class="hcard" data-pick="'+esc(n)+'">'+faceHTML(n,'full')+
@@ -6634,7 +6634,7 @@ function renderCodexFilters(){
   const gs=(D.groups||[]);
   $('#codex-factions').innerHTML='<button class="fchip" data-f="" aria-pressed="true">전체 소속</button>'+
     gs.map(g=>'<button class="fchip" data-f="'+g.key+'" aria-pressed="false">'+esc(g.name)+'</button>').join('');
-  $('#codex-roles').innerHTML=['전체 역할','공격형','마법형','만능형','방어형','지원형'].map((r,i)=>
+  $('#codex-roles').innerHTML=['전체 역할','공격형','마법형','만능형','방어형','지원형','혼돈형'].map((r,i)=>
     '<button class="fchip" data-r="'+(i===0?'':r)+'" aria-pressed="'+(i===0)+'">'+r+'</button>').join('');
   $('#codex-elements').innerHTML=['전체 원소','불','물','땅','빛','암흑'].map((r,i)=>
     '<button class="fchip" data-e="'+(i===0?'':r)+'" aria-pressed="'+(i===0)+'">'+r+'</button>').join('');
