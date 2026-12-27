@@ -4437,7 +4437,7 @@ input,textarea,select,option,[contenteditable=""],[contenteditable="true"],
     </div>
   
     <div class="sec">
-      <div class="sec-hd"><h2>반지 도감</h2><span class="sub">전 별 101종 · 4성 32 · 5성 32 · 6성 37</span></div>
+      <div class="sec-hd"><h2>반지 도감</h2><span class="sub">전 별 102종 · 4성 32 · 5성 32 · 6성 38</span></div>
       <div class="card flat" id="ring-dex"></div>
     </div>
   </section>
@@ -9386,6 +9386,8 @@ function renderRings(){
   if(!all.length){ box.innerHTML='<div class="tiny muted">반지 자료를 받지 못했습니다.</div>'; return; }
   var stars=[0,6,5,4];
   var list=all.filter(function(r){ return RG_STATE.star? r.s===RG_STATE.star : true; });
+  var sc={}; all.forEach(function(r){ sc[r.s]=(sc[r.s]||0)+1; });
+  var starline=Object.keys(sc).map(Number).sort().map(function(s){ return s+'성 '+sc[s]; }).join(' · ');
   box.innerHTML='<div class="rg-filter">'+stars.map(function(s){
       return '<button class="fchip" data-rg="'+s+'" aria-pressed="'+(RG_STATE.star===s)+'">'+
         (s===0?'전체 '+all.length+'종':s+'성 '+all.filter(function(r){return r.s===s;}).length+'종')+'</button>';
@@ -9397,7 +9399,7 @@ function renderRings(){
         '<div><b>'+esc(nm)+chip+'</b><span>'+esc(r.d||'')+'</span></div></div>';
     }).join('')+'</div>'+
     '<div class="tiny muted" style="margin-top:9px">'+
-      '기본 옵션은 공격력 '+all[0].a+'% 처럼 반지마다 다릅니다. 4성 32 · 5성 32 · 6성 37(기념 반지 포함) = '+all.length+'종.</div>';
+      '기본 옵션은 공격력 '+all[0].a+'% 처럼 반지마다 다릅니다. '+starline+' = '+all.length+'종.</div>';
   Array.prototype.forEach.call(box.querySelectorAll('[data-rg]'),function(b){
     b.addEventListener('click',function(){
       RG_STATE.star=Number(b.getAttribute('data-rg')); renderRings();
